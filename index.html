@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冰雪动物城 · 圈圈抱抱大挑战（幼儿园小班互动教学包）</title>
+  <style>
+    :root {
+      --ink: #0f2544;
+      --ink-soft: #335073;
+      --card: rgba(255, 255, 255, 0.95);
+      --ice: #38bdf8;
+      --ice-deep: #0284c7;
+      --shadow: 0 18px 40px rgba(15, 37, 68, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, #cceeff 0%, #eef9ff 52%, #d8f5e5 100%);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 56px; display: flex; flex-direction: column; gap: 24px; }
+    .hero {
+      background: linear-gradient(135deg, #0c2340 0%, #0369a1 100%);
+      color: #ffffff; border-radius: 32px; padding: 34px 36px;
+      box-shadow: var(--shadow); border: 5px solid #bae6fd;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .badge {
+      align-self: flex-start; background: #fde047; color: #451a03;
+      font-weight: 900; font-size: 14px; padding: 6px 16px; border-radius: 999px;
+    }
+    .hero h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.2; }
+    .hero p { margin: 0; font-size: 18px; color: #e0f2fe; line-height: 1.5; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-weight: 900; font-size: 19px; padding: 14px 28px; border-radius: 999px;
+      transition: transform 0.15s ease; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, #fde047, #f59e0b); color: #451a03; }
+    .btn-secondary { background: #ffffff; color: #0c2340; }
+    .btn-outline { background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 2px solid #bae6fd; }
+
+    .section-card {
+      background: var(--card); border-radius: 28px; padding: 26px 28px;
+      box-shadow: var(--shadow); border: 4px solid #ffffff;
+    }
+    .section-card h2 { margin: 0 0 14px; font-size: 24px; color: #0c2340; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .v-item {
+      display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit;
+      background: #f0f9ff; border: 3px solid #bae6fd; border-radius: 20px; padding: 14px 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .v-item:hover { transform: translateY(-3px); border-color: #0284c7; }
+    .v-tag { font-size: 13px; font-weight: 900; color: #0284c7; }
+    .v-title { font-size: 18px; font-weight: 900; color: #0c2340; }
+    .v-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
+
+    .keys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .key-chip {
+      background: #f8fafc; border: 2px solid #dbeafe; border-radius: 16px;
+      padding: 12px 14px; font-size: 15px; font-weight: 800; color: #0f2544;
+    }
+    .key-chip kbd {
+      display: inline-block; background: #0c2340; color: #fde047;
+      padding: 2px 8px; border-radius: 8px; font-family: ui-monospace, monospace; margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">❄️ 幼儿园小班（3-4岁 · 20人 · 40分钟）</span>
+      <h1>冰雪动物城 · 圈圈抱抱大挑战</h1>
+      <p>包含教室大屏互动控场台、7 支 24 秒分段落 3D 卡通教学短片、20 张 A4 可打印圆点胸贴与 40 分钟极简带班手册。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./circle-hug-console.html">🚀 打开教室大屏互动课件</a>
+        <a class="btn btn-secondary" href="./sticker-cards.html">🖨️ 打印 20 张胸贴与口袋小抄</a>
+        <a class="btn btn-outline" href="./lesson-guide.md">📖 查看 40 分钟带班手册</a>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🎬 7 支 24 秒分段落 3D 教学动画（1080p 直看）</h2>
+      <div class="video-grid">
+        <a class="v-item" href="./videos/01-warmup.mp4">
+          <span class="v-tag">0-5 分钟 · 热身导入</span>
+          <span class="v-title">01 小企鹅走圆圈 &amp; 变身小雪人</span>
+          <span class="v-desc">看贴纸颜色圆点、拉大圈摇摆走、听到急停暗号抱肩定身。</span>
+        </a>
+        <a class="v-item" href="./videos/02-count-hug.mp4">
+          <span class="v-tag">5-15 分钟 · 游戏一</span>
+          <span class="v-title">02 按人数抱一抱（2人 / 3人）</span>
+          <span class="v-desc">小兔子跳着走、大风雪吹来抱紧摇一摇、蹲成小雪球与老师凑数。</span>
+        </a>
+        <a class="v-item" href="./videos/03a-color-same.mp4">
+          <span class="v-tag">15-25 分钟 · 游戏二玩法一</span>
+          <span class="v-title">03a 一样颜色抱一抱</span>
+          <span class="v-desc">小狐狸踮脚悄悄走，低头认颜色，红抱红蓝抱蓝举高高喊耶。</span>
+        </a>
+        <a class="v-item" href="./videos/03b-color-pair.mp4">
+          <span class="v-tag">15-25 分钟 · 游戏二玩法二</span>
+          <span class="v-title">03b 魔法冰盒 · 颜色找朋友</span>
+          <span class="v-desc">魔法冰盒开箱揭晓红找黄好朋友，牵手暖暖抱摇一摇。</span>
+        </a>
+        <a class="v-item" href="./videos/04a-num-same.mp4">
+          <span class="v-tag">25-35 分钟 · 游戏三玩法一</span>
+          <span class="v-title">04a 一样数字抱一抱</span>
+          <span class="v-desc">小熊大步走，伸出手指点圆点数一二，同数字抱成团。</span>
+        </a>
+        <a class="v-item" href="./videos/04b-num-pair.mp4">
+          <span class="v-tag">25-35 分钟 · 游戏三玩法二</span>
+          <span class="v-title">04b 冰蝴蝶飞 · 数字找朋友</span>
+          <span class="v-desc">冰蝴蝶轻轻飞，1 找 2 击掌抱抱，5 号宝宝跑去抱老师。</span>
+        </a>
+        <a class="v-item" href="./videos/05-cooldown.mp4">
+          <span class="v-tag">35-40 分钟 · 放松总结</span>
+          <span class="v-title">05 深呼吸吹雪花 &amp; 解冻城堡</span>
+          <span class="v-desc">围圈深呼吸闻花香吹雪花，5 颗星全亮解冻冰雪城堡大合影。</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>⌨️ 大屏控场台快捷操作</h2>
+      <div class="keys-grid">
+        <div class="key-chip"><kbd>P</kbd> 播放本段 24 秒动画</div>
+        <div class="key-chip"><kbd>F</kbd> 视频影院全屏放大</div>
+        <div class="key-chip"><kbd>M</kbd> 魔法冰盒盲盒抽题</div>
+        <div class="key-chip"><kbd>Space</kbd> 切换走圈 / 风雪抱</div>
+        <div class="key-chip"><kbd>S</kbd> 暖暖出太阳夸宝宝</div>
+        <div class="key-chip"><kbd>R</kbd> 变身小雪人急停</div>
+        <div class="key-chip"><kbd>B</kbd> 60 秒坐圈微休</div>
+        <div class="key-chip"><kbd>T</kbd> 显示/隐藏老师小抄</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

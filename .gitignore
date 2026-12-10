@@ -1,0 +1,5 @@
+.DS_Store
+videos/raw-*.mp4
+videos/raw-*.png
+videos/.ov-*.png
+assets/.tmp-*.jpg

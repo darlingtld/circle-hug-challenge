@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>冰雪动物城 · 圈圈抱抱大挑战（20张正交胸贴 + 老师小抄 A4打印版）</title>
+  <style>
+    :root {
+      --ink: #0f2544;
+      --red: #fb7185; --red-dark: #be123c; --red-bg: #fff1f2;
+      --yellow: #facc15; --yellow-dark: #a16207; --yellow-bg: #fefce8;
+      --blue: #38bdf8; --blue-dark: #0369a1; --blue-bg: #f0f9ff;
+      --green: #4ade80; --green-dark: #15803d; --green-bg: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: #e2e8f0; color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    .toolbar {
+      position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 12px 24px; background: rgba(15, 37, 68, 0.96); color: #ffffff;
+    }
+    .toolbar-left { display: flex; flex-direction: column; gap: 2px; }
+    .toolbar strong { font-size: 16px; }
+    .toolbar span { font-size: 13px; color: #bae6fd; }
+    .toolbar button {
+      border: none; background: #fde047; color: #451a03; font-weight: 900; font-size: 15px;
+      padding: 10px 22px; border-radius: 999px; cursor: pointer;
+    }
+
+    .sheets { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px 0 42px; }
+
+    .page {
+      width: 210mm; height: 296mm; background: #ffffff; position: relative; overflow: hidden;
+      padding: 11mm 12mm; box-shadow: 0 12px 30px rgba(15, 37, 68, 0.16);
+      display: flex; flex-direction: column; gap: 5mm;
+      page-break-after: always; break-after: page;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+
+    .page-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      border-bottom: 1.5px dashed #cbd5e1; padding-bottom: 3mm;
+    }
+    .page-head h1 { margin: 0; font-size: 16pt; font-weight: 900; color: #0c2340; }
+    .page-head span { font-size: 9.5pt; color: #475569; font-weight: 700; }
+
+    .sticker-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(5, 1fr); gap: 4.5mm 6mm;
+    }
+
+    .sticker-card {
+      border-radius: 14mm; border: 3.5mm solid var(--c-main); background: var(--c-bg);
+      padding: 3mm 5mm; display: flex; align-items: center; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .sticker-card::after {
+      content: "❄️"; position: absolute; top: 1.5mm; right: 3.5mm; font-size: 11pt; opacity: 0.45;
+    }
+    .st-left { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 24mm; gap: 1mm; }
+    .st-icon { font-size: 28pt; line-height: 1; }
+    .st-color-name {
+      font-size: 10pt; font-weight: 900; color: #ffffff; background: var(--c-dark);
+      padding: 1mm 3mm; border-radius: 999px; white-space: nowrap;
+    }
+    .st-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5mm; }
+    .st-num { font-size: 36pt; font-weight: 900; line-height: 0.95; color: var(--c-dark); }
+    .st-dots { display: flex; gap: 2mm; align-items: center; justify-content: center; }
+    .st-dot { width: 4.2mm; height: 4.2mm; border-radius: 50%; background: var(--c-dark); }
+    .st-tag { font-size: 7.5pt; font-weight: 800; color: #475569; letter-spacing: 0.5px; }
+
+    .theme-red { --c-main: var(--red); --c-dark: var(--red-dark); --c-bg: var(--red-bg); }
+    .theme-yellow { --c-main: var(--yellow); --c-dark: var(--yellow-dark); --c-bg: var(--yellow-bg); }
+    .theme-blue { --c-main: var(--blue); --c-dark: var(--blue-dark); --c-bg: var(--blue-bg); }
+    .theme-green { --c-main: var(--green); --c-dark: var(--green-dark); --c-bg: var(--green-bg); }
+    .theme-teacher { --c-main: #f59e0b; --c-dark: #78350f; --c-bg: #fffbeb; }
+
+    /* Page 3: Spares + Teacher Wildcards + Pocket Cue Card */
+    .spare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm 6mm; }
+    .spare-grid .sticker-card { height: 42mm; }
+    .teacher-badge-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6mm; }
+    .teacher-badge-row .sticker-card { height: 44mm; border-style: double; border-width: 4mm; }
+
+    .pocket-cue {
+      flex: 1; border: 2px dashed #0284c7; border-radius: 6mm; padding: 5mm 6mm;
+      background: #f8fafc; display: flex; flex-direction: column; gap: 3mm;
+    }
+    .pocket-cue h2 { margin: 0; font-size: 13pt; color: #0369a1; display: flex; justify-content: space-between; }
+    .cue-table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+    .cue-table th, .cue-table td { border: 1px solid #cbd5e1; padding: 1.6mm 2.4mm; text-align: left; }
+    .cue-table th { background: #e0f2fe; color: #0c2340; font-weight: 900; }
+    .cue-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; font-size: 8.6pt; line-height: 1.45; }
+    .cue-box { background: #ffffff; border: 1px solid #bae6fd; border-radius: 3mm; padding: 2.5mm 3mm; }
+    .cue-box strong { color: #0c2340; }
+
+    @media print {
+      html, body { background: #ffffff; }
+      .toolbar { display: none; }
+      .sheets { gap: 0; padding: 0; }
+      .page { box-shadow: none; margin: 0; }
+      @page { size: A4 portrait; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <strong>❄️ 冰雪动物城 · 圈圈抱抱大挑战｜20 张正交胸贴 + 老师口袋控场小抄</strong>
+      <span>第 1-2 页：4色 × 数字1-5（含等量圆点）共 20 张正式贴 · 第 3 页：4 张备用贴 + 2 张老师百搭牌 + 剪裁小抄</span>
+    </div>
+    <button onclick="window.print()">🖨️ 一键打印 / 存为 PDF</button>
+  </div>
+
+  <div class="sheets" id="sheets"></div>
+
+  <script>
+    (() => {
+      const COLORS = [
+        { key: "red", cls: "theme-red", name: "草莓红", icon: "🦊" },
+        { key: "yellow", cls: "theme-yellow", name: "暖阳黄", icon: "⛄" },
+        { key: "blue", cls: "theme-blue", name: "冰晶蓝", icon: "🐰" },
+        { key: "green", cls: "theme-green", name: "树懒绿", icon: "🦥" },
+      ];
+
+      function dotsHtml(n) {
+        return Array.from({ length: n }, () => `<span class="st-dot"></span>`).join("");
+      }
+
+      function cardHtml(color, num, tagText, extraClass = "") {
+        return `
+          <div class="sticker-card ${color.cls} ${extraClass}" data-card-kind="${extraClass || "official"}" data-color="${color.key}" data-num="${num}">
+            <div class="st-left">
+              <div class="st-icon">${color.icon}</div>
+              <div class="st-color-name">${color.name}</div>
+            </div>
+            <div class="st-center">
+              <div class="st-num">${num}</div>
+              <div class="st-dots">${dotsHtml(num)}</div>
+              <div class="st-tag">${tagText}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Build 20 official stickers: Page 1 (Red 1-5 + Yellow 1-5), Page 2 (Blue 1-5 + Green 1-5)
+      const page1Cards = [];
+      const page2Cards = [];
+      for (let num = 1; num <= 5; num++) {
+        page1Cards.push(cardHtml(COLORS[0], num, `萌警 #${num} · 草莓红`));
+        page1Cards.push(cardHtml(COLORS[1], num, `萌警 #${num} · 暖阳黄`));
+        page2Cards.push(cardHtml(COLORS[2], num, `萌警 #${num} · 冰晶蓝`));
+        page2Cards.push(cardHtml(COLORS[3], num, `萌警 #${num} · 树懒绿`));
+      }
+
+      const spareCards = [
+        cardHtml(COLORS[0], 1, "备用贴 · 红 1", "spare"),
+        cardHtml(COLORS[1], 2, "备用贴 · 黄 2", "spare"),
+        cardHtml(COLORS[2], 3, "备用贴 · 蓝 3", "spare"),
+        cardHtml(COLORS[3], 4, "备用贴 · 绿 4", "spare"),
+      ];
+
+      function teacherCardHtml(role) {
+        return `
+          <div class="sticker-card theme-teacher" data-card-kind="teacher">
+            <div class="st-left">
+              <div class="st-icon">🌟</div>
+              <div class="st-color-name">百搭队长</div>
+            </div>
+            <div class="st-center">
+              <div class="st-num" style="font-size:20pt;">${role}</div>
+              <div style="font-size:9.5pt; font-weight:900; color:#92400e;">任意颜色 · 任意数字都可抱</div>
+              <div class="st-tag">冰雪动物城 · 零落单补位专用</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const sheets = document.getElementById("sheets");
+      sheets.innerHTML = `
+        <section class="page" data-page="1">
+          <div class="page-head">
+            <h1>冰雪动物城胸贴（第 1 页 · 草莓红 1-5 & 暖阳黄 1-5）</h1>
+            <span>裁剪贴于幼儿胸前 · 10 / 20</span>
+          </div>
+          <div class="sticker-grid">${page1Cards.join("")}</div>
+        </section>
+
+        <section class="page" data-page="2">
+          <div class="page-head">
+            <h1>冰雪动物城胸贴（第 2 页 · 冰晶蓝 1-5 & 树懒绿 1-5）</h1>
+            <span>裁剪贴于幼儿胸前 · 20 / 20</span>
+          </div>
+          <div class="sticker-grid">${page2Cards.join("")}</div>
+        </section>
+
+        <section class="page" data-page="3">
+          <div class="page-head">
+            <h1>备用贴纸 · 老师百搭胸牌 · 40分钟口袋控场小抄</h1>
+            <span>沿虚线裁剪折进口袋</span>
+          </div>
+          <div class="spare-grid">${spareCards.join("")}</div>
+          <div class="teacher-badge-row">
+            ${teacherCardHtml("主讲队长")}
+            ${teacherCardHtml("配班队长")}
+          </div>
+          <div class="pocket-cue" data-card-kind="pocket-cue">
+            <h2><span>📋 40 分钟口袋控场速查卡（小班 20 人）</span><span>P播24s动画 · M开冰盒 · Space走/风雪抱 · S出太阳 · R小雪人 · B休息</span></h2>
+            <table class="cue-table">
+              <thead>
+                <tr><th>时间</th><th>环节</th><th>24 秒动画 + 变身走法 + 趣味互动</th><th>防失控 / 凑数</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>0-5m</td><td>热身导入</td><td>P 播 01 企鹅走+小雪人 → 拉圈学企鹅摇摆走 → 点亮认贴纸</td><td>练 1 次 R 键变身小雪人，点亮第 1 星</td></tr>
+                <tr><td>5-15m</td><td>游戏一：按人数</td><td>P 播 02 兔子跳+风雪抱 → M 开冰盒抽人数+抱姿 → S 出太阳</td><td>中场按 B 休息；3 人剩 2 娃由 2 老师搂抱</td></tr>
+                <tr><td>15-25m</td><td>游戏二：按颜色</td><td>玩法一 P 播 03a(狐狸踮脚走) · 休息后玩法二 P 播 03b(冰盒红找黄)</td><td>玩法二 M 开冰盒一次只看一对，抱好按 S 出太阳</td></tr>
+                <tr><td>25-35m</td><td>游戏三：按数字</td><td>玩法一 P 播 04a(小熊大步走) · 休息后玩法二 P 播 04b(蝴蝶飞1找2)</td><td>伸手指带娃数圆点，5 号宝宝直接跑来抱老师</td></tr>
+                <tr><td>35-40m</td><td>放松总结</td><td>P 播 05 呼吸+解冻城堡 → 坐圈吹雪花 → 空格集齐 5 星放烟花</td><td>35m 准时坐圈收心，全班合影留念</td></tr>
+              </tbody>
+            </table>
+            <div class="cue-notes">
+              <div class="cue-box">
+                <strong>缺勤减牌对照（实到 16-19 人）：</strong><br>
+                19人：收起绿5，1 位老师持百搭牌顶替绿5。<br>
+                18人：收起蓝5与绿5（红黄各5、蓝绿各4，红↔黄5对、蓝↔绿4对仍满配）。<br>
+                17人：收起蓝5、绿5、红5，1 位老师顶替红5。<br>
+                16人：收起四色 5 号（4色×1-4刚好 16 人完美整除）。
+              </div>
+              <div class="cue-box">
+                <strong>万能刹停口令与安全红线：</strong><br>
+                口令：喊「艾莎施魔法！」+ 按 R 键，全班抱肩蹲稳喊「变身小雪人，一动不动！」。<br>
+                安全：全程单向顺时针踩线走，严禁对冲奔跑，抱团时轻抱肩膀不拽衣领。
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    })();
+  </script>
+</body>
+</html>
