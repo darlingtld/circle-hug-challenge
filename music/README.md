@@ -17,8 +17,8 @@
 | --- | --- | --- |
 | `01-let-it-go.mp3` | 12.7s | 主歌人声进（"The snow glows white…"） |
 | `02-waka-waka.mp3` | 19.1s | 鼓 fill 收尾、第一句 "Tsamina mina" 进 |
-| `03-dai-dai.mp3` | 43.5s | 副歌 hook 进（前段为 intro groove + 主歌，走圈床曲直接上 hook） |
-| `05-xue-zhiqian.mp3` | 18.9s | 钢琴前奏收尾、人声主体进 |
+| `03-dai-dai.mp3` | 0.9s | 开头人声 hook 第一句进（全曲约 1s 即有人声起唱，本无器乐前奏；首版误裁到 43.5s 副歌、跳过了整段主歌，已重裁） |
+| `05-xue-zhiqian.mp3` | 46.9s | 钢琴前奏收尾、人声第一句进（人声频段 RMS 在 47s 从 -39dB 跳到 -24dB；首版误裁到 18.9s 落在钢琴前奏中段，已重裁） |
 
 每首另加 0.15s 淡入与结尾 0.4s 淡出，循环接缝不炸音。
 
