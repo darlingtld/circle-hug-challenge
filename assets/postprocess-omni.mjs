@@ -21,8 +21,8 @@ const CLIPS = [
     id: "01-warmup",
     voA: "stage-vo-01-a.mp3",
     voB: "stage-vo-01-b.mp3",
-    pillA: "👧👦 看看颜色与形状贴纸 · 一起转圈圈",
-    pillB: "❄️ 叮咚停！抱紧肩膀变身小雪人 ⭐",
+    pillA: "👸 绕着艾莎转圈圈 · 看看颜色与形状贴纸",
+    pillB: "❄️ 艾莎施魔法！抱紧肩膀变身小雪人 ⭐",
     accentA: "#38bdf8",
     accentB: "#fde047",
   },
@@ -30,7 +30,7 @@ const CLIPS = [
     id: "02-count-hug",
     voA: "stage-vo-02-a.mp3",
     voB: "stage-vo-02-b.mp3",
-    pillA: "👧👦 小朋友转圈圈 · 大风雪来啦！2个人抱一抱 ●●",
+    pillA: "👸 绕着艾莎转圈圈 · ❄️ 大风雪来啦！2人抱一抱 ●●",
     pillB: "⛄ 3个人抱成小雪球 ●●● · 老师来凑数",
     accentA: "#fb923c",
     accentB: "#38bdf8",
@@ -48,7 +48,7 @@ const CLIPS = [
     id: "03b-color-pair",
     voA: "stage-vo-03b-a.mp3",
     voB: "stage-vo-03b-b.mp3",
-    pillA: "🎁 转圈圈开冰盒！🔴 红贴纸找 🟡 黄贴纸",
+    pillA: "👸 艾莎变冰盒！🔴 红贴纸找 🟡 黄贴纸",
     pillB: "🔴 红 🤝 🟡 黄 · 摇摇暖暖抱一抱",
     accentA: "#facc15",
     accentB: "#fb7185",
@@ -76,7 +76,7 @@ const CLIPS = [
     voA: "stage-vo-05-a.mp3",
     voB: "stage-vo-05-b.mp3",
     pillA: "🫧 慢慢转圈坐下来 · 吸气闻花香 · 呼出小雪花",
-    pillB: "🏰 5颗星解冻城堡 · 宝贝你真棒 ⭐",
+    pillB: "👸 艾莎挥棒点亮5颗星 · 城堡解冻啦 ⭐",
     accentA: "#7dd3fc",
     accentB: "#fde047",
   },
@@ -191,7 +191,7 @@ async function muxAll() {
     }
 
     const durA = probeDuration(rawA);
-    const fadeDur = 0.25;
+    const fadeDur = 0.40;
     const xfadeOffset = Math.max(0.5, durA - fadeDur).toFixed(3);
     const switchT = Number(xfadeOffset).toFixed(2);
     const voBDelayMs = Math.round((Number(xfadeOffset) + 0.45) * 1000);
