@@ -356,73 +356,108 @@
     #restOverlay { background: radial-gradient(circle at center, #e0f2fe 0%, #bae6fd 100%); color: #0c2340; }
     .rest-clock { font-size: clamp(82px, 11vw, 138px); font-weight: 900; color: #0284c7; font-variant-numeric: tabular-nums; }
 
-    /* 3D Tumbling Magic Dice Overlay */
+    /* Mystery Wait Card (before dice is rolled — zero numbers or colors shown) */
+    .mystery-wait-card {
+      width: 100%; flex: 1; min-height: 240px; border-radius: 30px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 20px; padding: 24px; text-align: center; cursor: pointer;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, #eff8ff 100%);
+      border: 4px dashed #93c5fd;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .mystery-wait-card:hover { border-color: #38bdf8; transform: scale(1.008); }
+    .mystery-die-icon {
+      width: 142px; height: 142px; border-radius: 34px;
+      background: #ffffff; border: 4px solid #cbd5e1;
+      box-shadow: 0 12px 0 #cbd5e1, 0 20px 36px rgba(15, 42, 78, 0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 76px; font-weight: 900; color: #0284c7;
+      animation: waitBob 2.4s ease-in-out infinite;
+    }
+    @keyframes waitBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    .mystery-wait-text {
+      font-size: clamp(26px, 3vw, 38px); font-weight: 900; color: #1e3a5f;
+    }
+
+    /* Clean High-Contrast Ivory Toy Dice Overlay */
     #diceOverlay {
-      background: radial-gradient(circle at center, rgba(30, 58, 138, 0.96) 0%, rgba(10, 25, 52, 0.98) 100%);
-      color: #ffffff; cursor: default;
+      background: rgba(236, 247, 255, 0.95);
+      backdrop-filter: blur(14px);
+      color: #0f2544; cursor: default;
+    }
+    .dice-close-x {
+      position: fixed; top: 22px; right: 26px;
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 3px solid #cbd5e1; background: #ffffff; color: #334155;
+      font-size: 24px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 42, 78, 0.1);
+    }
+    .dice-close-x:hover { background: #f1f5f9; }
+    .dice-heading {
+      font-size: clamp(32px, 3.8vw, 48px); font-weight: 900;
+      color: #0f2544; margin: 0; letter-spacing: 1px;
     }
     .dice-stage {
-      display: flex; align-items: center; justify-content: center; gap: 56px;
-      flex-wrap: wrap; padding: 18px 24px; perspective: 1100px;
+      display: flex; align-items: center; justify-content: center; gap: 44px;
+      flex-wrap: wrap; padding: 14px 20px;
     }
     .die-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-    .die-label { font-size: 20px; font-weight: 900; color: #bae6fd; letter-spacing: 1px; }
-    .die-scene { width: 162px; height: 162px; perspective: 700px; }
-    .die-scene.small { width: 136px; height: 136px; }
-    .die-cube {
-      width: 100%; height: 100%; position: relative;
-      transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(20deg);
-      transition: transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
-    }
-    .die-cube.rolling { animation: dieTumble 0.42s linear infinite; }
-    .die-cube.rolling-alt { animation: dieTumbleAlt 0.46s linear infinite; }
-    .die-cube.landed { animation: dieBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    @keyframes dieTumble {
-      0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-      50% { transform: rotateX(180deg) rotateY(240deg) rotateZ(90deg); }
-      100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
-    }
-    @keyframes dieTumbleAlt {
-      0% { transform: rotateX(40deg) rotateY(0deg) rotateZ(0deg); }
-      50% { transform: rotateX(220deg) rotateY(-200deg) rotateZ(-90deg); }
-      100% { transform: rotateX(400deg) rotateY(-360deg) rotateZ(-180deg); }
-    }
-    @keyframes dieBounce {
-      0% { transform: scale(1.25) rotateX(-24deg) rotateY(18deg); }
-      55% { transform: scale(0.92) rotateX(-8deg) rotateY(10deg); }
-      100% { transform: scale(1) rotateX(-14deg) rotateY(14deg); }
-    }
-    .die-face {
-      position: absolute; inset: 0; border-radius: 26px;
-      border: 5px solid #ffffff; box-shadow: inset 0 0 22px rgba(255,255,255,0.35), 0 12px 26px rgba(0,0,0,0.3);
+    .die-label { font-size: 20px; font-weight: 900; color: #475569; }
+    .toy-die {
+      width: 220px; height: 220px; border-radius: 40px;
+      background: #ffffff; border: 5px solid #cbd5e1;
+      box-shadow: 0 14px 0 #cbd5e1, 0 26px 46px rgba(15, 42, 78, 0.16);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-weight: 900; color: #ffffff; text-shadow: 0 3px 8px rgba(0,0,0,0.28);
-      backface-visibility: hidden; padding: 8px; text-align: center;
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      gap: 10px; padding: 14px; text-align: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
     }
-    .die-face .df-big { font-size: 56px; line-height: 1.05; }
-    .die-face .df-sub { font-size: 20px; margin-top: 4px; letter-spacing: 3px; }
-    .die-scene .f-front  { transform: rotateY(0deg) translateZ(81px); }
-    .die-scene .f-back   { transform: rotateY(180deg) translateZ(81px); }
-    .die-scene .f-right  { transform: rotateY(90deg) translateZ(81px); }
-    .die-scene .f-left   { transform: rotateY(-90deg) translateZ(81px); }
-    .die-scene .f-top    { transform: rotateX(90deg) translateZ(81px); }
-    .die-scene .f-bottom { transform: rotateX(-90deg) translateZ(81px); }
-    .die-scene.small .f-front  { transform: rotateY(0deg) translateZ(68px); }
-    .die-scene.small .f-back   { transform: rotateY(180deg) translateZ(68px); }
-    .die-scene.small .f-right  { transform: rotateY(90deg) translateZ(68px); }
-    .die-scene.small .f-left   { transform: rotateY(-90deg) translateZ(68px); }
-    .die-scene.small .f-top    { transform: rotateX(90deg) translateZ(68px); }
-    .die-scene.small .f-bottom { transform: rotateX(-90deg) translateZ(68px); }
-    .die-scene.small .die-face .df-big { font-size: 40px; }
-    .die-scene.small .die-face .df-sub { font-size: 16px; letter-spacing: 0; }
-    .dice-result-card {
-      background: #ffffff; color: #0c2340; border: 6px solid #fde047; border-radius: 30px;
-      padding: 20px 42px; box-shadow: 0 22px 54px rgba(0,0,0,0.45); display: none;
-      flex-direction: column; align-items: center; gap: 12px; max-width: 90vw;
+    .toy-die.small { width: 184px; height: 184px; border-radius: 34px; }
+    .toy-die.rolling { animation: dieHop 0.24s ease-in-out infinite; }
+    .toy-die.rolling-alt { animation: dieHopAlt 0.27s ease-in-out infinite; }
+    .toy-die.landed {
+      border-color: #f59e0b;
+      box-shadow: 0 14px 0 #fcd34d, 0 26px 48px rgba(245, 158, 11, 0.26);
+      animation: dieLandPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .dice-result-card.show { display: flex; animation: boxPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .dice-actions { display: flex; gap: 14px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
+    @keyframes dieHop {
+      0%, 100% { transform: translateY(0) rotate(-7deg) scale(1); }
+      50% { transform: translateY(-20px) rotate(7deg) scale(1.04); }
+    }
+    @keyframes dieHopAlt {
+      0%, 100% { transform: translateY(0) rotate(6deg) scale(1); }
+      50% { transform: translateY(-18px) rotate(-6deg) scale(1.04); }
+    }
+    @keyframes dieLandPop {
+      0% { transform: scale(1.18) translateY(-10px); }
+      55% { transform: scale(0.94) translateY(4px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    .die-num { font-size: 104px; font-weight: 900; line-height: 0.96; color: #0f2544; }
+    .die-dots { font-size: 28px; font-weight: 900; letter-spacing: 5px; color: #ea580c; line-height: 1; }
+    .die-swatch {
+      width: 108px; height: 108px; border-radius: 50%;
+      box-shadow: inset 0 8px 14px rgba(255,255,255,0.4), inset 0 -6px 10px rgba(0,0,0,0.14);
+      border: 4px solid rgba(15, 37, 68, 0.08);
+    }
+    .die-color-name { font-size: 28px; font-weight: 900; color: #1e293b; line-height: 1.1; }
+    .die-emoji { font-size: 78px; line-height: 1; }
+    .die-pose-name { font-size: 24px; font-weight: 900; color: #334155; line-height: 1.1; }
+    .die-link-icon { font-size: 56px; font-weight: 900; color: #0284c7; margin-top: 24px; }
+
+    .dice-footer {
+      display: none; flex-direction: column; align-items: center; gap: 16px;
+      margin-top: 6px;
+    }
+    .dice-footer.show { display: flex; animation: boxPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .dice-summary-pill {
+      background: #ffffff; border: 3px solid #bae6fd; border-radius: 999px;
+      padding: 12px 32px; font-size: clamp(24px, 2.8vw, 36px); font-weight: 900;
+      color: #0f2544; box-shadow: 0 10px 24px rgba(15, 42, 78, 0.08);
+    }
+    .dice-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
 
     /* Teacher Control Drawer (Slide-Over from Right, Hidden by Default) */
     #teacherBackdrop {
@@ -579,8 +614,12 @@
             </div>
           </div>
           <div class="play-view">
-            <div class="play-status-pill walking" id="g1Pill">🐰 小兔子轻轻跳</div>
-            <div class="hero-stage-card" id="g1Card">
+            <div class="play-status-pill walking" id="g1Pill">🐰 准备扔骰子</div>
+            <div class="mystery-wait-card" id="g1WaitView" data-open-dice>
+              <div class="mystery-die-icon">?</div>
+              <div class="mystery-wait-text">点「扔骰子」，看看几个人抱一抱！</div>
+            </div>
+            <div class="hero-stage-card" id="g1Card" style="display:none;">
               <div class="giant-num" id="g1Num">2</div>
               <div class="giant-dots" id="g1Dots">● ●</div>
               <div class="giant-msg" id="g1Msg">2 个人，抱一抱！</div>
@@ -608,8 +647,12 @@
             </div>
           </div>
           <div class="play-view">
-            <div class="play-status-pill walking" id="g2Pill">🦊 小狐狸踮脚走</div>
-            <div class="color-islands" id="g2SameView">
+            <div class="play-status-pill walking" id="g2Pill">🦊 准备扔骰子</div>
+            <div class="mystery-wait-card" id="g2WaitView" data-open-dice>
+              <div class="mystery-die-icon">?</div>
+              <div class="mystery-wait-text" id="g2WaitText">点「扔骰子」，看看怎么抱一抱！</div>
+            </div>
+            <div class="color-islands" id="g2SameView" style="display:none;">
               <div class="color-island" style="background:linear-gradient(145deg,#fb7185,#e11d48);">🔴<span>红抱红</span></div>
               <div class="color-island" style="background:linear-gradient(145deg,#facc15,#ca8a04);">🟡<span>黄抱黄</span></div>
               <div class="color-island" style="background:linear-gradient(145deg,#38bdf8,#0284c7);">🔵<span>蓝抱蓝</span></div>
@@ -642,8 +685,12 @@
             </div>
           </div>
           <div class="play-view">
-            <div class="play-status-pill walking" id="g3Pill">🐻 小熊拍肚大步走</div>
-            <div class="num-islands" id="g3SameView">
+            <div class="play-status-pill walking" id="g3Pill">🐻 准备扔骰子</div>
+            <div class="mystery-wait-card" id="g3WaitView" data-open-dice>
+              <div class="mystery-die-icon">?</div>
+              <div class="mystery-wait-text" id="g3WaitText">点「扔骰子」，看看怎么抱一抱！</div>
+            </div>
+            <div class="num-islands" id="g3SameView" style="display:none;">
               <div class="num-island"><span class="n-val">1</span><span class="n-dots">●</span></div>
               <div class="num-island"><span class="n-val">2</span><span class="n-dots">●●</span></div>
               <div class="num-island"><span class="n-val">3</span><span class="n-dots">●●●</span></div>
@@ -715,17 +762,16 @@
     <div class="rest-clock" id="restClock">01:00</div>
   </div>
 
-  <!-- 3D Magic Dice Overlay (M) -->
-  <div class="overlay" id="diceOverlay" role="dialog" aria-label="3D 魔法骰子抽题">
-    <h1 class="freeze-title" id="diceTitle" style="font-size:46px;">🎲 三、二、一，魔法骰子滚起来！</h1>
+  <!-- Clean High-Contrast Magic Dice Overlay (M) -->
+  <div class="overlay" id="diceOverlay" role="dialog" aria-label="魔法骰子抽题">
+    <button class="dice-close-x" id="diceCloseBtn" aria-label="关闭">✕</button>
+    <h1 class="dice-heading" id="diceTitle">🎲 三、二、一，扔骰子！</h1>
     <div class="dice-stage" id="diceStage"></div>
-    <div class="dice-result-card" id="diceResult">
-      <div style="font-size:clamp(34px, 4vw, 54px); font-weight:900; color:#0284c7;" id="diceResultTask">2 个人抱一抱 ●●</div>
-      <div style="font-size:clamp(22px, 2.4vw, 30px); font-weight:900; color:#be185d;" id="diceResultPose">花式抱抱：不倒翁左右摇三下</div>
+    <div class="dice-footer" id="diceResult">
+      <div class="dice-summary-pill" id="diceResultTask"></div>
       <div class="dice-actions">
         <button class="toy-btn green" id="diceGoWalkBtn">🎵 放音乐开始走圈！</button>
         <button class="toy-btn magic" id="diceRerollBtn">🎲 再扔一次</button>
-        <button class="td-btn" id="diceCloseBtn" style="font-size:18px; padding:12px 22px; border-radius:999px;">收起</button>
       </div>
     </div>
   </div>
@@ -1326,6 +1372,7 @@
           tdGameOptsHost.querySelectorAll("[data-td-g1]").forEach((b) =>
             b.addEventListener("click", () => {
               g1Count = Number(b.dataset.tdG1);
+              g1Rolled = true;
               setSceneView(1, "play");
               playPop(); renderG1(); renderTeacherGameOpts();
             })
@@ -1339,7 +1386,7 @@
             b.addEventListener("click", () => { playPop(); setG2Mode(b.dataset.tdG2); renderTeacherGameOpts(); })
           );
           const np = document.getElementById("tdG2NextPair");
-          if (np) np.addEventListener("click", () => { g2PairIdx = (g2PairIdx + 1) % COLOR_PAIRS.length; setSceneView(2, "play"); playPop(); renderG2(); });
+          if (np) np.addEventListener("click", () => { g2PairIdx = (g2PairIdx + 1) % COLOR_PAIRS.length; g2Rolled = true; setSceneView(2, "play"); playPop(); renderG2(); });
         } else if (currentScene === 3) {
           tdGameOptsHost.innerHTML = `
             <button class="td-btn ${g3Mode === "same" ? "active" : ""}" data-td-g3="same">玩法一：一样数字抱</button>
@@ -1349,7 +1396,7 @@
             b.addEventListener("click", () => { playPop(); setG3Mode(b.dataset.tdG3); renderTeacherGameOpts(); })
           );
           const np = document.getElementById("tdG3NextPair");
-          if (np) np.addEventListener("click", () => { g3PairIdx = (g3PairIdx + 1) % NUM_PAIRS.length; setSceneView(3, "play"); playPop(); renderG3(); });
+          if (np) np.addEventListener("click", () => { g3PairIdx = (g3PairIdx + 1) % NUM_PAIRS.length; g3Rolled = true; setSceneView(3, "play"); playPop(); renderG3(); });
         } else {
           tdGameOptsHost.innerHTML = `<span style="font-size:12px; color:#64748b;">当前关卡无需手动改人数/配对</span>`;
         }
@@ -1366,9 +1413,9 @@
         tipBody.textContent = TEACHER_TIPS[currentScene];
         floatTipBody.textContent = TEACHER_TIPS[currentScene];
         maxVisited = Math.max(maxVisited, currentScene);
-        if (currentScene === 1) { walkIdx = 1; g1State = "idle"; }
-        else if (currentScene === 2) { walkIdx = 2; g2State = "idle"; }
-        else if (currentScene === 3) { walkIdx = g3Mode === "same" ? 3 : 4; g3State = "idle"; }
+        if (currentScene === 1) { walkIdx = 1; g1State = "idle"; g1Rolled = false; }
+        else if (currentScene === 2) { walkIdx = 2; g2State = "idle"; g2Rolled = false; }
+        else if (currentScene === 3) { walkIdx = g3Mode === "same" ? 3 : 4; g3State = "idle"; g3Rolled = false; }
         setSceneView(currentScene, sceneViewMode[currentScene]);
         syncFunBadges();
         updateCastleStars();
@@ -1421,12 +1468,18 @@
       }
       document.getElementById("sunBtn").addEventListener("click", triggerSunshine);
 
-      // Scene 1: Count Hug
-      let g1Count = 2, g1State = "idle"; // idle | walk | stop
+      // Scene 1: Count Hug (hides number until dice is rolled)
+      let g1Count = 2, g1State = "idle", g1Rolled = false; // idle | walk | stop
       function renderG1() {
         const pill = document.getElementById("g1Pill");
         pill.className = "play-status-pill " + (g1State === "stop" ? "storm" : "walking");
-        pill.textContent = g1State === "stop" ? `❄️ 大风雪来啦！${g1Count}人抱一抱！` : (g1State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : ANIMAL_WALKS[walkIdx]);
+        if (!g1Rolled) {
+          pill.textContent = g1State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : "🐰 准备扔骰子";
+        } else {
+          pill.textContent = g1State === "stop" ? `❄️ 大风雪来啦！${g1Count}人抱一抱！` : (g1State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : ANIMAL_WALKS[walkIdx]);
+        }
+        document.getElementById("g1WaitView").style.display = g1Rolled ? "none" : "flex";
+        document.getElementById("g1Card").style.display = g1Rolled ? "flex" : "none";
         document.getElementById("g1Num").textContent = String(g1Count);
         document.getElementById("g1Dots").textContent = Array(g1Count).fill("●").join(" ");
         document.getElementById("g1Msg").textContent = `${g1Count} 个人，抱一抱！`;
@@ -1437,6 +1490,7 @@
       function setG1Walking(walking) {
         setSceneView(1, "play");
         pauseAllVideos();
+        if (!walking && !g1Rolled) g1Rolled = true;
         g1State = walking ? "walk" : "stop";
         renderG1();
         if (walking) {
@@ -1456,29 +1510,36 @@
       document.getElementById("g1StartBtn").addEventListener("click", () => setG1Walking(true));
       document.getElementById("g1StopBtn").addEventListener("click", () => setG1Walking(false));
 
-      // Scene 2: Color Hug
-      let g2Mode = "same", g2PairIdx = 0, g2State = "idle";
+      // Scene 2: Color Hug (hides colors until dice is rolled)
+      let g2Mode = "same", g2PairIdx = 0, g2State = "idle", g2Rolled = false;
       const COLOR_PAIRS = [
-        { a: "🔴 红贴纸", ac: "#e11d48", b: "🟡 黄贴纸", bc: "#ca8a04" },
-        { a: "🔵 蓝贴纸", ac: "#0284c7", b: "🟢 绿贴纸", bc: "#16a34a" },
-        { a: "🔴 红贴纸", ac: "#e11d48", b: "🔵 蓝贴纸", bc: "#0284c7" },
-        { a: "🟡 黄贴纸", ac: "#ca8a04", b: "🟢 绿贴纸", bc: "#16a34a" },
+        { a: "红色", ac: "#e11d48", b: "黄色", bc: "#eab308" },
+        { a: "蓝色", ac: "#0284c7", b: "绿色", bc: "#16a34a" },
+        { a: "红色", ac: "#e11d48", b: "蓝色", bc: "#0284c7" },
+        { a: "黄色", ac: "#eab308", b: "绿色", bc: "#16a34a" },
       ];
       function renderG2() {
         const pill = document.getElementById("g2Pill");
         pill.className = "play-status-pill " + (g2State === "stop" ? "storm" : "walking");
-        pill.textContent = g2State === "stop" ? (g2Mode === "same" ? "❄️ 大风雪！一样颜色抱！" : "❄️ 大风雪！找颜色朋友抱！") : (g2State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : ANIMAL_WALKS[walkIdx]);
-        document.getElementById("g2SameView").style.display = g2Mode === "same" ? "grid" : "none";
-        document.getElementById("g2PairView").style.display = g2Mode === "same" ? "none" : "flex";
+        if (!g2Rolled) {
+          pill.textContent = g2State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : "🦊 准备扔骰子";
+        } else {
+          pill.textContent = g2State === "stop" ? (g2Mode === "same" ? "❄️ 大风雪！一样颜色抱！" : "❄️ 大风雪！找颜色朋友抱！") : (g2State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : ANIMAL_WALKS[walkIdx]);
+        }
+        document.getElementById("g2WaitView").style.display = g2Rolled ? "none" : "flex";
+        document.getElementById("g2WaitText").textContent = g2Mode === "same" ? "点「扔骰子」，揭晓颜色抱抱任务！" : "点「扔骰子」，抽一对颜色好朋友！";
+        document.getElementById("g2SameView").style.display = (g2Rolled && g2Mode === "same") ? "grid" : "none";
+        document.getElementById("g2PairView").style.display = (g2Rolled && g2Mode !== "same") ? "flex" : "none";
         const p = COLOR_PAIRS[g2PairIdx];
         const aEl = document.getElementById("g2PairA"), bEl = document.getElementById("g2PairB");
-        aEl.textContent = p.a; aEl.style.background = p.ac;
-        bEl.textContent = p.b; bEl.style.background = p.bc;
+        aEl.textContent = `${p.a}贴纸`; aEl.style.background = p.ac;
+        bEl.textContent = `${p.b}贴纸`; bEl.style.background = p.bc;
         document.getElementById("g2StartBtn").classList.toggle("is-active", g2State === "walk");
         document.getElementById("g2StopBtn").classList.toggle("is-active", g2State === "stop");
       }
       function setG2Mode(mode) {
         g2Mode = mode;
+        g2Rolled = false;
         const vid = document.getElementById("vid-2");
         const targetSrc = mode === "same" ? "./videos/03a-color-same.mp4" : "./videos/03b-color-pair.mp4";
         if (!vid.getAttribute("src").endsWith(targetSrc.slice(2))) { vid.pause(); vid.setAttribute("src", targetSrc); vid.load(); }
@@ -1489,6 +1550,7 @@
       function setG2Walking(walking) {
         setSceneView(2, "play");
         pauseAllVideos();
+        if (!walking && !g2Rolled) g2Rolled = true;
         g2State = walking ? "walk" : "stop";
         renderG2();
         if (walking) {
@@ -1508,8 +1570,8 @@
       document.getElementById("g2StartBtn").addEventListener("click", () => setG2Walking(true));
       document.getElementById("g2StopBtn").addEventListener("click", () => setG2Walking(false));
 
-      // Scene 3: Number Hug
-      let g3Mode = "same", g3PairIdx = 0, g3State = "idle";
+      // Scene 3: Number Hug (hides numbers until dice is rolled)
+      let g3Mode = "same", g3PairIdx = 0, g3State = "idle", g3Rolled = false;
       const NUM_PAIRS = [
         { a: "1", ad: "●", ac: "#0284c7", b: "2", bd: "●●", bc: "#16a34a" },
         { a: "3", ad: "●●●", ac: "#ea580c", b: "4", bd: "●●●●", bc: "#7c3aed" },
@@ -1518,9 +1580,15 @@
       function renderG3() {
         const pill = document.getElementById("g3Pill");
         pill.className = "play-status-pill " + (g3State === "stop" ? "storm" : "walking");
-        pill.textContent = g3State === "stop" ? (g3Mode === "same" ? "❄️ 大风雪！一样数字抱！" : "❄️ 大风雪！数字朋友抱！") : (g3State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : ANIMAL_WALKS[walkIdx]);
-        document.getElementById("g3SameView").style.display = g3Mode === "same" ? "grid" : "none";
-        document.getElementById("g3PairView").style.display = g3Mode === "same" ? "none" : "flex";
+        if (!g3Rolled) {
+          pill.textContent = g3State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : "🐻 准备扔骰子";
+        } else {
+          pill.textContent = g3State === "stop" ? (g3Mode === "same" ? "❄️ 大风雪！一样数字抱！" : "❄️ 大风雪！数字朋友抱！") : (g3State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : ANIMAL_WALKS[walkIdx]);
+        }
+        document.getElementById("g3WaitView").style.display = g3Rolled ? "none" : "flex";
+        document.getElementById("g3WaitText").textContent = g3Mode === "same" ? "点「扔骰子」，揭晓数字抱抱任务！" : "点「扔骰子」，抽一对数字好朋友！";
+        document.getElementById("g3SameView").style.display = (g3Rolled && g3Mode === "same") ? "grid" : "none";
+        document.getElementById("g3PairView").style.display = (g3Rolled && g3Mode !== "same") ? "flex" : "none";
         const p = NUM_PAIRS[g3PairIdx];
         const aEl = document.getElementById("g3PairA"), bEl = document.getElementById("g3PairB");
         aEl.innerHTML = `<span>${p.a}</span><span class="sub-dots">${p.ad}</span>`; aEl.style.background = p.ac;
@@ -1530,6 +1598,7 @@
       }
       function setG3Mode(mode) {
         g3Mode = mode;
+        g3Rolled = false;
         walkIdx = mode === "same" ? 3 : 4;
         const vid = document.getElementById("vid-3");
         const targetSrc = mode === "same" ? "./videos/04a-num-same.mp4" : "./videos/04b-num-pair.mp4";
@@ -1541,6 +1610,7 @@
       function setG3Walking(walking) {
         setSceneView(3, "play");
         pauseAllVideos();
+        if (!walking && !g3Rolled) g3Rolled = true;
         g3State = walking ? "walk" : "stop";
         renderG3();
         if (walking) {
@@ -1560,7 +1630,7 @@
       document.getElementById("g3StartBtn").addEventListener("click", () => setG3Walking(true));
       document.getElementById("g3StopBtn").addEventListener("click", () => setG3Walking(false));
 
-      // ===== 3D Tumbling Magic Dice Engine (M) with Shuffle-Bag Anti-Repeat =====
+      // ===== Clean High-Contrast Ivory Toy Dice Engine (M) =====
       function createShuffleBag(items) {
         let bag = [];
         let last = null;
@@ -1582,10 +1652,10 @@
       const nextCountRoll = createShuffleBag([2, 3, 4, 5]);
       const nextColorPairRoll = createShuffleBag([0, 1, 2, 3]);
       const nextColorSpotRoll = createShuffleBag([
-        { big: "🔴", sub: "红抱红", bg: "#e11d48" },
-        { big: "🟡", sub: "黄抱黄", bg: "#ca8a04" },
-        { big: "🔵", sub: "蓝抱蓝", bg: "#0284c7" },
-        { big: "🟢", sub: "绿抱绿", bg: "#16a34a" },
+        { kind: "color", color: "#e11d48", label: "红色" },
+        { kind: "color", color: "#eab308", label: "黄色" },
+        { kind: "color", color: "#0284c7", label: "蓝色" },
+        { kind: "color", color: "#16a34a", label: "绿色" },
       ]);
       const nextNumPairRoll = createShuffleBag([0, 1, 2]);
       const nextNumSpotRoll = createShuffleBag([1, 2, 3, 4, 5]);
@@ -1596,7 +1666,6 @@
       const diceTitle = document.getElementById("diceTitle");
       const diceResult = document.getElementById("diceResult");
       const diceResultTask = document.getElementById("diceResultTask");
-      const diceResultPose = document.getElementById("diceResultPose");
       let diceTimers = [];
       let diceRolling = false;
 
@@ -1606,68 +1675,79 @@
       }
 
       function playDiceClick(pitch = 680) {
-        playTone(pitch, 0.055, "square", 0.09, 0);
-        playTone(pitch * 1.35, 0.045, "triangle", 0.08, 0.02);
+        playTone(pitch, 0.05, "triangle", 0.1, 0);
       }
       function playDiceLand() {
-        playTone(180, 0.14, "sine", 0.24, 0);
-        playTone(523.25, 0.16, "triangle", 0.18, 0.03);
+        playTone(220, 0.12, "sine", 0.22, 0);
+        playTone(587.33, 0.18, "triangle", 0.18, 0.03);
       }
 
-      function buildCubeHtml(id, label, faces, isSmall = false, altSpin = false) {
-        const faceClasses = ["f-front", "f-back", "f-right", "f-left", "f-top", "f-bottom"];
-        const inner = faceClasses.map((cls, i) => {
-          const f = faces[i % faces.length];
-          return `<div class="die-face ${cls}" style="background:${f.bg};"><span class="df-big">${f.big}</span><span class="df-sub">${f.sub || ""}</span></div>`;
-        }).join("");
+      const POSE_FACES = [
+        { kind: "pose", emoji: "🤗", label: "摇三下" },
+        { kind: "pose", emoji: "⛄", label: "小雪球" },
+        { kind: "pose", emoji: "🙌", label: "举高高" },
+        { kind: "pose", emoji: "💕", label: "贴肩膀" },
+      ];
+      const COLOR_FACES = [
+        { kind: "color", color: "#e11d48", label: "红色" },
+        { kind: "color", color: "#eab308", label: "黄色" },
+        { kind: "color", color: "#0284c7", label: "蓝色" },
+        { kind: "color", color: "#16a34a", label: "绿色" },
+      ];
+      const COUNT_FACES = [
+        { kind: "num", big: "2", dots: "● ●" },
+        { kind: "num", big: "3", dots: "● ● ●" },
+        { kind: "num", big: "4", dots: "● ● ● ●" },
+        { kind: "num", big: "5", dots: "● ● ● ● ●" },
+      ];
+      const NUM_FACES = [
+        { kind: "num", big: "1", dots: "●" },
+        { kind: "num", big: "2", dots: "● ●" },
+        { kind: "num", big: "3", dots: "● ● ●" },
+        { kind: "num", big: "4", dots: "● ● ● ●" },
+        { kind: "num", big: "5", dots: "● ● ● ● ●" },
+        { kind: "pose", emoji: "🌟", label: "找老师" },
+      ];
+
+      function renderDieFaceHtml(face) {
+        if (face.kind === "color") {
+          return `<div class="die-swatch" style="background:${face.color};"></div><div class="die-color-name">${face.label}</div>`;
+        }
+        if (face.kind === "pose") {
+          return `<div class="die-emoji">${face.emoji}</div><div class="die-pose-name">${face.label}</div>`;
+        }
+        return `<div class="die-num">${face.big}</div><div class="die-dots">${face.dots || ""}</div>`;
+      }
+
+      function buildToyDieHtml(id, label, initialFace, isSmall = false, altHop = false) {
         return `
           <div class="die-wrap">
             <div class="die-label">${label}</div>
-            <div class="die-scene ${isSmall ? "small" : ""}">
-              <div class="die-cube ${altSpin ? "rolling-alt" : "rolling"}" id="${id}">${inner}</div>
+            <div class="toy-die ${isSmall ? "small" : ""} ${altHop ? "rolling-alt" : "rolling"}" id="${id}">
+              ${renderDieFaceHtml(initialFace)}
             </div>
           </div>`;
       }
 
-      function landCube(id, finalFace) {
-        const cube = document.getElementById(id);
-        if (!cube) return;
-        const front = cube.querySelector(".f-front");
-        if (front) {
-          front.style.background = finalFace.bg;
-          front.innerHTML = `<span class="df-big">${finalFace.big}</span><span class="df-sub">${finalFace.sub || ""}</span>`;
-        }
-        cube.classList.remove("rolling", "rolling-alt");
-        cube.classList.add("landed");
-        playDiceLand();
+      function animateDieRoll(id, pool, finalFace, landMs) {
+        const stepTimes = [70, 150, 240, 340, 460, 600, 770, 960].filter((t) => t < landMs - 90);
+        stepTimes.forEach((ms, i) => {
+          diceTimers.push(setTimeout(() => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = renderDieFaceHtml(pool[i % pool.length]);
+            playDiceClick(520 + (i % 3) * 110);
+          }, ms));
+        });
+        diceTimers.push(setTimeout(() => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.innerHTML = renderDieFaceHtml(finalFace);
+          el.classList.remove("rolling", "rolling-alt");
+          el.classList.add("landed");
+          playDiceLand();
+        }, landMs));
       }
-
-      const POSE_FACES = [
-        { big: "🤗", sub: "摇三下", bg: "linear-gradient(135deg,#ec4899,#f43f5e)" },
-        { big: "⛄", sub: "小雪球", bg: "linear-gradient(135deg,#0284c7,#6366f1)" },
-        { big: "🙌", sub: "举高高", bg: "linear-gradient(135deg,#f59e0b,#ea580c)" },
-        { big: "💕", sub: "贴肩膀", bg: "linear-gradient(135deg,#8b5cf6,#d946ef)" },
-      ];
-      const COLOR_FACES = [
-        { big: "🔴", sub: "红贴纸", bg: "#e11d48" },
-        { big: "🟡", sub: "黄贴纸", bg: "#ca8a04" },
-        { big: "🔵", sub: "蓝贴纸", bg: "#0284c7" },
-        { big: "🟢", sub: "绿贴纸", bg: "#16a34a" },
-      ];
-      const COUNT_FACES = [
-        { big: "2", sub: "●●", bg: "linear-gradient(135deg,#0284c7,#2563eb)" },
-        { big: "3", sub: "●●●", bg: "linear-gradient(135deg,#16a34a,#059669)" },
-        { big: "4", sub: "●●●●", bg: "linear-gradient(135deg,#ea580c,#f59e0b)" },
-        { big: "5", sub: "●●●●●", bg: "linear-gradient(135deg,#e11d48,#9333ea)" },
-      ];
-      const NUM_FACES = [
-        { big: "1", sub: "●", bg: "#0284c7" },
-        { big: "2", sub: "●●", bg: "#16a34a" },
-        { big: "3", sub: "●●●", bg: "#ea580c" },
-        { big: "4", sub: "●●●●", bg: "#7c3aed" },
-        { big: "5", sub: "●●●●●", bg: "#e11d48" },
-        { big: "🌟", sub: "老师", bg: "#ca8a04" },
-      ];
 
       function rollMagicDice() {
         clearDiceTimers();
@@ -1675,12 +1755,7 @@
         diceRolling = true;
         diceOverlay.classList.add("show");
         diceResult.classList.remove("show");
-        diceTitle.textContent = "🎲 三、二、一，魔法骰子滚起来！";
-
-        // Decelerating tactile dice rattle clicks
-        [80, 170, 270, 390, 530, 700, 900].forEach((ms, i) => {
-          diceTimers.push(setTimeout(() => playDiceClick(520 + (i % 3) * 140), ms));
-        });
+        diceTitle.textContent = "🎲 三、二、一，骰子滚起来！";
 
         poseIdx = nextPoseRoll();
         const poseFinal = POSE_FACES[poseIdx];
@@ -1690,81 +1765,89 @@
           setSceneView(1, "play");
           const countFinal = COUNT_FACES.find((f) => f.big === String(g1Count));
           diceStage.innerHTML =
-            buildCubeHtml("dieA", "👥 人数骰子", COUNT_FACES, false, false) +
-            buildCubeHtml("dieP", "🤗 抱姿骰子", POSE_FACES, true, true);
-          diceTimers.push(setTimeout(() => landCube("dieA", countFinal), 1050));
+            buildToyDieHtml("dieA", "人数骰子", COUNT_FACES[0], false, false) +
+            buildToyDieHtml("dieP", "抱姿骰子", POSE_FACES[0], true, true);
+          animateDieRoll("dieA", COUNT_FACES, countFinal, 1000);
+          animateDieRoll("dieP", POSE_FACES, poseFinal, 1380);
           diceTimers.push(setTimeout(() => {
-            landCube("dieP", poseFinal);
-            finishDiceReveal(`${g1Count} 个人抱一抱 ${"●".repeat(g1Count)}`, 1);
-          }, 1450));
+            g1Rolled = true;
+            finishDiceReveal(`${g1Count} 个人抱一抱 · ${HUG_POSES[poseIdx]}`, 1);
+          }, 1440));
         } else if (currentScene === 2 && g2Mode === "pair") {
           g2PairIdx = nextColorPairRoll();
+          setSceneView(2, "play");
           const p = COLOR_PAIRS[g2PairIdx];
-          const faceA = { big: p.a.split(" ")[0], sub: p.a.split(" ")[1] || p.a, bg: p.ac };
-          const faceB = { big: p.b.split(" ")[0], sub: p.b.split(" ")[1] || p.b, bg: p.bc };
+          const faceA = { kind: "color", color: p.ac, label: p.a };
+          const faceB = { kind: "color", color: p.bc, label: p.b };
           diceStage.innerHTML =
-            buildCubeHtml("dieA", "🎨 颜色骰子 A", COLOR_FACES, false, false) +
-            `<div style="font-size:52px; font-weight:900;">🤝</div>` +
-            buildCubeHtml("dieB", "🎨 颜色骰子 B", COLOR_FACES, false, true) +
-            buildCubeHtml("dieP", "🤗 抱姿骰子", POSE_FACES, true, false);
-          diceTimers.push(setTimeout(() => landCube("dieA", faceA), 1000));
-          diceTimers.push(setTimeout(() => landCube("dieB", faceB), 1450));
+            buildToyDieHtml("dieA", "颜色 A", COLOR_FACES[0], false, false) +
+            `<div class="die-link-icon">🤝</div>` +
+            buildToyDieHtml("dieB", "颜色 B", COLOR_FACES[1], false, true) +
+            buildToyDieHtml("dieP", "抱姿", POSE_FACES[0], true, false);
+          animateDieRoll("dieA", COLOR_FACES, faceA, 960);
+          animateDieRoll("dieB", COLOR_FACES, faceB, 1340);
+          animateDieRoll("dieP", POSE_FACES, poseFinal, 1660);
           diceTimers.push(setTimeout(() => {
-            landCube("dieP", poseFinal);
-            finishDiceReveal(`${p.a} 🤝 ${p.b}`, 2);
-          }, 1780));
+            g2Rolled = true;
+            finishDiceReveal(`${p.a} 🤝 ${p.b} · ${HUG_POSES[poseIdx]}`, 2);
+          }, 1720));
         } else if (currentScene === 2) {
+          setSceneView(2, "play");
           const spot = nextColorSpotRoll();
           diceStage.innerHTML =
-            buildCubeHtml("dieA", "🎨 同色领衔骰子", COLOR_FACES, false, false) +
-            buildCubeHtml("dieP", "🤗 抱姿骰子", POSE_FACES, true, true);
-          diceTimers.push(setTimeout(() => landCube("dieA", spot), 1050));
+            buildToyDieHtml("dieA", "领衔颜色", COLOR_FACES[0], false, false) +
+            buildToyDieHtml("dieP", "抱姿骰子", POSE_FACES[0], true, true);
+          animateDieRoll("dieA", COLOR_FACES, spot, 1000);
+          animateDieRoll("dieP", POSE_FACES, poseFinal, 1380);
           diceTimers.push(setTimeout(() => {
-            landCube("dieP", poseFinal);
-            finishDiceReveal(`全班一样颜色抱！（${spot.big} ${spot.sub}领衔）`, 2);
-          }, 1450));
+            g2Rolled = true;
+            finishDiceReveal(`一样颜色抱一抱（${spot.label}领衔）· ${HUG_POSES[poseIdx]}`, 2);
+          }, 1440));
         } else if (currentScene === 3 && g3Mode === "pair") {
           g3PairIdx = nextNumPairRoll();
+          setSceneView(3, "play");
           const p = NUM_PAIRS[g3PairIdx];
-          const faceA = { big: p.a, sub: p.ad, bg: p.ac };
-          const faceB = { big: p.b, sub: p.bd, bg: p.bc };
+          const faceA = { kind: "num", big: p.a, dots: p.ad.split("").join(" ") };
+          const faceB = p.b.includes("老师") ? { kind: "pose", emoji: "🌟", label: "找老师" } : { kind: "num", big: p.b, dots: p.bd.split("").join(" ") };
           diceStage.innerHTML =
-            buildCubeHtml("dieA", "🔢 数字骰子 A", NUM_FACES, false, false) +
-            `<div style="font-size:52px; font-weight:900;">🤝</div>` +
-            buildCubeHtml("dieB", "🔢 数字骰子 B", NUM_FACES, false, true) +
-            buildCubeHtml("dieP", "🤗 抱姿骰子", POSE_FACES, true, false);
-          diceTimers.push(setTimeout(() => landCube("dieA", faceA), 1000));
-          diceTimers.push(setTimeout(() => landCube("dieB", faceB), 1450));
+            buildToyDieHtml("dieA", "数字 A", NUM_FACES[0], false, false) +
+            `<div class="die-link-icon">🤝</div>` +
+            buildToyDieHtml("dieB", "数字 B", NUM_FACES[1], false, true) +
+            buildToyDieHtml("dieP", "抱姿", POSE_FACES[0], true, false);
+          animateDieRoll("dieA", NUM_FACES, faceA, 960);
+          animateDieRoll("dieB", NUM_FACES, faceB, 1340);
+          animateDieRoll("dieP", POSE_FACES, poseFinal, 1660);
           diceTimers.push(setTimeout(() => {
-            landCube("dieP", poseFinal);
-            finishDiceReveal(`${p.a} ${p.ad} 🤝 ${p.b} ${p.bd}`, 3);
-          }, 1780));
+            g3Rolled = true;
+            finishDiceReveal(`${p.a} 🤝 ${p.b} · ${HUG_POSES[poseIdx]}`, 3);
+          }, 1720));
         } else if (currentScene === 3) {
+          setSceneView(3, "play");
           const n = nextNumSpotRoll();
           const faceA = NUM_FACES[n - 1];
           diceStage.innerHTML =
-            buildCubeHtml("dieA", "🔢 同数字领衔骰子", NUM_FACES, false, false) +
-            buildCubeHtml("dieP", "🤗 抱姿骰子", POSE_FACES, true, true);
-          diceTimers.push(setTimeout(() => landCube("dieA", faceA), 1050));
+            buildToyDieHtml("dieA", "领衔数字", NUM_FACES[0], false, false) +
+            buildToyDieHtml("dieP", "抱姿骰子", POSE_FACES[0], true, true);
+          animateDieRoll("dieA", NUM_FACES, faceA, 1000);
+          animateDieRoll("dieP", POSE_FACES, poseFinal, 1380);
           diceTimers.push(setTimeout(() => {
-            landCube("dieP", poseFinal);
-            finishDiceReveal(`全班一样数字抱！（先数 ${n} ${"●".repeat(n)}）`, 3);
-          }, 1450));
+            g3Rolled = true;
+            finishDiceReveal(`一样数字抱一抱（先数 ${n}）· ${HUG_POSES[poseIdx]}`, 3);
+          }, 1440));
         } else {
-          diceStage.innerHTML = buildCubeHtml("dieP", "🤗 暖暖抱抱骰子", POSE_FACES, false, false);
+          diceStage.innerHTML = buildToyDieHtml("dieP", "抱姿骰子", POSE_FACES[0], false, false);
+          animateDieRoll("dieP", POSE_FACES, poseFinal, 1050);
           diceTimers.push(setTimeout(() => {
-            landCube("dieP", poseFinal);
-            finishDiceReveal("全班一起暖暖大拥抱！", currentScene);
-          }, 1100));
+            finishDiceReveal(`全班一起暖暖抱 · ${HUG_POSES[poseIdx]}`, currentScene);
+          }, 1110));
         }
       }
 
-      function finishDiceReveal(taskLabel, sceneIdx) {
+      function finishDiceReveal(summaryLabel, sceneIdx) {
         diceRolling = false;
         syncFunBadges();
-        diceTitle.textContent = "✨ 魔法骰子停住啦！";
-        diceResultTask.textContent = taskLabel;
-        diceResultPose.textContent = `花式抱抱：${HUG_POSES[poseIdx]}`;
+        diceTitle.textContent = "✨ 骰子停住啦！";
+        diceResultTask.textContent = summaryLabel;
         const slot = getSceneBgmSlot(sceneIdx);
         document.getElementById("diceGoWalkBtn").textContent = `🎵 放《${slot.title}》开始走圈！`;
         diceResult.classList.add("show");
