@@ -53,7 +53,7 @@
 
     #app {
       position: relative; z-index: 1; width: 100vw; height: 100vh;
-      display: flex; flex-direction: column; padding: 14px 24px 82px; gap: 12px;
+      display: flex; flex-direction: column; padding: 10px 20px 76px; gap: 8px;
     }
 
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -92,6 +92,64 @@
     .pill-btn.freeze-btn { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #ffffff; }
     .pill-btn.rest-btn { background: linear-gradient(135deg, #a7f3d0, #34d399); color: #064e3b; }
     .pill-btn.sun-btn { background: linear-gradient(135deg, #fde047, #f59e0b); color: #451a03; }
+    .pill-btn.bgm-btn { background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #4c1d95; border-color: #c4b5fd; }
+    .pill-btn.bgm-btn.ready { background: linear-gradient(135deg, #dcfce7, #86efac); color: #14532d; border-color: #22c55e; }
+
+    /* Linear Classroom Flow Stepper Bar */
+    .flow-bar {
+      width: min(1820px, 98vw); margin: 0 auto;
+      background: var(--card); border: 3px solid #bae6fd; border-radius: 20px;
+      padding: 6px 12px; box-shadow: 0 6px 18px rgba(15, 37, 68, 0.08);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .flow-steps {
+      display: flex; align-items: center; gap: 6px; overflow-x: auto; flex: 1; min-width: 0;
+    }
+    .flow-step {
+      border: 2px solid #e2e8f0; background: #f8fafc; color: #475569;
+      font-size: 13px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .flow-step.done { background: #dcfce7; border-color: #4ade80; color: #166534; }
+    .flow-step.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #fde047;
+      color: #ffffff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); transform: scale(1.03);
+    }
+    .flow-arrow { color: #94a3b8; font-weight: 900; font-size: 13px; flex: none; }
+    .flow-cta-group { display: flex; align-items: center; gap: 8px; flex: none; }
+    .flow-next-btn {
+      border: 3px solid #fde047; background: linear-gradient(135deg, #0284c7, #7c3aed);
+      color: #ffffff; font-size: 15px; font-weight: 900; padding: 7px 18px;
+      border-radius: 999px; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3); transition: transform 0.14s ease;
+    }
+    .flow-next-btn:hover { transform: translateY(-1px); }
+    .flow-next-btn:active { transform: scale(0.96); }
+    .flow-sub-btn {
+      border: 2px solid #cbd5e1; background: #ffffff; color: #0f2544;
+      font-size: 13px; font-weight: 900; padding: 6px 12px; border-radius: 999px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .flow-sub-btn:hover { border-color: #0284c7; color: #0284c7; }
+
+    /* Per-Stage Mini BGM Strip */
+    .bgm-strip {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #f5f3ff; border: 2px solid #ddd6fe; border-radius: 14px;
+      padding: 6px 12px; font-size: 14px; font-weight: 800; color: #4c1d95;
+    }
+    .bgm-strip.playing { background: #ecfdf5; border-color: #34d399; color: #065f46; }
+    .bgm-strip-left { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; }
+    .bgm-dot { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; flex: none; }
+    .bgm-dot.loaded { background: #22c55e; }
+    .bgm-dot.playing { background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25); }
+    .bgm-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bgm-mini-btns { display: flex; gap: 6px; flex: none; }
+    .bgm-mini-btn {
+      border: 2px solid #c4b5fd; background: #ffffff; color: #4c1d95;
+      font-size: 12px; font-weight: 900; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .bgm-mini-btn:hover { background: #ede9fe; }
 
     .scene-host { flex: 1; position: relative; min-height: 0; }
     .scene {
@@ -280,15 +338,120 @@
     #restOverlay { background: radial-gradient(circle at center, #e0f2fe 0%, #bae6fd 100%); color: #0c2340; }
     .rest-clock { font-size: clamp(78px, 11vw, 134px); font-weight: 900; color: #0284c7; font-variant-numeric: tabular-nums; }
 
-    #boxOverlay { background: radial-gradient(circle at center, rgba(30, 58, 138, 0.96) 0%, rgba(12, 35, 64, 0.98) 100%); color: #ffffff; }
-    .ice-box-emoji { font-size: 136px; line-height: 1; animation: wiggleIce 0.55s ease-in-out infinite; }
-    @keyframes wiggleIce { 0%,100% { transform: rotate(-7deg) scale(1); } 50% { transform: rotate(7deg) scale(1.1); } }
-    .ice-box-result {
-      background: #ffffff; color: #0c2340; border: 6px solid #fde047; border-radius: 32px;
-      padding: 26px 48px; box-shadow: 0 22px 54px rgba(0,0,0,0.45); display: none;
-      flex-direction: column; align-items: center; gap: 12px;
+    /* 3D Tumbling Magic Dice Overlay (M) */
+    #diceOverlay {
+      background: radial-gradient(circle at center, rgba(30, 58, 138, 0.96) 0%, rgba(10, 25, 52, 0.98) 100%);
+      color: #ffffff; cursor: default;
     }
-    .ice-box-result.show { display: flex; animation: boxPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .dice-stage {
+      display: flex; align-items: center; justify-content: center; gap: 38px;
+      flex-wrap: wrap; padding: 14px 20px; perspective: 1100px;
+    }
+    .die-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .die-label {
+      font-size: 18px; font-weight: 900; color: #bae6fd; letter-spacing: 1px;
+    }
+    .die-scene {
+      width: 156px; height: 156px; perspective: 700px;
+    }
+    .die-scene.small { width: 132px; height: 132px; }
+    .die-cube {
+      width: 100%; height: 100%; position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-16deg) rotateY(20deg);
+      transition: transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    .die-cube.rolling {
+      animation: dieTumble 0.42s linear infinite;
+    }
+    .die-cube.rolling-alt {
+      animation: dieTumbleAlt 0.46s linear infinite;
+    }
+    .die-cube.landed {
+      animation: dieBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes dieTumble {
+      0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+      50% { transform: rotateX(180deg) rotateY(240deg) rotateZ(90deg); }
+      100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+    }
+    @keyframes dieTumbleAlt {
+      0% { transform: rotateX(40deg) rotateY(0deg) rotateZ(0deg); }
+      50% { transform: rotateX(220deg) rotateY(-200deg) rotateZ(-90deg); }
+      100% { transform: rotateX(400deg) rotateY(-360deg) rotateZ(-180deg); }
+    }
+    @keyframes dieBounce {
+      0% { transform: scale(1.25) rotateX(-24deg) rotateY(18deg); }
+      55% { transform: scale(0.92) rotateX(-8deg) rotateY(10deg); }
+      100% { transform: scale(1) rotateX(-14deg) rotateY(14deg); }
+    }
+    .die-face {
+      position: absolute; inset: 0; border-radius: 26px;
+      border: 5px solid #ffffff; box-shadow: inset 0 0 22px rgba(255,255,255,0.35), 0 12px 26px rgba(0,0,0,0.3);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 900; color: #ffffff; text-shadow: 0 3px 8px rgba(0,0,0,0.28);
+      backface-visibility: hidden; padding: 8px; text-align: center;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+    }
+    .die-face .df-big { font-size: 56px; line-height: 1.05; }
+    .die-face .df-sub { font-size: 20px; margin-top: 4px; letter-spacing: 3px; }
+    .die-scene .f-front  { transform: rotateY(0deg) translateZ(78px); }
+    .die-scene .f-back   { transform: rotateY(180deg) translateZ(78px); }
+    .die-scene .f-right  { transform: rotateY(90deg) translateZ(78px); }
+    .die-scene .f-left   { transform: rotateY(-90deg) translateZ(78px); }
+    .die-scene .f-top    { transform: rotateX(90deg) translateZ(78px); }
+    .die-scene .f-bottom { transform: rotateX(-90deg) translateZ(78px); }
+    .die-scene.small .f-front  { transform: rotateY(0deg) translateZ(66px); }
+    .die-scene.small .f-back   { transform: rotateY(180deg) translateZ(66px); }
+    .die-scene.small .f-right  { transform: rotateY(90deg) translateZ(66px); }
+    .die-scene.small .f-left   { transform: rotateY(-90deg) translateZ(66px); }
+    .die-scene.small .f-top    { transform: rotateX(90deg) translateZ(66px); }
+    .die-scene.small .f-bottom { transform: rotateX(-90deg) translateZ(66px); }
+    .die-scene.small .die-face .df-big { font-size: 40px; }
+    .die-scene.small .die-face .df-sub { font-size: 16px; letter-spacing: 0; }
+    .dice-result-card {
+      background: #ffffff; color: #0c2340; border: 6px solid #fde047; border-radius: 30px;
+      padding: 20px 42px; box-shadow: 0 22px 54px rgba(0,0,0,0.45); display: none;
+      flex-direction: column; align-items: center; gap: 10px; max-width: 90vw;
+    }
+    .dice-result-card.show { display: flex; animation: boxPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .dice-actions { display: flex; gap: 12px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
+
+    /* Music Drawer Modal */
+    #musicModal {
+      background: rgba(12, 35, 64, 0.82); backdrop-filter: blur(6px); cursor: default;
+    }
+    .music-card {
+      width: min(760px, 94vw); max-height: 88vh; overflow-y: auto;
+      background: #ffffff; color: #0f2544; border-radius: 28px;
+      border: 5px solid #38bdf8; padding: 22px 26px; text-align: left;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 14px;
+    }
+    .music-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .music-head h2 { margin: 0; font-size: 24px; color: #0c2340; }
+    .music-dropzone {
+      border: 3px dashed #7c3aed; background: #f5f3ff; border-radius: 20px;
+      padding: 16px; text-align: center; cursor: pointer; transition: all 0.15s ease;
+    }
+    .music-dropzone.dragover { background: #ede9fe; border-color: #2563eb; transform: scale(1.01); }
+    .music-dropzone strong { display: block; font-size: 17px; color: #4c1d95; margin-bottom: 4px; }
+    .music-dropzone span { font-size: 13px; color: #64748b; }
+    .music-slot {
+      display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+      background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 10px 14px;
+    }
+    .music-slot.loaded { background: #f0fdf4; border-color: #86efac; }
+    .music-slot-title { font-size: 16px; font-weight: 900; color: #0c2340; }
+    .music-slot-sub { font-size: 12px; color: #475569; margin-top: 2px; }
+    .music-slot-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .music-vol-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 14px; padding: 10px 14px;
+      font-size: 14px; font-weight: 800; color: #0369a1;
+    }
+    .music-vol-row input[type="range"] { flex: 1; accent-color: #0284c7; }
 
     /* Teacher Cue Drawer (T) */
     #teacherTip {
@@ -336,12 +499,22 @@
         <span class="castle-status" id="castleStatus">冰封 1/5</span>
       </div>
       <div class="top-actions">
+        <button class="pill-btn bgm-btn" id="musicDrawerBtn" title="导入本课 4 首走圈 BGM">🎵 音乐 0/4</button>
         <button class="pill-btn sun-btn" id="sunBtn" title="快捷键 S">☀️ 暖暖出太阳 (S)</button>
         <button class="pill-btn rest-btn" id="restBtn" title="快捷键 B">🧊 休息 (B)</button>
         <button class="pill-btn" id="soundBtn" title="快捷键 V">🔊 声音：开</button>
         <button class="pill-btn freeze-btn" id="freezeBtn" title="快捷键 R">❄️ 小雪人 (R)</button>
       </div>
     </header>
+
+    <!-- Linear Classroom Stepper Bar -->
+    <div class="flow-bar" aria-label="课堂推进引导条">
+      <div class="flow-steps" id="flowSteps"></div>
+      <div class="flow-cta-group">
+        <button class="flow-next-btn" id="flowNextBtn" title="快捷键 Enter">▶ ① 播放热身动画 (Enter)</button>
+        <button class="flow-sub-btn" id="flowStageNextBtn" title="直接进入下一关">下一关 ➡</button>
+      </div>
+    </div>
 
     <main class="scene-host">
       <!-- Scene 0: Warmup (0-5m) -->
@@ -358,6 +531,13 @@
             </div>
           </div>
           <div class="panel">
+            <div class="bgm-strip" data-bgm-strip="0">
+              <div class="bgm-strip-left"><span class="bgm-dot"></span><span class="bgm-name">🎵 热身曲：Let It Go</span></div>
+              <div class="bgm-mini-btns">
+                <button class="bgm-mini-btn" data-bgm-toggle="0">▶ 放音乐</button>
+                <button class="bgm-mini-btn" data-bgm-restart="0" title="从头播放">⏮</button>
+              </div>
+            </div>
             <h2 class="panel-title">🏷️ 看看自己的小贴纸</h2>
             <div class="rollcall-banner" id="rollcallBanner">点一点颜色或数字，举举小手！</div>
             <div class="rollcall-grid">
@@ -391,6 +571,12 @@
             </div>
           </div>
           <div class="panel">
+            <div class="bgm-strip" data-bgm-strip="1">
+              <div class="bgm-strip-left"><span class="bgm-dot"></span><span class="bgm-name">🎵 本段：Waka Waka</span></div>
+              <div class="bgm-mini-btns">
+                <button class="bgm-mini-btn" data-bgm-restart="1" title="从头播放">⏮ 从头</button>
+              </div>
+            </div>
             <div class="fun-strip">
               <button class="fun-badge" data-cycle-walk>🐾 走法：<span class="walk-label">🐰 小兔子轻轻跳</span></button>
               <button class="fun-badge pose" data-cycle-pose>🤗 抱姿：<span class="pose-label">🤗 不倒翁摇三下</span></button>
@@ -412,7 +598,7 @@
               <button class="action-btn stop-btn" id="g1StopBtn">⏹ 停止 · 抱一抱</button>
             </div>
             <div class="chips-row">
-              <button class="action-btn magic" data-open-box>🎁 魔法冰盒 (M)</button>
+              <button class="action-btn magic" data-open-dice>🎲 扔人数骰子 (M)</button>
             </div>
           </div>
         </div>
@@ -435,6 +621,12 @@
             </div>
           </div>
           <div class="panel">
+            <div class="bgm-strip" data-bgm-strip="2">
+              <div class="bgm-strip-left"><span class="bgm-dot"></span><span class="bgm-name">🎵 本段：Dai Dai</span></div>
+              <div class="bgm-mini-btns">
+                <button class="bgm-mini-btn" data-bgm-restart="2" title="从头播放">⏮ 从头</button>
+              </div>
+            </div>
             <div class="fun-strip">
               <button class="fun-badge" data-cycle-walk>🐾 走法：<span class="walk-label">🦊 小狐狸踮脚悄悄走</span></button>
               <button class="fun-badge pose" data-cycle-pose>🤗 抱姿：<span class="pose-label">🙌 抱好举高高喊耶</span></button>
@@ -442,19 +634,19 @@
             <div class="mode-pill walking" id="g2Pill">🦊 小狐狸踮脚悄悄走</div>
 
             <div class="color-islands" id="g2SameView">
-              <div class="color-island" style="background:#e11d48;">🦊 红抱红</div>
-              <div class="color-island" style="background:#ca8a04;">⛄ 黄抱黄</div>
-              <div class="color-island" style="background:#0284c7;">🐰 蓝抱蓝</div>
-              <div class="color-island" style="background:#16a34a;">🦥 绿抱绿</div>
+              <div class="color-island" style="background:#e11d48;">🔴 红抱红</div>
+              <div class="color-island" style="background:#ca8a04;">🟡 黄抱黄</div>
+              <div class="color-island" style="background:#0284c7;">🔵 蓝抱蓝</div>
+              <div class="color-island" style="background:#16a34a;">🟢 绿抱绿</div>
             </div>
 
             <div class="single-pair-box" id="g2PairView" style="display:none;">
               <div class="pair-hero">
-                <div class="pair-pill" id="g2PairA" style="background:#e11d48;">🦊 红宝宝</div>
+                <div class="pair-pill" id="g2PairA" style="background:#e11d48;">🔴 红贴纸</div>
                 <span class="pair-link">🤝</span>
-                <div class="pair-pill" id="g2PairB" style="background:#ca8a04;">⛄ 黄宝宝</div>
+                <div class="pair-pill" id="g2PairB" style="background:#ca8a04;">🟡 黄贴纸</div>
               </div>
-              <button class="pill-btn" id="g2NextPairBtn">🔄 换一对好朋友</button>
+              <button class="pill-btn" id="g2NextPairBtn">🔄 手动换一对</button>
             </div>
 
             <div class="game-controls">
@@ -462,7 +654,7 @@
               <button class="action-btn stop-btn" id="g2StopBtn">⏹ 停止 · 抱一抱</button>
             </div>
             <div class="chips-row">
-              <button class="action-btn magic" data-open-box>🎁 魔法冰盒 (M)</button>
+              <button class="action-btn magic" data-open-dice>🎲 扔颜色骰子 (M)</button>
             </div>
           </div>
         </div>
@@ -485,6 +677,12 @@
             </div>
           </div>
           <div class="panel">
+            <div class="bgm-strip" data-bgm-strip="3">
+              <div class="bgm-strip-left"><span class="bgm-dot"></span><span class="bgm-name">🎵 本段：Let It Go（高潮）</span></div>
+              <div class="bgm-mini-btns">
+                <button class="bgm-mini-btn" data-bgm-restart="3" title="从头播放">⏮ 从头</button>
+              </div>
+            </div>
             <div class="fun-strip">
               <button class="fun-badge" data-cycle-walk>🐾 走法：<span class="walk-label">🐻 小熊拍肚大步走</span></button>
               <button class="fun-badge pose" data-cycle-pose>🤗 抱姿：<span class="pose-label">⛄ 蹲下缩成小雪球</span></button>
@@ -505,7 +703,7 @@
                 <span class="pair-link">🤝</span>
                 <div class="pair-pill" id="g3PairB" style="background:#16a34a;"><span>2</span><span class="sub-dots">●●</span></div>
               </div>
-              <button class="pill-btn" id="g3NextPairBtn">🔄 换一对数字朋友</button>
+              <button class="pill-btn" id="g3NextPairBtn">🔄 手动换一对</button>
             </div>
 
             <div class="game-controls">
@@ -513,7 +711,7 @@
               <button class="action-btn stop-btn" id="g3StopBtn">⏹ 停止 · 抱一抱</button>
             </div>
             <div class="chips-row">
-              <button class="action-btn magic" data-open-box>🎁 魔法冰盒 (M)</button>
+              <button class="action-btn magic" data-open-dice>🎲 扔数字骰子 (M)</button>
             </div>
           </div>
         </div>
@@ -533,6 +731,13 @@
             </div>
           </div>
           <div class="panel">
+            <div class="bgm-strip" data-bgm-strip="4">
+              <div class="bgm-strip-left"><span class="bgm-dot"></span><span class="bgm-name">🎵 放松曲：在那天回不去的路上</span></div>
+              <div class="bgm-mini-btns">
+                <button class="bgm-mini-btn" data-bgm-toggle="4">▶ 放音乐</button>
+                <button class="bgm-mini-btn" data-bgm-restart="4" title="从头播放">⏮</button>
+              </div>
+            </div>
             <div class="chips-row">
               <button class="chip selected" id="tabBreathBtn">🫧 吹雪花深呼吸</button>
               <button class="chip" id="tabAwardBtn">🏰 解冻城堡放烟花 (空格)</button>
@@ -569,14 +774,39 @@
     <div class="rest-clock" id="restClock">01:00</div>
   </div>
 
-  <!-- Mystery Ice Box Overlay (M) -->
-  <div class="overlay" id="boxOverlay" role="dialog" aria-label="魔法冰盒抽题">
-    <div class="ice-box-emoji" id="boxEmoji">🎁❄️</div>
-    <h1 class="freeze-title" id="boxTitle" style="font-size:52px;">三、二、一，魔法冰盒开！</h1>
-    <div class="ice-box-result" id="boxResult">
-      <div style="font-size:56px; font-weight:900; color:#0284c7;" id="boxResultTask">2 个人抱一抱 ●●</div>
-      <div style="font-size:32px; font-weight:900; color:#be185d;" id="boxResultPose">🤗 花式抱抱：不倒翁摇三下</div>
-      <div style="font-size:20px; font-weight:800; color:#475569;">轻点屏幕或按空格开始挑战！</div>
+  <!-- 3D Magic Dice Overlay (M) -->
+  <div class="overlay" id="diceOverlay" role="dialog" aria-label="3D 魔法骰子抽题">
+    <h1 class="freeze-title" id="diceTitle" style="font-size:46px;">🎲 三、二、一，扔魔法骰子！</h1>
+    <div class="dice-stage" id="diceStage"></div>
+    <div class="dice-result-card" id="diceResult">
+      <div style="font-size:clamp(34px, 4vw, 54px); font-weight:900; color:#0284c7;" id="diceResultTask">2 个人抱一抱 ●●</div>
+      <div style="font-size:clamp(22px, 2.4vw, 30px); font-weight:900; color:#be185d;" id="diceResultPose">🤗 花式抱抱：不倒翁摇三下</div>
+      <div class="dice-actions">
+        <button class="action-btn start-btn" id="diceGoWalkBtn">🎵 放音乐开始走圈！</button>
+        <button class="action-btn magic" id="diceRerollBtn">🎲 再扔一次</button>
+        <button class="pill-btn" id="diceCloseBtn">收起</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Per-Stage BGM Import & Control Modal -->
+  <div class="overlay" id="musicModal" role="dialog" aria-label="课堂专属背景音乐管理">
+    <div class="music-card">
+      <div class="music-head">
+        <h2>🎵 课堂分段背景音乐设置</h2>
+        <button class="pill-btn" id="musicCloseBtn">✕ 关闭</button>
+      </div>
+      <div class="music-dropzone" id="musicDropzone">
+        <strong>📂 把本地 4 首 MP3 一次性拖到这里，或点此多选导入</strong>
+        <span>自动按歌名匹配：Let It Go · Waka Waka · Dai Dai · 薛之谦《在那天回不去的路上》（也可放在本地 ./music/ 文件夹自动加载；未放文件时自动启用各段独立轻快节拍）</span>
+        <input type="file" id="musicBatchInput" accept="audio/*" multiple style="display:none;" />
+      </div>
+      <div class="music-vol-row">
+        <span>🔊 背景音乐音量</span>
+        <input type="range" id="bgmVolRange" min="10" max="100" value="75" />
+        <span id="bgmVolLabel">75%</span>
+      </div>
+      <div id="musicSlotsHost" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
   </div>
 
@@ -660,18 +890,275 @@
       }
       function playPop() { playTone(587.33, 0.12, "sine", 0.18, 0); playTone(783.99, 0.14, "sine", 0.16, 0.05); }
 
+      // ===== Per-Stage BGM Engine (4 Song Slots + 4 Distinct Fallback Melodies) =====
+      const BGM_SLOTS = [
+        {
+          id: "letitgo",
+          title: "Let It Go",
+          stagesLabel: "热身导入 (0-5m) & 游戏三·数字抱 (25-35m)",
+          defaultFile: "./music/01-let-it-go.mp3",
+          matchRe: /let[\s_-]*it[\s_-]*go|frozen|冰雪|随它/i,
+          fallbackNotes: [392.0, 440.0, 523.25, 659.25, 587.33, 523.25, 440.0, 493.88],
+          fallbackTempo: 390,
+          audio: null,
+          loaded: false,
+          sourceName: "",
+        },
+        {
+          id: "wakawaka",
+          title: "Waka Waka",
+          stagesLabel: "游戏一 · 按人数抱一抱 (5-15m)",
+          defaultFile: "./music/02-waka-waka.mp3",
+          matchRe: /waka|shakira|世界杯/i,
+          fallbackNotes: [523.25, 659.25, 783.99, 783.99, 880.0, 783.99, 659.25, 587.33],
+          fallbackTempo: 320,
+          audio: null,
+          loaded: false,
+          sourceName: "",
+        },
+        {
+          id: "daidai",
+          title: "Dai Dai",
+          stagesLabel: "游戏二 · 按颜色抱一抱 (15-25m)",
+          defaultFile: "./music/03-dai-dai.mp3",
+          matchRe: /dai[\s_-]*dai|daidai|呆呆/i,
+          fallbackNotes: [587.33, 739.99, 880.0, 739.99, 659.25, 739.99, 587.33, 493.88],
+          fallbackTempo: 340,
+          audio: null,
+          loaded: false,
+          sourceName: "",
+        },
+        {
+          id: "xuezhiqian",
+          title: "薛之谦《在那天回不去的路上》",
+          stagesLabel: "放松总结 · 吹雪花深呼吸 (35-40m)",
+          defaultFile: "./music/05-xue-zhiqian.mp3",
+          matchRe: /薛|回去|路上|xue|lu[\s_-]*shang/i,
+          fallbackNotes: [329.63, 392.0, 440.0, 523.25, 493.88, 440.0, 392.0, 329.63],
+          fallbackTempo: 560,
+          audio: null,
+          loaded: false,
+          sourceName: "",
+        },
+      ];
+      const SCENE_BGM_MAP = ["letitgo", "wakawaka", "daidai", "letitgo", "xuezhiqian"];
+      const bgmById = Object.fromEntries(BGM_SLOTS.map((s) => [s.id, s]));
+
+      let bgmVolume = 0.75;
+      let activeBgmSlotId = null;
+      let bgmFadeRaf = null;
       let walkTimer = null, walkStep = 0;
-      const WALK_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 659.25];
-      function startWalkBeat() {
-        stopWalkBeat();
-        walkTimer = setInterval(() => {
-          if (!soundEnabled) return;
-          playTone(WALK_NOTES[walkStep % WALK_NOTES.length], 0.17, "triangle", 0.15, 0);
-          if (walkStep % 2 === 0) playTone(261.63, 0.15, "sine", 0.1, 0);
-          walkStep++;
-        }, 380);
+
+      function getSceneBgmSlot(sceneIdx) {
+        return bgmById[SCENE_BGM_MAP[sceneIdx] || "letitgo"];
       }
-      function stopWalkBeat() { if (walkTimer) { clearInterval(walkTimer); walkTimer = null; } }
+
+      function attachAudioToSlot(slot, srcUrl, label, isObjectUrl = false) {
+        if (slot.audio) {
+          slot.audio.pause();
+          if (slot._objUrl) { URL.revokeObjectURL(slot._objUrl); slot._objUrl = null; }
+        }
+        const a = new Audio();
+        a.loop = true;
+        a.preload = "auto";
+        a.src = srcUrl;
+        slot.audio = a;
+        if (isObjectUrl) slot._objUrl = srcUrl;
+        a.addEventListener("loadedmetadata", () => {
+          slot.loaded = true;
+          slot.sourceName = label;
+          updateBgmUi();
+        }, { once: true });
+        a.addEventListener("error", () => {
+          if (!isObjectUrl) {
+            slot.loaded = false;
+            slot.sourceName = "";
+            slot.audio = null;
+            updateBgmUi();
+          }
+        }, { once: true });
+        a.load();
+      }
+
+      // Probe ./music/*.mp3 automatically on load
+      BGM_SLOTS.forEach((slot) => attachAudioToSlot(slot, slot.defaultFile, slot.defaultFile.split("/").pop(), false));
+
+      function stopWalkBeat() {
+        if (walkTimer) { clearInterval(walkTimer); walkTimer = null; }
+        if (bgmFadeRaf) { cancelAnimationFrame(bgmFadeRaf); bgmFadeRaf = null; }
+        BGM_SLOTS.forEach((s) => {
+          if (s.audio && !s.audio.paused) s.audio.pause();
+        });
+        activeBgmSlotId = null;
+        updateBgmUi();
+      }
+
+      function startStageBgm(sceneIdx = currentScene, fromStart = false) {
+        stopWalkBeat();
+        if (!soundEnabled) return;
+        const slot = getSceneBgmSlot(sceneIdx);
+        activeBgmSlotId = slot.id;
+        if (slot.loaded && slot.audio) {
+          if (fromStart) slot.audio.currentTime = 0;
+          slot.audio.volume = 0.01;
+          slot.audio.play().catch(() => {});
+          const t0 = performance.now();
+          const fadeMs = 300;
+          const stepFade = (now) => {
+            if (activeBgmSlotId !== slot.id || !slot.audio || slot.audio.paused) return;
+            const p = Math.min(1, (now - t0) / fadeMs);
+            slot.audio.volume = Math.max(0.01, bgmVolume * p);
+            if (p < 1) bgmFadeRaf = requestAnimationFrame(stepFade);
+          };
+          bgmFadeRaf = requestAnimationFrame(stepFade);
+        } else {
+          // Per-stage distinct fallback melody when local MP3 is not loaded yet
+          walkStep = 0;
+          const notes = slot.fallbackNotes;
+          walkTimer = setInterval(() => {
+            if (!soundEnabled) return;
+            const peak = 0.16 * bgmVolume;
+            playTone(notes[walkStep % notes.length], 0.18, "triangle", peak, 0);
+            if (walkStep % 2 === 0) playTone(notes[0] / 2, 0.16, "sine", peak * 0.65, 0);
+            walkStep++;
+          }, slot.fallbackTempo);
+        }
+        updateBgmUi();
+      }
+
+      function toggleStageBgm(sceneIdx) {
+        const slot = getSceneBgmSlot(sceneIdx);
+        if (activeBgmSlotId === slot.id) stopWalkBeat();
+        else { pauseAllVideos(); startStageBgm(sceneIdx, false); }
+      }
+
+      function restartStageBgm(sceneIdx) {
+        const slot = getSceneBgmSlot(sceneIdx);
+        if (slot.audio) slot.audio.currentTime = 0;
+        if (activeBgmSlotId === slot.id) startStageBgm(sceneIdx, true);
+        else playPop();
+      }
+
+      function updateBgmUi() {
+        const loadedCount = BGM_SLOTS.filter((s) => s.loaded).length;
+        const drawerBtn = document.getElementById("musicDrawerBtn");
+        if (drawerBtn) {
+          drawerBtn.textContent = `🎵 音乐 ${loadedCount}/4`;
+          drawerBtn.classList.toggle("ready", loadedCount === 4);
+        }
+        document.querySelectorAll("[data-bgm-strip]").forEach((strip) => {
+          const idx = Number(strip.dataset.bgmStrip);
+          const slot = getSceneBgmSlot(idx);
+          const isPlaying = activeBgmSlotId === slot.id && idx === currentScene;
+          strip.classList.toggle("playing", isPlaying);
+          const dot = strip.querySelector(".bgm-dot");
+          if (dot) {
+            dot.classList.toggle("loaded", slot.loaded);
+            dot.classList.toggle("playing", isPlaying);
+          }
+          const nameEl = strip.querySelector(".bgm-name");
+          if (nameEl) {
+            const prefix = idx === 0 ? "热身曲" : (idx === 4 ? "放松曲" : "走圈曲");
+            const badge = slot.loaded ? "MP3就绪" : "内置节拍";
+            nameEl.textContent = `🎵 ${prefix}：${slot.title}（${badge}）`;
+          }
+          const togBtn = strip.querySelector("[data-bgm-toggle]");
+          if (togBtn) togBtn.textContent = isPlaying ? "⏸ 暂停" : "▶ 放音乐";
+        });
+        renderMusicDrawerSlots();
+      }
+
+      const musicModal = document.getElementById("musicModal");
+      const musicSlotsHost = document.getElementById("musicSlotsHost");
+      function renderMusicDrawerSlots() {
+        if (!musicSlotsHost) return;
+        musicSlotsHost.innerHTML = BGM_SLOTS.map((s) => {
+          const isPlaying = activeBgmSlotId === s.id;
+          return `
+            <div class="music-slot ${s.loaded ? "loaded" : ""}">
+              <div>
+                <div class="music-slot-title">${s.loaded ? "✅" : "🟡"} ${s.title}</div>
+                <div class="music-slot-sub">用于：${s.stagesLabel} · 默认文件名：<code>${s.defaultFile}</code>${s.loaded ? `（已加载：${s.sourceName}）` : "（未加载时播专属内置节拍）"}</div>
+              </div>
+              <div class="music-slot-actions">
+                <button class="bgm-mini-btn" data-slot-preview="${s.id}">${isPlaying ? "⏹ 停止" : "▶ 试听"}</button>
+                <button class="bgm-mini-btn" data-slot-pick="${s.id}">📂 选文件</button>
+                <input type="file" accept="audio/*" data-slot-input="${s.id}" style="display:none;" />
+              </div>
+            </div>`;
+        }).join("");
+        musicSlotsHost.querySelectorAll("[data-slot-preview]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.slotPreview;
+            if (activeBgmSlotId === id) { stopWalkBeat(); return; }
+            const sceneIdx = SCENE_BGM_MAP.indexOf(id);
+            pauseAllVideos();
+            startStageBgm(sceneIdx >= 0 ? sceneIdx : 0, false);
+          });
+        });
+        musicSlotsHost.querySelectorAll("[data-slot-pick]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const inp = musicSlotsHost.querySelector(`[data-slot-input="${btn.dataset.slotPick}"]`);
+            if (inp) inp.click();
+          });
+        });
+        musicSlotsHost.querySelectorAll("[data-slot-input]").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            const file = inp.files && inp.files[0];
+            if (!file) return;
+            const slot = bgmById[inp.dataset.slotInput];
+            attachAudioToSlot(slot, URL.createObjectURL(file), file.name, true);
+            playPop();
+          });
+        });
+      }
+
+      function importAudioFiles(fileList) {
+        const files = Array.from(fileList || []).filter((f) => f.type.startsWith("audio/") || /\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(f.name));
+        const unmatched = [];
+        files.forEach((f) => {
+          const hit = BGM_SLOTS.find((s) => s.matchRe.test(f.name));
+          if (hit) attachAudioToSlot(hit, URL.createObjectURL(f), f.name, true);
+          else unmatched.push(f);
+        });
+        unmatched.forEach((f) => {
+          const empty = BGM_SLOTS.find((s) => !s.loaded);
+          if (empty) attachAudioToSlot(empty, URL.createObjectURL(f), f.name, true);
+        });
+        if (files.length > 0) playChime();
+      }
+
+      document.getElementById("musicDrawerBtn").addEventListener("click", () => {
+        renderMusicDrawerSlots();
+        musicModal.classList.add("show");
+      });
+      document.getElementById("musicCloseBtn").addEventListener("click", () => musicModal.classList.remove("show"));
+      musicModal.addEventListener("click", (e) => { if (e.target === musicModal) musicModal.classList.remove("show"); });
+      const dropzone = document.getElementById("musicDropzone");
+      const batchInput = document.getElementById("musicBatchInput");
+      dropzone.addEventListener("click", () => batchInput.click());
+      batchInput.addEventListener("change", () => { importAudioFiles(batchInput.files); batchInput.value = ""; });
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+      dropzone.addEventListener("drop", (e) => { e.preventDefault(); dropzone.classList.remove("dragover"); importAudioFiles(e.dataTransfer.files); });
+      const bgmVolRange = document.getElementById("bgmVolRange");
+      const bgmVolLabel = document.getElementById("bgmVolLabel");
+      bgmVolRange.addEventListener("input", () => {
+        bgmVolume = Number(bgmVolRange.value) / 100;
+        bgmVolLabel.textContent = `${bgmVolRange.value}%`;
+        if (activeBgmSlotId && bgmById[activeBgmSlotId]?.audio) bgmById[activeBgmSlotId].audio.volume = bgmVolume;
+      });
+      document.querySelectorAll("[data-bgm-toggle]").forEach((btn) =>
+        btn.addEventListener("click", () => toggleStageBgm(Number(btn.dataset.bgmToggle)))
+      );
+      document.querySelectorAll("[data-bgm-restart]").forEach((btn) =>
+        btn.addEventListener("click", () => restartStageBgm(Number(btn.dataset.bgmRestart)))
+      );
+
+      // Video Mutex: playing any demo video automatically stops BGM
+      document.querySelectorAll(".stage-video").forEach((v) => {
+        v.addEventListener("play", () => { stopWalkBeat(); setWeather("normal"); });
+      });
 
       // Snowstorm & Sunshine Weather FX
       const weatherFx = document.getElementById("weatherFx");
@@ -736,11 +1223,11 @@
       const tipBody = document.getElementById("teacherTipBody");
 
       const TEACHER_TIPS = [
-        "按 P 播 24 秒企鹅走+小雪人完整动画 → 拉大圈摇摆走 → 点右侧亮灯认贴纸 → 练 1 次 R 键小雪人！",
-        "按 P 播 24 秒兔子跳+大风雪抱抱动画 → 请害羞娃按 M 开魔法冰盒抽人数+抱姿 → Space 刮风雪抱抱 → 喊「暖暖的」按 S 出太阳！",
-        "玩法一按 P 播狐狸踮脚走动画；按 B 休息 1 分钟后切玩法二自动播冰盒找朋友动画，按 M 抽一对颜色，抱完按 S 出太阳！",
-        "玩法一按 P 播小熊大步走数圆点动画；休息后切玩法二播冰蝴蝶 1 找 2 动画，按 M 每次抽一对，5 号宝宝跑来抱老师！",
-        "按 P 播深呼吸+5 星解冻城堡动画 → 坐圈呼雪花 2 分钟 → 按空格放烟花解冻城堡拍大合影！",
+        "按 Enter 一路顺推：播 24 秒动画 → 放《Let It Go》转圈圈 → 点亮认贴纸 → 练 1 次 R 键艾莎小雪人！",
+        "按 Enter 顺推：播动画 → 扔 3D 人数骰子 (M) → 放《Waka Waka》走圈 → 停音乐风雪抱 → 按 S 出太阳！",
+        "玩法一播 03a 动画后放《Dai Dai》同色抱；按 B 休息 1 分钟后切玩法二，扔双色 3D 骰子抽一对好朋友！",
+        "玩法一播 04a 动画后放《Let It Go》数数字抱；休息后切玩法二扔双数字 3D 骰子，5 号宝宝抱老师！",
+        "播 05 动画 → 放薛之谦《在那天回不去的路上》吹雪花深呼吸 → 集齐 5 星解冻城堡放烟花大合影！",
       ];
 
       let currentScene = 0, maxVisited = 0;
@@ -804,12 +1291,13 @@
         stageLabel.textContent = scenes[currentScene].dataset.name;
         tipBody.textContent = TEACHER_TIPS[currentScene];
         maxVisited = Math.max(maxVisited, currentScene);
-        // Set recommended animal walk per game
-        if (currentScene === 1) walkIdx = 1;
-        else if (currentScene === 2) walkIdx = 2;
-        else if (currentScene === 3) walkIdx = g3Mode === "same" ? 3 : 4;
+        if (currentScene === 1) { walkIdx = 1; g1State = "idle"; }
+        else if (currentScene === 2) { walkIdx = 2; g2State = "idle"; }
+        else if (currentScene === 3) { walkIdx = g3Mode === "same" ? 3 : 4; g3State = "idle"; }
         syncFunBadges();
         updateCastleStars();
+        updateBgmUi();
+        renderFlowBar();
       }
       navBtns.forEach((b) => b.addEventListener("click", () => goToScene(Number(b.dataset.goto))));
       document.getElementById("prevBtn").addEventListener("click", () => goToScene(currentScene - 1));
@@ -837,10 +1325,13 @@
         setTimeout(() => playVoice("cue-sun"), 160);
         if (currentScene === 1) {
           const p = document.getElementById("g1Pill"); p.className = "mode-pill sunny"; p.textContent = "☀️ 暖暖的！大太阳出来啦！";
+          setFlowStep(1, 5);
         } else if (currentScene === 2) {
           const p = document.getElementById("g2Pill"); p.className = "mode-pill sunny"; p.textContent = "☀️ 暖暖的！大太阳出来啦！";
+          setFlowStep(2, 5);
         } else if (currentScene === 3) {
           const p = document.getElementById("g3Pill"); p.className = "mode-pill sunny"; p.textContent = "☀️ 暖暖的！大太阳出来啦！";
+          setFlowStep(3, 5);
         }
       }
       document.getElementById("sunBtn").addEventListener("click", triggerSunshine);
@@ -861,8 +1352,18 @@
         pauseAllVideos();
         g1State = walking ? "walk" : "stop";
         renderG1();
-        if (walking) { setWeather("normal"); playVoice("cue-walk"); startWalkBeat(); }
-        else { stopWalkBeat(); setWeather("storm"); playWindWhoosh(); setTimeout(() => playVoice(`cue-count-${g1Count}`), 320); }
+        if (walking) {
+          setWeather("normal");
+          playVoice("cue-walk");
+          startStageBgm(1, false);
+          setFlowStep(1, 3);
+        } else {
+          stopWalkBeat();
+          setWeather("storm");
+          playWindWhoosh();
+          setTimeout(() => playVoice(`cue-count-${g1Count}`), 320);
+          setFlowStep(1, 4);
+        }
       }
       function toggleG1() { setG1Walking(g1State !== "walk"); }
       document.getElementById("g1Chips").addEventListener("click", (e) => {
@@ -877,10 +1378,10 @@
       // Scene 2: Color Hug
       let g2Mode = "same", g2PairIdx = 0, g2State = "idle";
       const COLOR_PAIRS = [
-        { a: "🦊 红宝宝", ac: "#e11d48", b: "⛄ 黄宝宝", bc: "#ca8a04" },
-        { a: "🐰 蓝宝宝", ac: "#0284c7", b: "🦥 绿宝宝", bc: "#16a34a" },
-        { a: "🦊 红宝宝", ac: "#e11d48", b: "🐰 蓝宝宝", bc: "#0284c7" },
-        { a: "⛄ 黄宝宝", ac: "#ca8a04", b: "🦥 绿宝宝", bc: "#16a34a" },
+        { a: "🔴 红贴纸", ac: "#e11d48", b: "🟡 黄贴纸", bc: "#ca8a04" },
+        { a: "🔵 蓝贴纸", ac: "#0284c7", b: "🟢 绿贴纸", bc: "#16a34a" },
+        { a: "🔴 红贴纸", ac: "#e11d48", b: "🔵 蓝贴纸", bc: "#0284c7" },
+        { a: "🟡 黄贴纸", ac: "#ca8a04", b: "🟢 绿贴纸", bc: "#16a34a" },
       ];
       function renderG2() {
         const pill = document.getElementById("g2Pill");
@@ -897,17 +1398,29 @@
       }
       function setG2Mode(mode) {
         g2Mode = mode;
+        document.querySelectorAll("#g2ModeChips .chip").forEach((el) => el.classList.toggle("selected", el.dataset.g2 === mode));
         const vid = document.getElementById("vid-2");
         const targetSrc = mode === "same" ? "./videos/03a-color-same.mp4" : "./videos/03b-color-pair.mp4";
         if (!vid.getAttribute("src").endsWith(targetSrc.slice(2))) { vid.pause(); vid.setAttribute("src", targetSrc); vid.load(); }
         renderG2();
+        setFlowStep(2, 0);
       }
       function setG2Walking(walking) {
         pauseAllVideos();
         g2State = walking ? "walk" : "stop";
         renderG2();
-        if (walking) { setWeather("normal"); playVoice("cue-walk"); startWalkBeat(); }
-        else { stopWalkBeat(); setWeather("storm"); playWindWhoosh(); setTimeout(() => playVoice(g2Mode === "same" ? "cue-color-same" : "cue-color-pair"), 320); }
+        if (walking) {
+          setWeather("normal");
+          playVoice("cue-walk");
+          startStageBgm(2, false);
+          setFlowStep(2, 3);
+        } else {
+          stopWalkBeat();
+          setWeather("storm");
+          playWindWhoosh();
+          setTimeout(() => playVoice(g2Mode === "same" ? "cue-color-same" : "cue-color-pair"), 320);
+          setFlowStep(2, 4);
+        }
       }
       function toggleG2() { setG2Walking(g2State !== "walk"); }
       document.getElementById("g2ModeChips").addEventListener("click", (e) => {
@@ -942,18 +1455,30 @@
       }
       function setG3Mode(mode) {
         g3Mode = mode;
+        document.querySelectorAll("#g3ModeChips .chip").forEach((el) => el.classList.toggle("selected", el.dataset.g3 === mode));
         walkIdx = mode === "same" ? 3 : 4;
         const vid = document.getElementById("vid-3");
         const targetSrc = mode === "same" ? "./videos/04a-num-same.mp4" : "./videos/04b-num-pair.mp4";
         if (!vid.getAttribute("src").endsWith(targetSrc.slice(2))) { vid.pause(); vid.setAttribute("src", targetSrc); vid.load(); }
         syncFunBadges();
+        setFlowStep(3, 0);
       }
       function setG3Walking(walking) {
         pauseAllVideos();
         g3State = walking ? "walk" : "stop";
         renderG3();
-        if (walking) { setWeather("normal"); playVoice("cue-walk"); startWalkBeat(); }
-        else { stopWalkBeat(); setWeather("storm"); playWindWhoosh(); setTimeout(() => playVoice(g3Mode === "same" ? "cue-num-same" : "cue-num-pair"), 320); }
+        if (walking) {
+          setWeather("normal");
+          playVoice("cue-walk");
+          startStageBgm(3, false);
+          setFlowStep(3, 3);
+        } else {
+          stopWalkBeat();
+          setWeather("storm");
+          playWindWhoosh();
+          setTimeout(() => playVoice(g3Mode === "same" ? "cue-num-same" : "cue-num-pair"), 320);
+          setFlowStep(3, 4);
+        }
       }
       function toggleG3() { setG3Walking(g3State !== "walk"); }
       document.getElementById("g3ModeChips").addEventListener("click", (e) => {
@@ -967,49 +1492,323 @@
       document.getElementById("g3StartBtn").addEventListener("click", () => setG3Walking(true));
       document.getElementById("g3StopBtn").addEventListener("click", () => setG3Walking(false));
 
-      // Mystery Ice Box Draw (M)
-      const boxOverlay = document.getElementById("boxOverlay");
-      const boxResult = document.getElementById("boxResult");
-      const boxTitle = document.getElementById("boxTitle");
-      const boxTask = document.getElementById("boxResultTask");
-      const boxPose = document.getElementById("boxResultPose");
-      let boxTimeout = null;
-      function openMysteryBox() {
-        if (boxOverlay.classList.contains("show")) { boxOverlay.classList.remove("show"); return; }
-        stopWalkBeat(); pauseAllVideos();
-        boxOverlay.classList.add("show");
-        boxResult.classList.remove("show");
-        boxTitle.textContent = "三、二、一，魔法冰盒开！";
-        playVoice("cue-box");
-        playPop();
-        if (boxTimeout) clearTimeout(boxTimeout);
-        boxTimeout = setTimeout(() => {
-          poseIdx = (poseIdx + 1) % HUG_POSES.length;
-          let taskLabel = "";
-          if (currentScene === 1) {
-            const seq = [2, 4, 5, 3];
-            g1Count = seq[(seq.indexOf(g1Count) + 1) % seq.length];
-            document.querySelectorAll("#g1Chips .chip").forEach((el) => el.classList.toggle("selected", Number(el.dataset.n) === g1Count));
-            taskLabel = `${g1Count} 个人抱一抱 ${"●".repeat(g1Count)}`;
-          } else if (currentScene === 2) {
-            if (g2Mode === "same") taskLabel = "相同颜色抱一抱！";
-            else { g2PairIdx = (g2PairIdx + 1) % COLOR_PAIRS.length; const p = COLOR_PAIRS[g2PairIdx]; taskLabel = `${p.a} 🤝 ${p.b}`; }
-          } else if (currentScene === 3) {
-            if (g3Mode === "same") taskLabel = "相同数字抱一抱！";
-            else { g3PairIdx = (g3PairIdx + 1) % NUM_PAIRS.length; const p = NUM_PAIRS[g3PairIdx]; taskLabel = `${p.a} ${p.ad} 🤝 ${p.b} ${p.bd}`; }
-          } else {
-            taskLabel = "全班一起暖暖大拥抱！";
+      // ===== 3D Tumbling Magic Dice Engine (M) with Shuffle-Bag Anti-Repeat =====
+      function createShuffleBag(items) {
+        let bag = [];
+        let last = null;
+        return () => {
+          if (bag.length === 0) {
+            bag = items.slice();
+            for (let i = bag.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [bag[i], bag[j]] = [bag[j], bag[i]];
+            }
+            if (bag.length > 1 && bag[bag.length - 1] === last) {
+              [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
+            }
           }
-          syncFunBadges();
-          boxTitle.textContent = "✨ 冰盒打开啦！";
-          boxTask.textContent = taskLabel;
-          boxPose.textContent = `花式抱抱：${HUG_POSES[poseIdx]}`;
-          boxResult.classList.add("show");
-          playChime();
-        }, 700);
+          last = bag.pop();
+          return last;
+        };
       }
-      document.querySelectorAll("[data-open-box]").forEach((btn) => btn.addEventListener("click", openMysteryBox));
-      boxOverlay.addEventListener("click", () => boxOverlay.classList.remove("show"));
+      const nextCountRoll = createShuffleBag([2, 3, 4, 5]);
+      const nextColorPairRoll = createShuffleBag([0, 1, 2, 3]);
+      const nextColorSpotRoll = createShuffleBag([
+        { big: "🔴", sub: "红抱红", bg: "#e11d48" },
+        { big: "🟡", sub: "黄抱黄", bg: "#ca8a04" },
+        { big: "🔵", sub: "蓝抱蓝", bg: "#0284c7" },
+        { big: "🟢", sub: "绿抱绿", bg: "#16a34a" },
+      ]);
+      const nextNumPairRoll = createShuffleBag([0, 1, 2]);
+      const nextNumSpotRoll = createShuffleBag([1, 2, 3, 4, 5]);
+      const nextPoseRoll = createShuffleBag([0, 1, 2, 3]);
+
+      const diceOverlay = document.getElementById("diceOverlay");
+      const diceStage = document.getElementById("diceStage");
+      const diceTitle = document.getElementById("diceTitle");
+      const diceResult = document.getElementById("diceResult");
+      const diceResultTask = document.getElementById("diceResultTask");
+      const diceResultPose = document.getElementById("diceResultPose");
+      let diceTimers = [];
+      let diceRolling = false;
+
+      function clearDiceTimers() {
+        diceTimers.forEach((t) => clearTimeout(t));
+        diceTimers = [];
+      }
+
+      function playDiceClick(pitch = 680) {
+        playTone(pitch, 0.055, "square", 0.09, 0);
+        playTone(pitch * 1.35, 0.045, "triangle", 0.08, 0.02);
+      }
+      function playDiceLand() {
+        playTone(180, 0.14, "sine", 0.24, 0);
+        playTone(523.25, 0.16, "triangle", 0.18, 0.03);
+      }
+
+      function buildCubeHtml(id, label, faces, isSmall = false, altSpin = false) {
+        const faceClasses = ["f-front", "f-back", "f-right", "f-left", "f-top", "f-bottom"];
+        const inner = faceClasses.map((cls, i) => {
+          const f = faces[i % faces.length];
+          return `<div class="die-face ${cls}" style="background:${f.bg};"><span class="df-big">${f.big}</span><span class="df-sub">${f.sub || ""}</span></div>`;
+        }).join("");
+        return `
+          <div class="die-wrap">
+            <div class="die-label">${label}</div>
+            <div class="die-scene ${isSmall ? "small" : ""}">
+              <div class="die-cube ${altSpin ? "rolling-alt" : "rolling"}" id="${id}">${inner}</div>
+            </div>
+          </div>`;
+      }
+
+      function landCube(id, finalFace) {
+        const cube = document.getElementById(id);
+        if (!cube) return;
+        const front = cube.querySelector(".f-front");
+        if (front) {
+          front.style.background = finalFace.bg;
+          front.innerHTML = `<span class="df-big">${finalFace.big}</span><span class="df-sub">${finalFace.sub || ""}</span>`;
+        }
+        cube.classList.remove("rolling", "rolling-alt");
+        cube.classList.add("landed");
+        playDiceLand();
+      }
+
+      const POSE_FACES = [
+        { big: "🤗", sub: "摇三下", bg: "linear-gradient(135deg,#ec4899,#f43f5e)" },
+        { big: "⛄", sub: "小雪球", bg: "linear-gradient(135deg,#0284c7,#6366f1)" },
+        { big: "🙌", sub: "举高高", bg: "linear-gradient(135deg,#f59e0b,#ea580c)" },
+        { big: "💕", sub: "贴肩膀", bg: "linear-gradient(135deg,#8b5cf6,#d946ef)" },
+      ];
+      const COLOR_FACES = [
+        { big: "🔴", sub: "红贴纸", bg: "#e11d48" },
+        { big: "🟡", sub: "黄贴纸", bg: "#ca8a04" },
+        { big: "🔵", sub: "蓝贴纸", bg: "#0284c7" },
+        { big: "🟢", sub: "绿贴纸", bg: "#16a34a" },
+      ];
+      const COUNT_FACES = [
+        { big: "2", sub: "●●", bg: "linear-gradient(135deg,#0284c7,#2563eb)" },
+        { big: "3", sub: "●●●", bg: "linear-gradient(135deg,#16a34a,#059669)" },
+        { big: "4", sub: "●●●●", bg: "linear-gradient(135deg,#ea580c,#f59e0b)" },
+        { big: "5", sub: "●●●●●", bg: "linear-gradient(135deg,#e11d48,#9333ea)" },
+      ];
+      const NUM_FACES = [
+        { big: "1", sub: "●", bg: "#0284c7" },
+        { big: "2", sub: "●●", bg: "#16a34a" },
+        { big: "3", sub: "●●●", bg: "#ea580c" },
+        { big: "4", sub: "●●●●", bg: "#7c3aed" },
+        { big: "5", sub: "●●●●●", bg: "#e11d48" },
+        { big: "🌟", sub: "老师", bg: "#ca8a04" },
+      ];
+
+      function rollMagicDice() {
+        clearDiceTimers();
+        stopWalkBeat(); pauseAllVideos();
+        diceRolling = true;
+        diceOverlay.classList.add("show");
+        diceResult.classList.remove("show");
+        diceTitle.textContent = "🎲 三、二、一，魔法骰子滚起来！";
+
+        // Decelerating tactile dice rattle clicks
+        [80, 170, 270, 390, 530, 700, 900].forEach((ms, i) => {
+          diceTimers.push(setTimeout(() => playDiceClick(520 + (i % 3) * 140), ms));
+        });
+
+        poseIdx = nextPoseRoll();
+        const poseFinal = POSE_FACES[poseIdx];
+
+        if (currentScene === 1) {
+          g1Count = nextCountRoll();
+          document.querySelectorAll("#g1Chips .chip").forEach((el) => el.classList.toggle("selected", Number(el.dataset.n) === g1Count));
+          const countFinal = COUNT_FACES.find((f) => f.big === String(g1Count));
+          diceStage.innerHTML =
+            buildCubeHtml("dieA", "👥 人数骰子", COUNT_FACES, false, false) +
+            buildCubeHtml("dieP", "🤗 抱姿骰子", POSE_FACES, true, true);
+          diceTimers.push(setTimeout(() => landCube("dieA", countFinal), 1050));
+          diceTimers.push(setTimeout(() => {
+            landCube("dieP", poseFinal);
+            finishDiceReveal(`${g1Count} 个人抱一抱 ${"●".repeat(g1Count)}`, 1);
+          }, 1450));
+        } else if (currentScene === 2 && g2Mode === "pair") {
+          g2PairIdx = nextColorPairRoll();
+          const p = COLOR_PAIRS[g2PairIdx];
+          const faceA = { big: p.a.split(" ")[0], sub: p.a.split(" ")[1] || p.a, bg: p.ac };
+          const faceB = { big: p.b.split(" ")[0], sub: p.b.split(" ")[1] || p.b, bg: p.bc };
+          diceStage.innerHTML =
+            buildCubeHtml("dieA", "🎨 颜色骰子 A", COLOR_FACES, false, false) +
+            `<div style="font-size:52px; font-weight:900;">🤝</div>` +
+            buildCubeHtml("dieB", "🎨 颜色骰子 B", COLOR_FACES, false, true) +
+            buildCubeHtml("dieP", "🤗 抱姿骰子", POSE_FACES, true, false);
+          diceTimers.push(setTimeout(() => landCube("dieA", faceA), 1000));
+          diceTimers.push(setTimeout(() => landCube("dieB", faceB), 1450));
+          diceTimers.push(setTimeout(() => {
+            landCube("dieP", poseFinal);
+            finishDiceReveal(`${p.a} 🤝 ${p.b}`, 2);
+          }, 1780));
+        } else if (currentScene === 2) {
+          const spot = nextColorSpotRoll();
+          diceStage.innerHTML =
+            buildCubeHtml("dieA", "🎨 同色领衔骰子", COLOR_FACES, false, false) +
+            buildCubeHtml("dieP", "🤗 抱姿骰子", POSE_FACES, true, true);
+          diceTimers.push(setTimeout(() => landCube("dieA", spot), 1050));
+          diceTimers.push(setTimeout(() => {
+            landCube("dieP", poseFinal);
+            finishDiceReveal(`全班一样颜色抱！（${spot.big} ${spot.sub}领衔）`, 2);
+          }, 1450));
+        } else if (currentScene === 3 && g3Mode === "pair") {
+          g3PairIdx = nextNumPairRoll();
+          const p = NUM_PAIRS[g3PairIdx];
+          const faceA = { big: p.a, sub: p.ad, bg: p.ac };
+          const faceB = { big: p.b, sub: p.bd, bg: p.bc };
+          diceStage.innerHTML =
+            buildCubeHtml("dieA", "🔢 数字骰子 A", NUM_FACES, false, false) +
+            `<div style="font-size:52px; font-weight:900;">🤝</div>` +
+            buildCubeHtml("dieB", "🔢 数字骰子 B", NUM_FACES, false, true) +
+            buildCubeHtml("dieP", "🤗 抱姿骰子", POSE_FACES, true, false);
+          diceTimers.push(setTimeout(() => landCube("dieA", faceA), 1000));
+          diceTimers.push(setTimeout(() => landCube("dieB", faceB), 1450));
+          diceTimers.push(setTimeout(() => {
+            landCube("dieP", poseFinal);
+            finishDiceReveal(`${p.a} ${p.ad} 🤝 ${p.b} ${p.bd}`, 3);
+          }, 1780));
+        } else if (currentScene === 3) {
+          const n = nextNumSpotRoll();
+          const faceA = NUM_FACES[n - 1];
+          diceStage.innerHTML =
+            buildCubeHtml("dieA", "🔢 同数字领衔骰子", NUM_FACES, false, false) +
+            buildCubeHtml("dieP", "🤗 抱姿骰子", POSE_FACES, true, true);
+          diceTimers.push(setTimeout(() => landCube("dieA", faceA), 1050));
+          diceTimers.push(setTimeout(() => {
+            landCube("dieP", poseFinal);
+            finishDiceReveal(`全班一样数字抱！（先数 ${n} ${"●".repeat(n)}）`, 3);
+          }, 1450));
+        } else {
+          diceStage.innerHTML = buildCubeHtml("dieP", "🤗 暖暖抱抱骰子", POSE_FACES, false, false);
+          diceTimers.push(setTimeout(() => {
+            landCube("dieP", poseFinal);
+            finishDiceReveal("全班一起暖暖大拥抱！", currentScene);
+          }, 1100));
+        }
+      }
+
+      function finishDiceReveal(taskLabel, sceneIdx) {
+        diceRolling = false;
+        syncFunBadges();
+        diceTitle.textContent = "✨ 魔法骰子停住啦！";
+        diceResultTask.textContent = taskLabel;
+        diceResultPose.textContent = `花式抱抱：${HUG_POSES[poseIdx]}`;
+        const slot = getSceneBgmSlot(sceneIdx);
+        document.getElementById("diceGoWalkBtn").textContent = `🎵 放《${slot.title}》开始走圈！`;
+        diceResult.classList.add("show");
+        playChime();
+        if (sceneIdx >= 1 && sceneIdx <= 3) setFlowStep(sceneIdx, 2);
+      }
+
+      function closeDiceAndWalk() {
+        clearDiceTimers();
+        diceRolling = false;
+        diceOverlay.classList.remove("show");
+        if (currentScene === 1) setG1Walking(true);
+        else if (currentScene === 2) setG2Walking(true);
+        else if (currentScene === 3) setG3Walking(true);
+      }
+
+      document.querySelectorAll("[data-open-dice]").forEach((btn) => btn.addEventListener("click", rollMagicDice));
+      document.getElementById("diceGoWalkBtn").addEventListener("click", closeDiceAndWalk);
+      document.getElementById("diceRerollBtn").addEventListener("click", rollMagicDice);
+      document.getElementById("diceCloseBtn").addEventListener("click", () => { clearDiceTimers(); diceRolling = false; diceOverlay.classList.remove("show"); });
+      diceOverlay.addEventListener("click", (e) => { if (e.target === diceOverlay && !diceRolling) diceOverlay.classList.remove("show"); });
+
+      // ===== Linear Classroom Stepper (推进引导条 + Smart Primary CTA) =====
+      const flowStepsHost = document.getElementById("flowSteps");
+      const flowNextBtn = document.getElementById("flowNextBtn");
+      const flowStageNextBtn = document.getElementById("flowStageNextBtn");
+      const sceneFlowStep = [0, 0, 0, 0, 0];
+
+      function getFlowDefs(sceneIdx) {
+        if (sceneIdx === 0) {
+          return [
+            { label: "① 播热身动画", cta: "▶ ① 播放热身动画", run: () => { playActiveVideo(); setFlowStep(0, 1); } },
+            { label: "② 放Let It Go走圈", cta: "🎵 ② 放《Let It Go》转圈", run: () => { pauseAllVideos(); startStageBgm(0, false); setFlowStep(0, 2); } },
+            { label: "③ 认颜色数字贴纸", cta: "🏷️ ③ 停音乐点名认贴纸", run: () => { stopWalkBeat(); playPop(); rcBanner.textContent = "🙋 点下面颜色或数字，带宝宝挥挥小手！"; setFlowStep(0, 3); } },
+            { label: "④ 练小雪人急停", cta: "❄️ ④ 艾莎施魔法！练小雪人", run: () => { if (!freezeOverlay.classList.contains("show")) toggleFreeze(); setFlowStep(0, 4); } },
+            { label: "⑤ 进游戏一", cta: "➡ ⑤ 进入游戏一·人数抱", run: () => goToScene(1) },
+          ];
+        }
+        if (sceneIdx === 1) {
+          return [
+            { label: "① 播24s动画", cta: "▶ ① 播放游戏一动画", run: () => { playActiveVideo(); setFlowStep(1, 1); } },
+            { label: "② 扔人数骰子", cta: "🎲 ② 扔 3D 人数骰子", run: () => rollMagicDice() },
+            { label: "③ 放Waka Waka走圈", cta: "🎵 ③ 放《Waka Waka》走圈", run: () => setG1Walking(true) },
+            { label: "④ 停音乐风雪抱", cta: "⏹ ④ 停音乐 · 大风雪抱抱", run: () => setG1Walking(false) },
+            { label: "⑤ 出太阳夸宝宝", cta: "☀️ ⑤ 出大太阳夸宝宝", run: () => triggerSunshine() },
+            { label: "⑥ 再来一轮", cta: "🎲 再扔骰子玩一轮", run: () => rollMagicDice() },
+          ];
+        }
+        if (sceneIdx === 2) {
+          const isSame = g2Mode === "same";
+          return [
+            { label: isSame ? "① 播同色动画" : "① 播放找朋友动画", cta: isSame ? "▶ ① 播同色抱动画" : "▶ ① 播颜色找朋友动画", run: () => { playActiveVideo(); setFlowStep(2, 1); } },
+            { label: "② 扔颜色骰子", cta: isSame ? "🎲 ② 扔 3D 颜色骰子" : "🎲 ② 扔双色配对骰子", run: () => rollMagicDice() },
+            { label: "③ 放Dai Dai走圈", cta: "🎵 ③ 放《Dai Dai》走圈", run: () => setG2Walking(true) },
+            { label: "④ 停音乐风雪抱", cta: "⏹ ④ 停音乐 · 按颜色抱抱", run: () => setG2Walking(false) },
+            { label: "⑤ 出太阳夸宝宝", cta: "☀️ ⑤ 出大太阳夸宝宝", run: () => triggerSunshine() },
+            { label: isSame ? "⑥ 切玩法二" : "⑥ 再来一轮", cta: isSame ? "🔄 ⑥ 切换玩法二·颜色找朋友" : "🎲 再扔双色骰子", run: () => { if (isSame) setG2Mode("pair"); else rollMagicDice(); } },
+          ];
+        }
+        if (sceneIdx === 3) {
+          const isSame = g3Mode === "same";
+          return [
+            { label: isSame ? "① 播同数字动画" : "① 播数字找朋友动画", cta: isSame ? "▶ ① 播同数字动画" : "▶ ① 播数字找朋友动画", run: () => { playActiveVideo(); setFlowStep(3, 1); } },
+            { label: "② 扔数字骰子", cta: isSame ? "🎲 ② 扔 3D 数字骰子" : "🎲 ② 扔双数字配对骰子", run: () => rollMagicDice() },
+            { label: "③ 放Let It Go走圈", cta: "🎵 ③ 放《Let It Go》走圈", run: () => setG3Walking(true) },
+            { label: "④ 停音乐风雪抱", cta: "⏹ ④ 停音乐 · 按数字抱抱", run: () => setG3Walking(false) },
+            { label: "⑤ 出太阳夸宝宝", cta: "☀️ ⑤ 出大太阳夸宝宝", run: () => triggerSunshine() },
+            { label: isSame ? "⑥ 切玩法二" : "⑥ 再来一轮", cta: isSame ? "🔄 ⑥ 切换玩法二·数字找朋友" : "🎲 再扔双数字骰子", run: () => { if (isSame) setG3Mode("pair"); else rollMagicDice(); } },
+          ];
+        }
+        return [
+          { label: "① 播放松动画", cta: "▶ ① 播放放松与城堡动画", run: () => { playActiveVideo(); setFlowStep(4, 1); } },
+          { label: "② 放薛之谦音乐吹雪花", cta: "🎵 ② 放舒缓音乐深呼吸", run: () => { setScene4(false); pauseAllVideos(); startStageBgm(4, false); setFlowStep(4, 2); } },
+          { label: "③ 解冻冰雪城堡", cta: "🏰 ③ 集齐5星解冻城堡！", run: () => { setScene4(true); setFlowStep(4, 3); } },
+          { label: "④ 放烟花大合影", cta: "🎆 ④ 再放烟花拍大合影", run: () => burstFw(4) },
+        ];
+      }
+
+      function setFlowStep(sceneIdx, stepIdx) {
+        const defs = getFlowDefs(sceneIdx);
+        sceneFlowStep[sceneIdx] = Math.max(0, Math.min(stepIdx, defs.length - 1));
+        if (sceneIdx === currentScene) renderFlowBar();
+      }
+
+      function renderFlowBar() {
+        const defs = getFlowDefs(currentScene);
+        const cur = Math.min(sceneFlowStep[currentScene], defs.length - 1);
+        flowStepsHost.innerHTML = defs.map((d, i) => {
+          const cls = i < cur ? "done" : (i === cur ? "active" : "");
+          const mark = i < cur ? "✓ " : "";
+          const arrow = i < defs.length - 1 ? `<span class="flow-arrow">›</span>` : "";
+          return `<button class="flow-step ${cls}" data-flow-idx="${i}">${mark}${d.label}</button>${arrow}`;
+        }).join("");
+        flowStepsHost.querySelectorAll("[data-flow-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.flowIdx);
+            defs[idx].run();
+          });
+        });
+        flowNextBtn.textContent = `${defs[cur].cta} (Enter)`;
+        flowStageNextBtn.textContent = currentScene < 4 ? "下一关 ➡" : "↺ 回开场";
+      }
+
+      flowNextBtn.addEventListener("click", () => {
+        if (diceOverlay.classList.contains("show")) { if (!diceRolling) closeDiceAndWalk(); return; }
+        if (freezeOverlay.classList.contains("show")) { toggleFreeze(); return; }
+        if (restOverlay.classList.contains("show")) { toggleRest(); return; }
+        const defs = getFlowDefs(currentScene);
+        const cur = Math.min(sceneFlowStep[currentScene], defs.length - 1);
+        defs[cur].run();
+      });
+      flowStageNextBtn.addEventListener("click", () => goToScene(currentScene + 1));
 
       // Scene 4: Cooldown Breath & Castle Thaw Fireworks
       let s4Award = false;
@@ -1122,21 +1921,28 @@
       window.addEventListener("keydown", (e) => {
         if (e.code === "KeyP") { e.preventDefault(); playActiveVideo(); return; }
         if (e.code === "KeyF") { e.preventDefault(); toggleExpandVideo(); return; }
-        if (e.code === "Escape") { collapseExpandedVideos(); return; }
-        if (e.code === "KeyM") { e.preventDefault(); openMysteryBox(); return; }
+        if (e.code === "Escape") {
+          collapseExpandedVideos();
+          musicModal.classList.remove("show");
+          if (diceOverlay.classList.contains("show")) { clearDiceTimers(); diceRolling = false; diceOverlay.classList.remove("show"); }
+          return;
+        }
+        if (e.code === "KeyM") { e.preventDefault(); rollMagicDice(); return; }
         if (e.code === "KeyS") { e.preventDefault(); triggerSunshine(); return; }
         if (e.code === "KeyR") { e.preventDefault(); toggleFreeze(); return; }
         if (e.code === "KeyB") { e.preventDefault(); toggleRest(); return; }
         if (e.code === "KeyT") { e.preventDefault(); toggleTip(); return; }
         if (e.code === "KeyV") { e.preventDefault(); toggleSound(); return; }
+        if (e.code === "Enter") { e.preventDefault(); flowNextBtn.click(); return; }
         if (e.code === "ArrowRight") { e.preventDefault(); goToScene(currentScene + 1); return; }
         if (e.code === "ArrowLeft") { e.preventDefault(); goToScene(currentScene - 1); return; }
         if (e.code === "Space") {
           e.preventDefault();
-          if (boxOverlay.classList.contains("show")) { boxOverlay.classList.remove("show"); return; }
+          if (musicModal.classList.contains("show")) { musicModal.classList.remove("show"); return; }
+          if (diceOverlay.classList.contains("show")) { if (!diceRolling) closeDiceAndWalk(); return; }
           if (freezeOverlay.classList.contains("show")) { toggleFreeze(); return; }
           if (restOverlay.classList.contains("show")) { toggleRest(); return; }
-          if (currentScene === 0) playActiveVideo();
+          if (currentScene === 0) toggleStageBgm(0);
           else if (currentScene === 1) toggleG1();
           else if (currentScene === 2) toggleG2();
           else if (currentScene === 3) toggleG3();
@@ -1148,6 +1954,8 @@
       tipBody.textContent = TEACHER_TIPS[0];
       syncFunBadges();
       updateCastleStars();
+      updateBgmUi();
+      renderFlowBar();
     })();
   </script>
 </body>
