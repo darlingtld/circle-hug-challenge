@@ -382,6 +382,30 @@
       font-size: clamp(26px, 3vw, 38px); font-weight: 900; color: #1e3a5f;
     }
 
+    /* Full-Frame Muted Looping Walk-Animation Stage + Top Mini Task Reminder Pill */
+    .walk-stage-wrap {
+      width: 100%; flex: 1; min-height: 260px; border-radius: 28px;
+      overflow: hidden; position: relative; background: #0c2340;
+      border: 5px solid #7dd3fc;
+      box-shadow: 0 16px 36px rgba(12, 35, 64, 0.22);
+      display: none; align-items: center; justify-content: center;
+    }
+    .walk-stage-wrap.show { display: flex; animation: boxPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .walk-stage-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .walk-task-badge {
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.96); color: #0f2544;
+      border: 4px solid #fde047; border-radius: 999px;
+      padding: 8px 26px; font-size: clamp(19px, 2.1vw, 27px); font-weight: 900;
+      box-shadow: 0 10px 26px rgba(12, 35, 64, 0.28);
+      display: inline-flex; align-items: center; gap: 10px;
+      white-space: nowrap; max-width: 92%; pointer-events: none;
+    }
+    .walk-swatch-dot {
+      display: inline-block; width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid rgba(15, 37, 68, 0.18); vertical-align: -4px;
+    }
+
     /* Clean High-Contrast Ivory Toy Dice Overlay */
     #diceOverlay {
       background: rgba(236, 247, 255, 0.95);
@@ -580,19 +604,25 @@
             </div>
           </div>
           <div class="play-view">
-            <div class="rollcall-banner" id="rollcallBanner">点一点颜色或数字，举举小手！</div>
-            <div class="bubble-row">
-              <button class="candy-bubble red" data-rc-color="红色 🦊">🦊 红色</button>
-              <button class="candy-bubble yellow" data-rc-color="黄色 ⛄">⛄ 黄色</button>
-              <button class="candy-bubble blue" data-rc-color="蓝色 🐰">🐰 蓝色</button>
-              <button class="candy-bubble green" data-rc-color="绿色 🦥">🦥 绿色</button>
+            <div id="s0RollcallWrap" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; width:100%; flex:1; min-height:0;">
+              <div class="rollcall-banner" id="rollcallBanner">点一点颜色或数字，举举小手！</div>
+              <div class="bubble-row">
+                <button class="candy-bubble red" data-rc-color="红色 🦊">🦊 红色</button>
+                <button class="candy-bubble yellow" data-rc-color="黄色 ⛄">⛄ 黄色</button>
+                <button class="candy-bubble blue" data-rc-color="蓝色 🐰">🐰 蓝色</button>
+                <button class="candy-bubble green" data-rc-color="绿色 🦥">🦥 绿色</button>
+              </div>
+              <div class="num-bubbles">
+                <button class="num-bubble" data-rc-num="1"><span class="big">1</span><span class="dots">●</span></button>
+                <button class="num-bubble" data-rc-num="2"><span class="big">2</span><span class="dots">●●</span></button>
+                <button class="num-bubble" data-rc-num="3"><span class="big">3</span><span class="dots">●●●</span></button>
+                <button class="num-bubble" data-rc-num="4"><span class="big">4</span><span class="dots">●●●●</span></button>
+                <button class="num-bubble" data-rc-num="5"><span class="big">5</span><span class="dots">●●●●●</span></button>
+              </div>
             </div>
-            <div class="num-bubbles">
-              <button class="num-bubble" data-rc-num="1"><span class="big">1</span><span class="dots">●</span></button>
-              <button class="num-bubble" data-rc-num="2"><span class="big">2</span><span class="dots">●●</span></button>
-              <button class="num-bubble" data-rc-num="3"><span class="big">3</span><span class="dots">●●●</span></button>
-              <button class="num-bubble" data-rc-num="4"><span class="big">4</span><span class="dots">●●●●</span></button>
-              <button class="num-bubble" data-rc-num="5"><span class="big">5</span><span class="dots">●●●●●</span></button>
+            <div class="walk-stage-wrap" id="walkWrap-0">
+              <video id="walkVid-0" class="walk-loop-video" src="./videos/walk-01-penguin.mp4" muted loop playsinline preload="auto"></video>
+              <div class="walk-task-badge" id="walkBadge-0">🎵 🐧 小企鹅摇摆走 · 绕着艾莎转圈圈</div>
             </div>
             <div class="kid-actions">
               <button class="toy-btn green" id="s0MusicBtn">🎵 放音乐转圈圈</button>
@@ -624,6 +654,10 @@
               <div class="giant-dots" id="g1Dots">● ●</div>
               <div class="giant-msg" id="g1Msg">2 个人，抱一抱！</div>
               <div class="hug-pose-tag" id="g1PoseTag">🤗 不倒翁左右摇三下</div>
+            </div>
+            <div class="walk-stage-wrap" id="walkWrap-1">
+              <video id="walkVid-1" class="walk-loop-video" src="./videos/walk-02-rabbit.mp4" muted loop playsinline preload="auto"></video>
+              <div class="walk-task-badge" id="walkBadge-1">🎵 🐰 小兔子轻轻跳</div>
             </div>
             <div class="kid-actions">
               <button class="toy-btn magic" data-open-dice>🎲 扔骰子</button>
@@ -663,6 +697,10 @@
               <span class="pair-link">🤝</span>
               <div class="pair-pill" id="g2PairB" style="background:#ca8a04;">🟡 黄贴纸</div>
             </div>
+            <div class="walk-stage-wrap" id="walkWrap-2">
+              <video id="walkVid-2" class="walk-loop-video" src="./videos/walk-03-fox.mp4" muted loop playsinline preload="auto"></video>
+              <div class="walk-task-badge" id="walkBadge-2">🎵 🦊 小狐狸踮脚悄悄走</div>
+            </div>
             <div class="kid-actions">
               <button class="toy-btn magic" data-open-dice>🎲 扔颜色骰子</button>
               <button class="toy-btn green" id="g2StartBtn">▶ 开始走圈</button>
@@ -701,6 +739,10 @@
               <div class="pair-pill" id="g3PairA" style="background:#0284c7;"><span>1</span><span class="sub-dots">●</span></div>
               <span class="pair-link">🤝</span>
               <div class="pair-pill" id="g3PairB" style="background:#16a34a;"><span>2</span><span class="sub-dots">●●</span></div>
+            </div>
+            <div class="walk-stage-wrap" id="walkWrap-3">
+              <video id="walkVid-3" class="walk-loop-video" src="./videos/walk-04-bear.mp4" muted loop playsinline preload="auto"></video>
+              <div class="walk-task-badge" id="walkBadge-3">🎵 🐻 小熊拍肚大步走</div>
             </div>
             <div class="kid-actions">
               <button class="toy-btn magic" data-open-dice>🎲 扔数字骰子</button>
@@ -1075,8 +1117,16 @@
         const s0Btn = document.getElementById("s0MusicBtn");
         if (s0Btn) {
           const isS0Playing = activeBgmSlotId === getSceneBgmSlot(0).id && currentScene === 0;
-          s0Btn.textContent = isS0Playing ? "⏸ 停下音乐" : "🎵 放音乐转圈圈";
+          s0Btn.textContent = isS0Playing ? "⏸ 停下音乐 · 回去认贴纸" : "🎵 放音乐转圈圈";
           s0Btn.classList.toggle("is-active", isS0Playing);
+          const rcWrap = document.getElementById("s0RollcallWrap");
+          const w0Wrap = document.getElementById("walkWrap-0");
+          if (rcWrap && w0Wrap) {
+            rcWrap.style.display = isS0Playing ? "none" : "flex";
+            w0Wrap.classList.toggle("show", isS0Playing);
+            if (isS0Playing) playWalkVideo(0, 0);
+            else pauseWalkVideo(0);
+          }
         }
         renderMusicDrawerSlots();
       }
@@ -1207,13 +1257,20 @@
         sunBurst.classList.toggle("active", mode === "sun");
       }
 
-      // Fun Animal Walks & Hug Poses
+      // Fun Animal Walks & Hug Poses + Muted Walk-Loop Video Controller
       const ANIMAL_WALKS = [
         "🐧 小企鹅摇摆走",
         "🐰 小兔子轻轻跳",
         "🦊 小狐狸踮脚悄悄走",
         "🐻 小熊拍肚大步走",
         "🦋 冰蝴蝶轻轻飞",
+      ];
+      const WALK_VIDEO_SRCS = [
+        "./videos/walk-01-penguin.mp4",
+        "./videos/walk-02-rabbit.mp4",
+        "./videos/walk-03-fox.mp4",
+        "./videos/walk-04-bear.mp4",
+        "./videos/walk-02-rabbit.mp4",
       ];
       const HUG_POSES = [
         "🤗 不倒翁左右摇三下",
@@ -1222,6 +1279,26 @@
         "💕 轻轻贴贴小肩膀",
       ];
       let walkIdx = 1, poseIdx = 0;
+
+      function playWalkVideo(sceneIdx, animalIdx) {
+        const v = document.getElementById(`walkVid-${sceneIdx}`);
+        if (!v) return;
+        const target = WALK_VIDEO_SRCS[animalIdx] || WALK_VIDEO_SRCS[0];
+        if (!v.getAttribute("src") || !v.getAttribute("src").endsWith(target.slice(2))) {
+          v.setAttribute("src", target);
+          v.load();
+        }
+        v.muted = true;
+        v.loop = true;
+        v.play().catch(() => {});
+      }
+      function pauseWalkVideo(sceneIdx) {
+        const v = document.getElementById(`walkVid-${sceneIdx}`);
+        if (v && !v.paused) v.pause();
+      }
+      function pauseAllWalkVideos() {
+        document.querySelectorAll(".walk-loop-video").forEach((v) => { if (!v.paused) v.pause(); });
+      }
       function syncFunBadges() {
         document.querySelectorAll(".walk-label").forEach((el) => (el.textContent = ANIMAL_WALKS[walkIdx]));
         document.querySelectorAll(".pose-label").forEach((el) => (el.textContent = HUG_POSES[poseIdx]));
@@ -1289,8 +1366,9 @@
         });
       });
 
-      function pauseAllVideos() {
+      function pauseAllVideos(keepWalk = false) {
         document.querySelectorAll(".stage-video").forEach((v) => { if (!v.paused) v.pause(); });
+        if (!keepWalk) pauseAllWalkVideos();
         document.querySelectorAll("[data-play-vid]").forEach((b) => {
           b.textContent = b.dataset.playVid === "vid-4" ? "▶ 播放松动画" : "▶ 播魔法动画";
         });
@@ -1449,47 +1527,58 @@
       // Sunshine Warmth Cheer (S)
       function triggerSunshine() {
         stopWalkBeat();
+        pauseAllWalkVideos();
         setWeather("sun");
         playChime();
         setTimeout(() => playVoice("cue-sun"), 160);
         if (currentScene === 1) {
-          setSceneView(1, "play");
+          g1State = "stop"; renderG1(); setSceneView(1, "play");
           const p = document.getElementById("g1Pill"); p.className = "play-status-pill sunny"; p.textContent = "☀️ 暖暖的！大太阳出来啦！";
           setFlowStep(1, 5);
         } else if (currentScene === 2) {
-          setSceneView(2, "play");
+          g2State = "stop"; renderG2(); setSceneView(2, "play");
           const p = document.getElementById("g2Pill"); p.className = "play-status-pill sunny"; p.textContent = "☀️ 暖暖的！大太阳出来啦！";
           setFlowStep(2, 5);
         } else if (currentScene === 3) {
-          setSceneView(3, "play");
+          g3State = "stop"; renderG3(); setSceneView(3, "play");
           const p = document.getElementById("g3Pill"); p.className = "play-status-pill sunny"; p.textContent = "☀️ 暖暖的！大太阳出来啦！";
           setFlowStep(3, 5);
         }
       }
       document.getElementById("sunBtn").addEventListener("click", triggerSunshine);
 
-      // Scene 1: Count Hug (hides number until dice is rolled)
+      // Scene 1: Count Hug (hides number until dice is rolled; shows looping walk video while walking)
       let g1Count = 2, g1State = "idle", g1Rolled = false; // idle | walk | stop
       function renderG1() {
+        const isWalk = g1State === "walk";
         const pill = document.getElementById("g1Pill");
+        pill.style.display = isWalk ? "none" : "inline-flex";
         pill.className = "play-status-pill " + (g1State === "stop" ? "storm" : "walking");
         if (!g1Rolled) {
-          pill.textContent = g1State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : "🐰 准备扔骰子";
+          pill.textContent = "🐰 准备扔骰子";
         } else {
-          pill.textContent = g1State === "stop" ? `❄️ 大风雪来啦！${g1Count}人抱一抱！` : (g1State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : ANIMAL_WALKS[walkIdx]);
+          pill.textContent = g1State === "stop" ? `❄️ 大风雪来啦！${g1Count}人抱一抱！` : ANIMAL_WALKS[walkIdx];
         }
-        document.getElementById("g1WaitView").style.display = g1Rolled ? "none" : "flex";
-        document.getElementById("g1Card").style.display = g1Rolled ? "flex" : "none";
+        document.getElementById("g1WaitView").style.display = (!isWalk && !g1Rolled) ? "flex" : "none";
+        document.getElementById("g1Card").style.display = (!isWalk && g1Rolled) ? "flex" : "none";
+        const w1 = document.getElementById("walkWrap-1");
+        w1.classList.toggle("show", isWalk);
+        document.getElementById("walkBadge-1").textContent = g1Rolled
+          ? `🎵 ${ANIMAL_WALKS[walkIdx]} ｜ 待会儿：${g1Count} 个人抱一抱 ${"●".repeat(g1Count)}`
+          : `🎵 ${ANIMAL_WALKS[walkIdx]} · 绕着艾莎转圈圈`;
+        if (isWalk) playWalkVideo(1, walkIdx);
+        else pauseWalkVideo(1);
+
         document.getElementById("g1Num").textContent = String(g1Count);
         document.getElementById("g1Dots").textContent = Array(g1Count).fill("●").join(" ");
         document.getElementById("g1Msg").textContent = `${g1Count} 个人，抱一抱！`;
         document.getElementById("g1PoseTag").textContent = HUG_POSES[poseIdx];
-        document.getElementById("g1StartBtn").classList.toggle("is-active", g1State === "walk");
+        document.getElementById("g1StartBtn").classList.toggle("is-active", isWalk);
         document.getElementById("g1StopBtn").classList.toggle("is-active", g1State === "stop");
       }
       function setG1Walking(walking) {
         setSceneView(1, "play");
-        pauseAllVideos();
+        pauseAllVideos(walking);
         if (!walking && !g1Rolled) g1Rolled = true;
         g1State = walking ? "walk" : "stop";
         renderG1();
@@ -1510,7 +1599,7 @@
       document.getElementById("g1StartBtn").addEventListener("click", () => setG1Walking(true));
       document.getElementById("g1StopBtn").addEventListener("click", () => setG1Walking(false));
 
-      // Scene 2: Color Hug (hides colors until dice is rolled)
+      // Scene 2: Color Hug (hides colors until dice is rolled; shows looping walk video while walking)
       let g2Mode = "same", g2PairIdx = 0, g2State = "idle", g2Rolled = false;
       const COLOR_PAIRS = [
         { a: "红色", ac: "#e11d48", b: "黄色", bc: "#eab308" },
@@ -1519,27 +1608,44 @@
         { a: "黄色", ac: "#eab308", b: "绿色", bc: "#16a34a" },
       ];
       function renderG2() {
+        const isWalk = g2State === "walk";
         const pill = document.getElementById("g2Pill");
+        pill.style.display = isWalk ? "none" : "inline-flex";
         pill.className = "play-status-pill " + (g2State === "stop" ? "storm" : "walking");
         if (!g2Rolled) {
-          pill.textContent = g2State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : "🦊 准备扔骰子";
+          pill.textContent = "🦊 准备扔骰子";
         } else {
-          pill.textContent = g2State === "stop" ? (g2Mode === "same" ? "❄️ 大风雪！一样颜色抱！" : "❄️ 大风雪！找颜色朋友抱！") : (g2State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : ANIMAL_WALKS[walkIdx]);
+          pill.textContent = g2State === "stop" ? (g2Mode === "same" ? "❄️ 大风雪！一样颜色抱！" : "❄️ 大风雪！找颜色朋友抱！") : ANIMAL_WALKS[walkIdx];
         }
-        document.getElementById("g2WaitView").style.display = g2Rolled ? "none" : "flex";
+        document.getElementById("g2WaitView").style.display = (!isWalk && !g2Rolled) ? "flex" : "none";
         document.getElementById("g2WaitText").textContent = g2Mode === "same" ? "点「扔骰子」，揭晓颜色抱抱任务！" : "点「扔骰子」，抽一对颜色好朋友！";
-        document.getElementById("g2SameView").style.display = (g2Rolled && g2Mode === "same") ? "grid" : "none";
-        document.getElementById("g2PairView").style.display = (g2Rolled && g2Mode !== "same") ? "flex" : "none";
+        document.getElementById("g2SameView").style.display = (!isWalk && g2Rolled && g2Mode === "same") ? "grid" : "none";
+        document.getElementById("g2PairView").style.display = (!isWalk && g2Rolled && g2Mode !== "same") ? "flex" : "none";
         const p = COLOR_PAIRS[g2PairIdx];
         const aEl = document.getElementById("g2PairA"), bEl = document.getElementById("g2PairB");
         aEl.textContent = `${p.a}贴纸`; aEl.style.background = p.ac;
         bEl.textContent = `${p.b}贴纸`; bEl.style.background = p.bc;
-        document.getElementById("g2StartBtn").classList.toggle("is-active", g2State === "walk");
+
+        const w2 = document.getElementById("walkWrap-2");
+        w2.classList.toggle("show", isWalk);
+        const badge2 = document.getElementById("walkBadge-2");
+        if (!g2Rolled) {
+          badge2.textContent = `🎵 ${ANIMAL_WALKS[walkIdx]} · 绕着艾莎转圈圈`;
+        } else if (g2Mode === "same") {
+          badge2.textContent = `🎵 ${ANIMAL_WALKS[walkIdx]} ｜ 待会儿：一样颜色抱一抱`;
+        } else {
+          badge2.innerHTML = `🎵 ${ANIMAL_WALKS[walkIdx]} ｜ 待会儿：<span class="walk-swatch-dot" style="background:${p.ac};"></span>${p.a} 🤝 <span class="walk-swatch-dot" style="background:${p.bc};"></span>${p.b}`;
+        }
+        if (isWalk) playWalkVideo(2, walkIdx);
+        else pauseWalkVideo(2);
+
+        document.getElementById("g2StartBtn").classList.toggle("is-active", isWalk);
         document.getElementById("g2StopBtn").classList.toggle("is-active", g2State === "stop");
       }
       function setG2Mode(mode) {
         g2Mode = mode;
         g2Rolled = false;
+        g2State = "idle";
         const vid = document.getElementById("vid-2");
         const targetSrc = mode === "same" ? "./videos/03a-color-same.mp4" : "./videos/03b-color-pair.mp4";
         if (!vid.getAttribute("src").endsWith(targetSrc.slice(2))) { vid.pause(); vid.setAttribute("src", targetSrc); vid.load(); }
@@ -1549,7 +1655,7 @@
       }
       function setG2Walking(walking) {
         setSceneView(2, "play");
-        pauseAllVideos();
+        pauseAllVideos(walking);
         if (!walking && !g2Rolled) g2Rolled = true;
         g2State = walking ? "walk" : "stop";
         renderG2();
@@ -1570,7 +1676,7 @@
       document.getElementById("g2StartBtn").addEventListener("click", () => setG2Walking(true));
       document.getElementById("g2StopBtn").addEventListener("click", () => setG2Walking(false));
 
-      // Scene 3: Number Hug (hides numbers until dice is rolled)
+      // Scene 3: Number Hug (hides numbers until dice is rolled; shows looping walk video while walking)
       let g3Mode = "same", g3PairIdx = 0, g3State = "idle", g3Rolled = false;
       const NUM_PAIRS = [
         { a: "1", ad: "●", ac: "#0284c7", b: "2", bd: "●●", bc: "#16a34a" },
@@ -1578,27 +1684,44 @@
         { a: "5", ad: "●●●●●", ac: "#e11d48", b: "🌟 老师", bd: "抱抱队长", bc: "#ca8a04" },
       ];
       function renderG3() {
+        const isWalk = g3State === "walk";
         const pill = document.getElementById("g3Pill");
+        pill.style.display = isWalk ? "none" : "inline-flex";
         pill.className = "play-status-pill " + (g3State === "stop" ? "storm" : "walking");
         if (!g3Rolled) {
-          pill.textContent = g3State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : "🐻 准备扔骰子";
+          pill.textContent = "🐻 准备扔骰子";
         } else {
-          pill.textContent = g3State === "stop" ? (g3Mode === "same" ? "❄️ 大风雪！一样数字抱！" : "❄️ 大风雪！数字朋友抱！") : (g3State === "walk" ? `🎵 ${ANIMAL_WALKS[walkIdx]}` : ANIMAL_WALKS[walkIdx]);
+          pill.textContent = g3State === "stop" ? (g3Mode === "same" ? "❄️ 大风雪！一样数字抱！" : "❄️ 大风雪！数字朋友抱！") : ANIMAL_WALKS[walkIdx];
         }
-        document.getElementById("g3WaitView").style.display = g3Rolled ? "none" : "flex";
+        document.getElementById("g3WaitView").style.display = (!isWalk && !g3Rolled) ? "flex" : "none";
         document.getElementById("g3WaitText").textContent = g3Mode === "same" ? "点「扔骰子」，揭晓数字抱抱任务！" : "点「扔骰子」，抽一对数字好朋友！";
-        document.getElementById("g3SameView").style.display = (g3Rolled && g3Mode === "same") ? "grid" : "none";
-        document.getElementById("g3PairView").style.display = (g3Rolled && g3Mode !== "same") ? "flex" : "none";
+        document.getElementById("g3SameView").style.display = (!isWalk && g3Rolled && g3Mode === "same") ? "grid" : "none";
+        document.getElementById("g3PairView").style.display = (!isWalk && g3Rolled && g3Mode !== "same") ? "flex" : "none";
         const p = NUM_PAIRS[g3PairIdx];
         const aEl = document.getElementById("g3PairA"), bEl = document.getElementById("g3PairB");
         aEl.innerHTML = `<span>${p.a}</span><span class="sub-dots">${p.ad}</span>`; aEl.style.background = p.ac;
         bEl.innerHTML = `<span>${p.b}</span><span class="sub-dots">${p.bd}</span>`; bEl.style.background = p.bc;
-        document.getElementById("g3StartBtn").classList.toggle("is-active", g3State === "walk");
+
+        const w3 = document.getElementById("walkWrap-3");
+        w3.classList.toggle("show", isWalk);
+        const badge3 = document.getElementById("walkBadge-3");
+        if (!g3Rolled) {
+          badge3.textContent = `🎵 ${ANIMAL_WALKS[walkIdx]} · 绕着艾莎转圈圈`;
+        } else if (g3Mode === "same") {
+          badge3.textContent = `🎵 ${ANIMAL_WALKS[walkIdx]} ｜ 待会儿：一样数字抱一抱`;
+        } else {
+          badge3.textContent = `🎵 ${ANIMAL_WALKS[walkIdx]} ｜ 待会儿：${p.a} ${p.ad} 🤝 ${p.b}`;
+        }
+        if (isWalk) playWalkVideo(3, walkIdx);
+        else pauseWalkVideo(3);
+
+        document.getElementById("g3StartBtn").classList.toggle("is-active", isWalk);
         document.getElementById("g3StopBtn").classList.toggle("is-active", g3State === "stop");
       }
       function setG3Mode(mode) {
         g3Mode = mode;
         g3Rolled = false;
+        g3State = "idle";
         walkIdx = mode === "same" ? 3 : 4;
         const vid = document.getElementById("vid-3");
         const targetSrc = mode === "same" ? "./videos/04a-num-same.mp4" : "./videos/04b-num-pair.mp4";
@@ -1609,7 +1732,7 @@
       }
       function setG3Walking(walking) {
         setSceneView(3, "play");
-        pauseAllVideos();
+        pauseAllVideos(walking);
         if (!walking && !g3Rolled) g3Rolled = true;
         g3State = walking ? "walk" : "stop";
         renderG3();
