@@ -44,7 +44,7 @@
 ## 课前 3 分钟准备
 
 1. **打印胸贴**：打开 `sticker-cards.html` 按 A4 彩色打印并裁切 24 张胸贴（另含 2 张老师百搭牌与口袋速查卡）。
-2. **加载本地 BGM（可选）**：因商用音乐版权原因，仓库不包含音频本体；将本地 9 首无前奏 MP3 按 [`music/README.md`](./music/README.md) 放入 `music/` 目录，或在课件右上角点 `⚙️ → 🎵 音乐管理` 直接拖拽导入。未放置时自动为每一站播放专属内置节拍兜底（如 Jingle Bells 铃铛音型、Do-Re-Mi 上行音阶）。
+2. **BGM 已随仓库自带**：9 首无前奏 MP3（含 `*.orig.mp3` 原曲备份）已提交在 `music/` 目录，克隆即用；也可在课件右上角点 `⚙️ → 🎵 音乐管理` 拖拽替换。万一音频缺失，每一站自动播放专属内置节拍兜底（如 Jingle Bells 铃铛音型、Do-Re-Mi 上行音阶），绝不冷场。
 3. **打开大屏台**：Chrome / Safari 全屏打开 `circle-hug-console.html`，按底部脉冲主按钮（`▶ 开始走圈 → ⏹ 停！揭晓 → ☀️ 抱好啦！出太阳 → ▶ 下一轮走圈`）或键盘顺推即可。
 
 ## 快捷键速查
@@ -66,7 +66,8 @@
 ├── sticker-cards.html           # A4 打印页：24 枚圣诞胸贴 + 2 枚百搭牌 + 口袋小抄
 ├── lesson-guide.md              # 40 分钟小班逐站带班手册与应急锦囊
 ├── music/
-│   └── README.md                # 9 站一关一曲无前奏 BGM 放置与裁切点说明（MP3 由 .gitignore 忽略）
+│   ├── s0..s8-*.mp3             # 9 首无前奏分段 BGM + *.orig.mp3 原曲备份（已随仓库提交）
+│   └── README.md                # 9 站一关一曲无前奏 BGM 裁切点与曲目说明
 ├── videos/
 │   ├── 01-warmup.mp4 .. 05-cooldown.mp4  # 7 支 24s 1080p H.264 + AAC 教学短片
 │   └── walk-01-penguin.mp4 .. walk-04-bear.mp4  # 4 支 8s 720p 无声顺时针走圈循环
