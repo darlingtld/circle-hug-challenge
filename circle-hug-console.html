@@ -1319,8 +1319,8 @@
         <button class="td-btn" id="musicCloseBtn">✕ 关闭</button>
       </div>
       <div class="music-dropzone" id="musicDropzone">
-        <strong>📂 把本地 4 首 MP3 一次性拖到这里，或点此多选导入</strong>
-        <span>自动按歌名匹配：Let It Go · Waka Waka · Dai Dai · 薛之谦《在那天回不去的路上》（已自动加载 ./music/ 文件夹；未放文件时播内置节拍）</span>
+        <strong>📂 把本地 9 首 MP3 一次性拖到这里，或点此多选导入</strong>
+        <span>自动按歌名匹配：Jingle Bells · Waka Waka · Try Everything · 虫儿飞 · Dai Dai · Do-Re-Mi · 天外来物 · Let It Go · 在那天回不去的路上（已自动加载 ./music/ 文件夹；未放文件时播专属内置节拍）</span>
         <input type="file" id="musicBatchInput" accept="audio/*" multiple style="display:none;" />
       </div>
       <div class="music-vol-row">
@@ -1371,7 +1371,7 @@
     <div class="td-sec">
       <div class="td-sec-title">🎵 音乐、休息与声音</div>
       <div class="td-grid">
-        <button class="td-btn" id="musicDrawerBtn">🎵 音乐管理 (0/4)</button>
+        <button class="td-btn" id="musicDrawerBtn">🎵 音乐管理 (0/9)</button>
         <button class="td-btn" id="tdBgmRestartBtn">⏮ 本段重头播</button>
         <button class="td-btn" id="restBtn">🧊 休息 60 秒</button>
         <button class="td-btn" id="soundBtn">🔊 声音：开</button>
@@ -1455,60 +1455,105 @@
       }
       function playPop() { playTone(587.33, 0.12, "sine", 0.18, 0); playTone(783.99, 0.14, "sine", 0.16, 0.05); }
 
-      // ===== Per-Stage BGM Engine (4 Song Slots + 4 Distinct Fallback Melodies) =====
+      // ===== Per-Stage BGM Engine (9 Unique Station Slots + 9 Distinct Fallback Melodies) =====
       const BGM_SLOTS = [
         {
-          id: "letitgo",
-          title: "Let It Go",
-          stagesLabel: "热身导入 (0-5m) & 游戏三·数字抱 (25-35m)",
-          defaultFile: "./music/01-let-it-go.mp3",
-          matchRe: /let[\s_-]*it[\s_-]*go|frozen|冰雪|随它/i,
-          fallbackNotes: [392.0, 440.0, 523.25, 659.25, 587.33, 523.25, 440.0, 493.88],
-          fallbackTempo: 390,
-          audio: null,
-          loaded: false,
-          sourceName: "",
+          id: "jinglebells",
+          title: "Jingle Bells（圣诞儿歌）",
+          stagesLabel: "第 1 站 · 热身 · 认识小贴纸 (0-5m)",
+          defaultFile: "./music/s0-jingle-bells.mp3",
+          matchRe: /^s0|jingle[\s_-]*bells?|铃儿|圣诞/i,
+          fallbackNotes: [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99],
+          fallbackTempo: 280,
+          audio: null, loaded: false, sourceName: "",
         },
         {
           id: "wakawaka",
           title: "Waka Waka",
-          stagesLabel: "游戏一 · 按人数抱一抱 (5-15m)",
-          defaultFile: "./music/02-waka-waka.mp3",
-          matchRe: /waka|shakira|世界杯/i,
+          stagesLabel: "第 2 站 · 第一关 · 按人数抱一抱 (5-13m)",
+          defaultFile: "./music/s1-waka-waka.mp3",
+          matchRe: /^s1|waka[\s_-]*waka|世界杯/i,
           fallbackNotes: [523.25, 659.25, 783.99, 783.99, 880.0, 783.99, 659.25, 587.33],
-          fallbackTempo: 320,
-          audio: null,
-          loaded: false,
-          sourceName: "",
+          fallbackTempo: 310,
+          audio: null, loaded: false, sourceName: "",
+        },
+        {
+          id: "tryeverything",
+          title: "Try Everything（疯狂动物城）",
+          stagesLabel: "第 3 站 · 第二关 · 一样图案抱一抱 (13-18m)",
+          defaultFile: "./music/s2-try-everything.mp3",
+          matchRe: /^s2|try[\s_-]*everything|zootopia|动物城/i,
+          fallbackNotes: [587.33, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33, 523.25],
+          fallbackTempo: 300,
+          audio: null, loaded: false, sourceName: "",
+        },
+        {
+          id: "chongerfei",
+          title: "《虫儿飞》（童声舒缓）",
+          stagesLabel: "第 4 站 · 中场休息 1 · 吹雪花喘口气 (18-19m)",
+          defaultFile: "./music/s3-chong-er-fei.mp3",
+          matchRe: /^s3|虫儿飞|蟲兒飛|chong[\s_-]*er/i,
+          fallbackNotes: [659.25, 659.25, 659.25, 587.33, 523.25, 587.33, 523.25, 440.0],
+          fallbackTempo: 540,
+          audio: null, loaded: false, sourceName: "",
         },
         {
           id: "daidai",
           title: "Dai Dai",
-          stagesLabel: "游戏二 · 按颜色抱一抱 (15-25m)",
-          defaultFile: "./music/03-dai-dai.mp3",
-          matchRe: /dai[\s_-]*dai|daidai|呆呆/i,
+          stagesLabel: "第 5 站 · 第三关 · 图案找朋友 (19-24m)",
+          defaultFile: "./music/s4-dai-dai.mp3",
+          matchRe: /^s4|dai[\s_-]*dai|daidai/i,
           fallbackNotes: [587.33, 739.99, 880.0, 739.99, 659.25, 739.99, 587.33, 493.88],
-          fallbackTempo: 340,
-          audio: null,
-          loaded: false,
-          sourceName: "",
+          fallbackTempo: 330,
+          audio: null, loaded: false, sourceName: "",
+        },
+        {
+          id: "doremi",
+          title: "Do-Re-Mi（音乐之声）",
+          stagesLabel: "第 6 站 · 第四关 · 一样数字抱一抱 (24-29m)",
+          defaultFile: "./music/s5-do-re-mi.mp3",
+          matchRe: /^s5|do[\s_-]*re[\s_-]*mi|doremi|哆来咪|音乐之声/i,
+          fallbackNotes: [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5],
+          fallbackTempo: 320,
+          audio: null, loaded: false, sourceName: "",
+        },
+        {
+          id: "tianwailaiwu",
+          title: "薛之谦《天外来物》",
+          stagesLabel: "第 7 站 · 中场休息 2 · 吹雪花喝口水 (29-30m)",
+          defaultFile: "./music/s6-tian-wai-lai-wu.mp3",
+          matchRe: /^s6|天外来物|天外來物|tian[\s_-]*wai/i,
+          fallbackNotes: [392.0, 440.0, 493.88, 587.33, 523.25, 493.88, 440.0, 392.0],
+          fallbackTempo: 520,
+          audio: null, loaded: false, sourceName: "",
+        },
+        {
+          id: "letitgo",
+          title: "Let It Go（冰雪奇缘）",
+          stagesLabel: "第 8 站 · 第五关 · 数字找朋友 (30-35m)",
+          defaultFile: "./music/s7-let-it-go.mp3",
+          matchRe: /^s7|let[\s_-]*it[\s_-]*go|frozen|冰雪奇缘|随它/i,
+          fallbackNotes: [392.0, 440.0, 523.25, 659.25, 587.33, 523.25, 440.0, 493.88],
+          fallbackTempo: 380,
+          audio: null, loaded: false, sourceName: "",
         },
         {
           id: "xuezhiqian",
           title: "薛之谦《在那天回不去的路上》",
-          stagesLabel: "放松总结 · 吹雪花深呼吸 (35-40m)",
-          defaultFile: "./music/05-xue-zhiqian.mp3",
-          matchRe: /薛|回去|路上|xue|lu[\s_-]*shang/i,
+          stagesLabel: "第 9 站 · 放松 · 解冻冰雪城堡 (35-40m)",
+          defaultFile: "./music/s8-na-tian-lu-shang.mp3",
+          matchRe: /^s8|回去|路上|lu[\s_-]*shang/i,
           fallbackNotes: [329.63, 392.0, 440.0, 523.25, 493.88, 440.0, 392.0, 329.63],
           fallbackTempo: 560,
-          audio: null,
-          loaded: false,
-          sourceName: "",
+          audio: null, loaded: false, sourceName: "",
         },
       ];
-      // 9-stage linear classroom flow:
+      // 9-stage linear classroom flow (1-to-1 unique BGM per station):
       // 0 Warmup | 1 CountHug | 2 SamePattern | 3 Rest1 | 4 PatternPairs | 5 SameNum | 6 Rest2 | 7 NumPairs | 8 Cooldown
-      const SCENE_BGM_MAP = ["letitgo", "wakawaka", "daidai", "xuezhiqian", "daidai", "letitgo", "xuezhiqian", "letitgo", "xuezhiqian"];
+      const SCENE_BGM_MAP = [
+        "jinglebells", "wakawaka", "tryeverything", "chongerfei",
+        "daidai", "doremi", "tianwailaiwu", "letitgo", "xuezhiqian"
+      ];
       const bgmById = Object.fromEntries(BGM_SLOTS.map((s) => [s.id, s]));
 
       let bgmVolume = 0.75;
@@ -1607,11 +1652,12 @@
       }
 
       function updateBgmUi() {
+        const totalSlots = BGM_SLOTS.length;
         const loadedCount = BGM_SLOTS.filter((s) => s.loaded).length;
         const drawerBtn = document.getElementById("musicDrawerBtn");
         if (drawerBtn) {
-          drawerBtn.textContent = `🎵 音乐管理 (${loadedCount}/4)`;
-          drawerBtn.classList.toggle("active", loadedCount === 4);
+          drawerBtn.textContent = `🎵 音乐管理 (${loadedCount}/${totalSlots})`;
+          drawerBtn.classList.toggle("active", loadedCount === totalSlots);
         }
         const s0Btn = document.getElementById("s0MusicBtn");
         if (s0Btn) {
@@ -1908,15 +1954,15 @@
       const tdGameOptsHost = document.getElementById("tdGameOpts");
 
       const TEACHER_TIPS = [
-        "先播热身动画，再切「认贴纸」先认 4 种圣诞图案、再认数字 1–6，放《Let It Go》企鹅走圈，最后按 R 练 1 次小雪人！",
+        "先播热身动画，再切「认贴纸」先认 4 种圣诞图案、再认数字 1–6，放《Jingle Bells》企鹅走圈，最后按 R 练 1 次小雪人！",
         "播动画后先点「开始走圈」放《Waka Waka》，按停瞬间自动快滚骰子揭晓人数（先 2–4 人，第 3 轮起解锁 5–6 人）！",
-        "播完动画先点「开始走圈」放《Dai Dai》，按停即找一样圣诞图案抱；第 2 轮起自动叠加花式抱姿，按 S 出太阳！",
-        "中场休息站：坐下吹雪花深呼吸 60 秒（或直接点「歇好啦」跳过进下一关）。",
-        "播找朋友动画后先走圈，按停同时亮出全班 2 组配对方案（24 人同步抱团、零干等），再按 S 出大太阳！",
-        "播完动画先走圈放《Let It Go》，按停找胸前一样数字 1–6 抱团；第 2 轮起自动解锁花式抱姿！",
-        "第二次中场休息：揉揉小膝盖喝口水，按「歇好啦」冲刺数字找朋友！",
-        "播完动画先走圈，按停同时亮出全班 3 组数字配对方案（如 1🤝2、3🤝4、5🤝6），全班 24 人同时动起来！",
-        "播放松动画后切「吹雪花呼吸」配薛之谦舒缓曲，最后点「解冻城堡放烟花」集齐 5 星拍大合影！",
+        "播完动画先点「开始走圈」放《Try Everything》，按停即找一样圣诞图案抱；第 2 轮起自动叠加花式抱姿，按 S 出太阳！",
+        "中场休息站：配《虫儿飞》坐下吹雪花深呼吸 60 秒（或直接点「歇好啦」跳过进下一关）。",
+        "播找朋友动画后先走圈放《Dai Dai》，按停同时亮出全班 2 组配对方案（24 人同步抱团、零干等），再按 S 出大太阳！",
+        "播完动画先走圈放《Do-Re-Mi》，按停找胸前一样数字 1–6 抱团；第 2 轮起自动解锁花式抱姿！",
+        "第二次中场休息：配《天外来物》揉揉小膝盖喝口水，按「歇好啦」冲刺数字找朋友！",
+        "播完动画先走圈放《Let It Go》，按停同时亮出全班 3 组数字配对方案（如 1🤝2、3🤝4、5🤝6），全班 24 人同时动起来！",
+        "播放松动画后切「吹雪花呼吸」配薛之谦《在那天回不去的路上》，最后点「解冻城堡放烟花」集齐 5 星拍大合影！",
       ];
 
       // Map 9 stages onto the 5 castle stars (Warmup=1, Count=2, Patterns=3, Numbers=4, Cooldown=5)
