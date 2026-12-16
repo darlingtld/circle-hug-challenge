@@ -157,11 +157,11 @@ function bundleConsole() {
 
   const audioKeys = [
     "cue-walk", "cue-freeze", "cue-count-2", "cue-count-3", "cue-count-4", "cue-count-5", "cue-count-6",
-    "cue-color-same", "cue-color-pair",
+    "cue-color-same",
     "cue-pattern-pair-0", "cue-pattern-pair-1", "cue-pattern-pair-2",
-    "cue-num-same", "cue-num-pair",
+    "cue-num-same",
     "cue-num-pair-0", "cue-num-pair-1", "cue-num-pair-2",
-    "cue-award", "cue-snowstorm", "cue-sun", "cue-box"
+    "cue-award", "cue-sun"
   ];
   const audioObj = {};
   for (const key of audioKeys) {
@@ -171,7 +171,7 @@ function bundleConsole() {
     }
   }
 
-  const imgKeys = ["scene-plaza", "scene-patrol", "scene-freeze", "scene-award"];
+  const imgKeys = ["scene-freeze", "scene-award"];
   const imgObj = {};
   for (const key of imgKeys) {
     const p = path.join(ASSETS_DIR, `${key}.jpg`);

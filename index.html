@@ -6,77 +6,94 @@
   <title>冰雪动物城 · 圈圈抱抱大挑战（幼儿园小班互动教学包）</title>
   <style>
     :root {
-      --ink: #0f2544;
-      --ink-soft: #335073;
-      --card: rgba(255, 255, 255, 0.95);
+      --ink: #0f294a;
+      --ink-soft: #3b5b82;
+      --card: rgba(255, 255, 255, 0.94);
       --ice: #38bdf8;
       --ice-deep: #0284c7;
-      --shadow: 0 18px 40px rgba(15, 37, 68, 0.14);
+      --shadow: 0 20px 44px rgba(15, 42, 78, 0.13);
+      --font-kid: "Yuanti SC", "Hiragino Maru Gothic ProN", "PingFang SC", "YouYuan", "Microsoft YaHei", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; min-height: 100%;
-      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      font-family: var(--font-kid);
       color: var(--ink);
-      background: linear-gradient(160deg, #cceeff 0%, #eef9ff 52%, #d8f5e5 100%);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 34%),
+        linear-gradient(165deg, #bae6fd 0%, #eff9ff 52%, #d4f7e4 100%);
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 56px; display: flex; flex-direction: column; gap: 24px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 34px 20px 58px; display: flex; flex-direction: column; gap: 24px; }
     .hero {
-      background: linear-gradient(135deg, #0c2340 0%, #0369a1 100%);
-      color: #ffffff; border-radius: 32px; padding: 34px 36px;
-      box-shadow: var(--shadow); border: 5px solid #bae6fd;
-      display: flex; flex-direction: column; gap: 12px;
+      background: linear-gradient(135deg, #0c2340 0%, #0369a1 62%, #0284c7 100%);
+      color: #ffffff; border-radius: 36px; padding: 36px 38px;
+      box-shadow: var(--shadow); border: 5px solid #ffffff;
+      display: flex; flex-direction: column; gap: 14px;
     }
     .badge {
-      align-self: flex-start; background: #fde047; color: #451a03;
-      font-weight: 900; font-size: 14px; padding: 6px 16px; border-radius: 999px;
+      align-self: flex-start; background: linear-gradient(135deg, #fde047, #f59e0b); color: #451a03;
+      font-weight: 900; font-size: 15px; padding: 7px 18px; border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
     }
-    .hero h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.2; }
-    .hero p { margin: 0; font-size: 18px; color: #e0f2fe; line-height: 1.5; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+    .hero h1 { margin: 0; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.18; }
+    .hero p { margin: 0; font-size: 18px; color: #e0f2fe; line-height: 1.6; max-width: 920px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-      font-weight: 900; font-size: 19px; padding: 14px 28px; border-radius: 999px;
-      transition: transform 0.15s ease; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      font-weight: 900; font-size: 19px; padding: 14px 30px; border-radius: 999px;
+      border: 3.5px solid #ffffff;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover { transform: translateY(-3px) scale(1.02); }
     .btn-primary { background: linear-gradient(135deg, #fde047, #f59e0b); color: #451a03; }
     .btn-secondary { background: #ffffff; color: #0c2340; }
-    .btn-outline { background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 2px solid #bae6fd; }
+    .btn-outline { background: rgba(255, 255, 255, 0.16); color: #ffffff; border-color: #bae6fd; }
 
     .section-card {
-      background: var(--card); border-radius: 28px; padding: 26px 28px;
-      box-shadow: var(--shadow); border: 4px solid #ffffff;
+      background: var(--card); border-radius: 32px; padding: 26px 28px;
+      box-shadow: var(--shadow); border: 5px solid #ffffff;
     }
-    .section-card h2 { margin: 0 0 14px; font-size: 24px; color: #0c2340; }
+    .section-card h2 { margin: 0 0 14px; font-size: 24px; color: #0f294a; }
+    .sticker-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+    .sticker-pill {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      border-radius: 24px; border: 4px solid #ffffff; padding: 12px 14px;
+      color: #ffffff; font-size: 20px; font-weight: 900;
+      box-shadow: 0 10px 22px rgba(15, 42, 78, 0.12);
+    }
+    .sticker-pill.is-yellow { color: #451a03; }
+    .sticker-pill img { width: 58px; height: 58px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.22)); }
+
     .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
     .v-item {
-      display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit;
-      background: #f0f9ff; border: 3px solid #bae6fd; border-radius: 20px; padding: 14px 16px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex; flex-direction: column; gap: 7px; text-decoration: none; color: inherit;
+      background: #f0f9ff; border: 3px solid #bae6fd; border-radius: 22px; padding: 15px 17px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .v-item:hover { transform: translateY(-3px); border-color: #0284c7; }
+    .v-item:hover { transform: translateY(-3px); border-color: #0284c7; box-shadow: 0 12px 24px rgba(2, 132, 199, 0.14); }
     .v-tag { font-size: 13px; font-weight: 900; color: #0284c7; }
-    .v-title { font-size: 18px; font-weight: 900; color: #0c2340; }
-    .v-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
+    .v-title { font-size: 18px; font-weight: 900; color: #0f294a; }
+    .v-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
 
-    .keys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .keys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
     .key-chip {
-      background: #f8fafc; border: 2px solid #dbeafe; border-radius: 16px;
-      padding: 12px 14px; font-size: 15px; font-weight: 800; color: #0f2544;
+      background: #f8fbff; border: 2.5px solid #dbeafe; border-radius: 16px;
+      padding: 11px 14px; font-size: 15px; font-weight: 800; color: #0f294a;
     }
     .key-chip kbd {
-      display: inline-block; background: #0c2340; color: #fde047;
-      padding: 2px 8px; border-radius: 8px; font-family: ui-monospace, monospace; margin-right: 6px;
+      display: inline-block; background: #0f294a; color: #fde047;
+      padding: 2px 9px; border-radius: 8px; font-family: ui-monospace, monospace; margin-right: 6px;
     }
+    @media (max-width: 720px) { .sticker-strip { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="hero">
-      <span class="badge">❄️ 幼儿园小班（3-4岁 · 24人 · 40分钟）</span>
+      <span class="badge">❄️ 幼儿园小班（3–4岁 · 24人 · 40分钟 · 9站绘本大屏）</span>
       <h1>冰雪动物城 · 圈圈抱抱大挑战</h1>
-      <p>包含教室大屏互动控场台、7 支 24 秒分段落 3D 卡通教学短片、4 支顺时针动物走圈循环短片、24 张圣诞图案（1–6）A4 胸贴与 40 分钟带班手册。</p>
+      <p>9 站线性绘本玩具盒互动控场台、7 支 24 秒 1080p 教学动画、4 支顺时针动物走圈循环动画、24 张圣诞图案（1–6）A4 胸贴与 40 分钟带班手册。支持全离线一键上课。</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="./circle-hug-console.html">🚀 打开教室大屏互动课件</a>
         <a class="btn btn-secondary" href="./sticker-cards.html">🖨️ 打印 24 张圣诞胸贴与口袋小抄</a>
@@ -85,42 +102,57 @@
     </section>
 
     <section class="section-card">
-      <h2>🎬 7 支 24 秒分段落 3D 教学动画（1080p 直看）</h2>
+      <h2>🎄 4 款圣诞贴纸 × 数字 1–6（共 24 枚）</h2>
+      <div class="sticker-strip">
+        <div class="sticker-pill" style="background:linear-gradient(150deg,#fb7185,#e11d48);"><img src="./assets/stickers/red-tree-plain.png" alt="红圣诞树" /><span>红圣诞树</span></div>
+        <div class="sticker-pill is-yellow" style="background:linear-gradient(150deg,#fde047,#f59e0b);"><img src="./assets/stickers/yellow-stocking-plain.png" alt="黄圣诞袜" /><span>黄圣诞袜</span></div>
+        <div class="sticker-pill" style="background:linear-gradient(150deg,#38bdf8,#0284c7);"><img src="./assets/stickers/blue-bell-plain.png" alt="蓝圣诞铃铛" /><span>蓝圣诞铃铛</span></div>
+        <div class="sticker-pill" style="background:linear-gradient(150deg,#4ade80,#16a34a);"><img src="./assets/stickers/green-snowflake-plain.png" alt="绿圣诞雪花" /><span>绿圣诞雪花</span></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>🎬 7 支 24 秒 3D 教学动画（1080p）+ 4 支顺时针走圈循环（720p）</h2>
       <div class="video-grid">
         <a class="v-item" href="./videos/01-warmup.mp4">
-          <span class="v-tag">0-5 分钟 · 热身导入</span>
-          <span class="v-title">01 圣诞贴纸转圈圈 &amp; 变身小雪人</span>
-          <span class="v-desc">佩戴红圣诞树、黄圣诞袜、蓝圣诞铃铛、绿圣诞雪花（1–6）贴纸的小朋友围圈企鹅走，听指令抱肩变雪人。</span>
+          <span class="v-tag">第 1 站 · 热身导入</span>
+          <span class="v-title">01 认识圣诞贴纸 &amp; 变身小雪人</span>
+          <span class="v-desc">佩戴 4 款圣诞贴纸的小朋友围圈企鹅走，听艾莎魔法指令抱肩定住变雪人。</span>
         </a>
         <a class="v-item" href="./videos/02-count-hug.mp4">
-          <span class="v-tag">5-15 分钟 · 游戏一</span>
-          <span class="v-title">02 按人数抱一抱（2–6人）</span>
-          <span class="v-desc">小朋友兔子跳转圈圈，魔法骰子抽 2–6 人大风雪暖暖抱，落单由老师凑数。</span>
+          <span class="v-tag">第 2 站 · 第一关</span>
+          <span class="v-title">02 按人数抱一抱（2–4 → 2–6人）</span>
+          <span class="v-desc">小兔子跳转圈圈，按停滚出人数骰子并亮出对应计数小人头像，暖暖抱团零落单。</span>
         </a>
         <a class="v-item" href="./videos/03a-color-same.mp4">
-          <span class="v-tag">15-25 分钟 · 游戏二玩法一</span>
-          <span class="v-title">03a 一样圣诞贴纸抱一抱</span>
-          <span class="v-desc">小狐狸踮脚转圈圈，认胸前红圣诞树/黄圣诞袜/蓝铃铛/绿雪花，同图案抱在一起举高高。</span>
+          <span class="v-tag">第 3 站 · 第二关</span>
+          <span class="v-title">03a 一样圣诞图案抱一抱</span>
+          <span class="v-desc">小狐狸踮脚转圈圈，停走瞬间找胸前一样圣诞图案的好朋友抱一抱。</span>
         </a>
         <a class="v-item" href="./videos/03b-color-pair.mp4">
-          <span class="v-tag">15-25 分钟 · 游戏二玩法二</span>
-          <span class="v-title">03b 魔法骰子 · 圣诞贴纸找朋友</span>
-          <span class="v-desc">扔双圣诞贴纸骰子揭晓配对（如红圣诞树找黄圣诞袜），牵手摇摇暖暖抱一抱。</span>
+          <span class="v-tag">第 5 站 · 第三关</span>
+          <span class="v-title">03b 图案找朋友（全班同步配对）</span>
+          <span class="v-desc">大屏同时亮出 2 组完整配对（3 套轮换）配 1 对 1 专属童声播报，24 人同时动起来。</span>
         </a>
         <a class="v-item" href="./videos/04a-num-same.mp4">
-          <span class="v-tag">25-35 分钟 · 游戏三玩法一</span>
+          <span class="v-tag">第 6 站 · 第四关</span>
           <span class="v-title">04a 一样数字抱一抱（1–6）</span>
-          <span class="v-desc">小熊大步转圈圈，数数圣诞贴纸上的大数字 1–6，同数字抱成团。</span>
+          <span class="v-desc">小熊拍肚大步转圈圈，数数贴纸上的大数字 1–6，同数字抱成团。</span>
         </a>
         <a class="v-item" href="./videos/04b-num-pair.mp4">
-          <span class="v-tag">25-35 分钟 · 游戏三玩法二</span>
-          <span class="v-title">04b 数字找朋友（1↔2 · 3↔4 · 5↔6）</span>
-          <span class="v-desc">扔双数字骰子配对，1 找 2、3 找 4、5 找 6 击掌暖暖抱，大太阳照亮城堡。</span>
+          <span class="v-tag">第 8 站 · 第五关</span>
+          <span class="v-title">04b 数字找朋友（全班 3 列同步配对）</span>
+          <span class="v-desc">同时亮出 3 组数字搭档（如 1↔2、3↔4、5↔6）并精确播报，全班一起暖暖抱。</span>
         </a>
         <a class="v-item" href="./videos/05-cooldown.mp4">
-          <span class="v-tag">35-40 分钟 · 放松总结</span>
-          <span class="v-title">05 慢慢转圈坐下 &amp; 解冻城堡</span>
-          <span class="v-desc">小朋友慢慢转圈坐下深呼吸吹雪花，5 颗星全亮解冻冰雪城堡欢呼合影。</span>
+          <span class="v-tag">第 9 站 · 放松总结</span>
+          <span class="v-title">05 吹雪花呼吸 &amp; 解冻冰雪城堡</span>
+          <span class="v-desc">跟着呼吸环吸气闻花香、呼气吹雪花，5 颗星全亮解冻冰雪城堡放烟花大合影。</span>
+        </a>
+        <a class="v-item" href="./videos/walk-01-penguin.mp4">
+          <span class="v-tag">走圈循环 · 4 支顺时针短片</span>
+          <span class="v-title">🐧 企鹅 / 🐰 兔子 / 🦊 狐狸 / 🐻 小熊</span>
+          <span class="v-desc">走圈阶段自动循环播放与当前动物走法同步的顺时针转圈动画，帮 4 岁娃看图跟着走。</span>
         </a>
       </div>
     </section>
@@ -128,15 +160,16 @@
     <section class="section-card">
       <h2>⌨️ 大屏控场台快捷操作</h2>
       <div class="keys-grid">
-        <div class="key-chip"><kbd>Enter</kbd> 课堂引导一步顺推</div>
-        <div class="key-chip"><kbd>P</kbd> 播放本段 24 秒动画</div>
-        <div class="key-chip"><kbd>F</kbd> 视频影院全屏放大</div>
-        <div class="key-chip"><kbd>M</kbd> 扔 3D 魔法骰子抽题</div>
-        <div class="key-chip"><kbd>Space</kbd> 切换走圈BGM / 风雪抱</div>
-        <div class="key-chip"><kbd>S</kbd> 暖暖出太阳夸宝宝</div>
-        <div class="key-chip"><kbd>R</kbd> 变身小雪人急停</div>
-        <div class="key-chip"><kbd>B</kbd> 60 秒坐圈微休</div>
+        <div class="key-chip"><kbd>Enter</kbd> 课堂推荐主流程顺推</div>
+        <div class="key-chip"><kbd>Space</kbd> 开始走圈 / 急停自动揭晓</div>
+        <div class="key-chip"><kbd>S</kbd> 抱好啦！出太阳撒花赚星</div>
+        <div class="key-chip"><kbd>P</kbd> 播放本段 24 秒教学动画</div>
+        <div class="key-chip"><kbd>F</kbd> 动画全屏影院放大</div>
+        <div class="key-chip"><kbd>M</kbd> 提前打开魔法骰子</div>
+        <div class="key-chip"><kbd>R</kbd> 变身小雪人全屏急停</div>
+        <div class="key-chip"><kbd>B</kbd> 60 秒坐圈微休倒计时</div>
         <div class="key-chip"><kbd>T</kbd> 显示/隐藏老师小抄</div>
+        <div class="key-chip"><kbd>←</kbd><kbd>→</kbd> 切换 9 大课堂站点</div>
       </div>
     </section>
   </main>
