@@ -237,38 +237,39 @@
       padding: 10px 28px; text-align: center; font-size: clamp(22px, 2.4vw, 32px);
       font-weight: 900; color: #854d0e;
     }
-    .bubble-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; width: 100%; flex: 1; max-height: 250px; }
+    .bubble-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 100%; flex: 1; min-height: 260px; }
     .candy-bubble {
-      border: 5px solid #ffffff; border-radius: 30px; color: #ffffff;
-      font-size: clamp(22px, 2.2vw, 30px); font-weight: 900; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px;
-      box-shadow: 0 14px 28px rgba(15, 42, 78, 0.16), inset 0 -6px 0 rgba(0, 0, 0, 0.15);
+      border: 6px solid #ffffff; border-radius: 34px; color: #ffffff;
+      font-size: clamp(26px, 2.7vw, 38px); font-weight: 900; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 18px;
+      box-shadow: 0 16px 32px rgba(15, 42, 78, 0.16), inset 0 -6px 0 rgba(0, 0, 0, 0.15);
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .candy-bubble img {
-      width: clamp(92px, 10vw, 134px); height: clamp(92px, 10vw, 134px);
-      object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.24));
+      width: clamp(148px, 16vw, 224px); height: clamp(148px, 16vw, 224px);
+      object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.24));
     }
-    .candy-bubble:hover { transform: translateY(-4px) scale(1.04); }
-    .candy-bubble:active { transform: scale(0.93); }
+    .candy-bubble:hover { transform: translateY(-4px) scale(1.03); }
+    .candy-bubble:active { transform: scale(0.94); }
     .candy-bubble.red { background: linear-gradient(145deg, #fb7185, #e11d48); }
     .candy-bubble.yellow { background: linear-gradient(145deg, #facc15, #ca8a04); }
     .candy-bubble.blue { background: linear-gradient(145deg, #38bdf8, #0284c7); }
     .candy-bubble.green { background: linear-gradient(145deg, #4ade80, #16a34a); }
-    .candy-bubble.lit { box-shadow: 0 0 0 6px #fde047, 0 14px 28px rgba(15, 42, 78, 0.22); transform: scale(1.05); }
+    .candy-bubble.lit { box-shadow: 0 0 0 7px #fde047, 0 16px 32px rgba(15, 42, 78, 0.24); transform: scale(1.04); }
 
-    .num-bubbles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; width: 100%; }
+    .num-bubbles { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 18px; width: 100%; flex: 1; min-height: 260px; }
     .num-bubble {
-      border: 4px solid #ffffff; background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-      border-radius: 24px; padding: 12px 4px; cursor: pointer; text-align: center;
+      border: 5px solid #ffffff; background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      border-radius: 30px; padding: 14px 10px; cursor: pointer; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       font-weight: 900; color: #0369a1;
-      box-shadow: 0 10px 22px rgba(15, 42, 78, 0.12);
+      box-shadow: 0 12px 26px rgba(15, 42, 78, 0.12);
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .num-bubble:hover { transform: translateY(-3px) scale(1.04); }
-    .num-bubble .big { display: block; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; }
-    .num-bubble .dots { display: block; font-size: 18px; color: #ea580c; letter-spacing: 2px; margin-top: 4px; }
-    .num-bubble.lit { background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%); color: #713f12; transform: scale(1.07); }
+    .num-bubble:hover { transform: translateY(-3px) scale(1.03); }
+    .num-bubble .big { display: block; font-size: clamp(58px, 6.8vw, 96px); line-height: 0.96; }
+    .num-bubble .dots { display: block; font-size: clamp(22px, 2.5vw, 32px); color: #ea580c; letter-spacing: 5px; margin-top: 2px; }
+    .num-bubble.lit { background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%); color: #713f12; transform: scale(1.04); box-shadow: 0 0 0 6px #fde047, 0 12px 26px rgba(15, 42, 78, 0.18); }
 
     /* Game 2 & 3 Same / Pair Visual Islands */
     .color-islands { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; width: 100%; flex: 1; }
@@ -628,15 +629,15 @@
             </div>
           </div>
           <div class="play-view">
-            <div id="s0RollcallWrap" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; width:100%; flex:1; min-height:0;">
-              <div class="rollcall-banner" id="rollcallBanner">点一点圣诞贴纸或数字 1–6，举举小手！</div>
-              <div class="bubble-row">
-                <button class="candy-bubble red" data-rc-color="红圣诞树"><img src="./assets/stickers/red-tree-1.png" alt="红圣诞树" /><span>红圣诞树</span></button>
-                <button class="candy-bubble yellow" data-rc-color="黄圣诞袜"><img src="./assets/stickers/yellow-stocking-1.png" alt="黄圣诞袜" /><span>黄圣诞袜</span></button>
-                <button class="candy-bubble blue" data-rc-color="蓝圣诞铃铛"><img src="./assets/stickers/blue-bell-1.png" alt="蓝圣诞铃铛" /><span>蓝圣诞铃铛</span></button>
-                <button class="candy-bubble green" data-rc-color="绿圣诞雪花"><img src="./assets/stickers/green-snowflake-1.png" alt="绿圣诞雪花" /><span>绿圣诞雪花</span></button>
+            <div id="s0RollcallWrap" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; width:100%; flex:1; min-height:0;">
+              <div class="rollcall-banner" id="rollcallBanner">先认一认圣诞图案，点谁就举举小手！</div>
+              <div class="bubble-row" id="s0PatternGrid">
+                <button class="candy-bubble red" data-rc-color="红圣诞树"><img src="./assets/stickers/red-tree-plain.png" alt="红圣诞树" /><span>红圣诞树</span></button>
+                <button class="candy-bubble yellow" data-rc-color="黄圣诞袜"><img src="./assets/stickers/yellow-stocking-plain.png" alt="黄圣诞袜" /><span>黄圣诞袜</span></button>
+                <button class="candy-bubble blue" data-rc-color="蓝圣诞铃铛"><img src="./assets/stickers/blue-bell-plain.png" alt="蓝圣诞铃铛" /><span>蓝圣诞铃铛</span></button>
+                <button class="candy-bubble green" data-rc-color="绿圣诞雪花"><img src="./assets/stickers/green-snowflake-plain.png" alt="绿圣诞雪花" /><span>绿圣诞雪花</span></button>
               </div>
-              <div class="num-bubbles">
+              <div class="num-bubbles" id="s0NumberGrid" style="display:none;">
                 <button class="num-bubble" data-rc-num="1"><span class="big">1</span><span class="dots">●</span></button>
                 <button class="num-bubble" data-rc-num="2"><span class="big">2</span><span class="dots">●●</span></button>
                 <button class="num-bubble" data-rc-num="3"><span class="big">3</span><span class="dots">●●●</span></button>
@@ -650,6 +651,7 @@
               <div class="walk-task-badge" id="walkBadge-0">🎵 🐧 小企鹅摇摆走 · 绕着艾莎转圈圈</div>
             </div>
             <div class="kid-actions">
+              <button class="toy-btn magic" id="s0StepBtn">🔢 再看数字 1–6</button>
               <button class="toy-btn green" id="s0MusicBtn">🎵 放音乐转圈圈</button>
             </div>
           </div>
@@ -712,10 +714,10 @@
               <div class="mystery-wait-text" id="g2WaitText">点「扔骰子」，看看怎么抱一抱！</div>
             </div>
             <div class="color-islands" id="g2SameView" style="display:none;">
-              <div class="color-island" style="background:linear-gradient(145deg,#fb7185,#e11d48);"><img src="./assets/stickers/red-tree-1.png" alt="红圣诞树" /><span>红圣诞树抱</span></div>
-              <div class="color-island" style="background:linear-gradient(145deg,#facc15,#ca8a04);"><img src="./assets/stickers/yellow-stocking-1.png" alt="黄圣诞袜" /><span>黄圣诞袜抱</span></div>
-              <div class="color-island" style="background:linear-gradient(145deg,#38bdf8,#0284c7);"><img src="./assets/stickers/blue-bell-1.png" alt="蓝圣诞铃铛" /><span>蓝铃铛抱</span></div>
-              <div class="color-island" style="background:linear-gradient(145deg,#4ade80,#16a34a);"><img src="./assets/stickers/green-snowflake-1.png" alt="绿圣诞雪花" /><span>绿雪花抱</span></div>
+              <div class="color-island" style="background:linear-gradient(145deg,#fb7185,#e11d48);"><img src="./assets/stickers/red-tree-plain.png" alt="红圣诞树" /><span>红圣诞树抱</span></div>
+              <div class="color-island" style="background:linear-gradient(145deg,#facc15,#ca8a04);"><img src="./assets/stickers/yellow-stocking-plain.png" alt="黄圣诞袜" /><span>黄圣诞袜抱</span></div>
+              <div class="color-island" style="background:linear-gradient(145deg,#38bdf8,#0284c7);"><img src="./assets/stickers/blue-bell-plain.png" alt="蓝圣诞铃铛" /><span>蓝铃铛抱</span></div>
+              <div class="color-island" style="background:linear-gradient(145deg,#4ade80,#16a34a);"><img src="./assets/stickers/green-snowflake-plain.png" alt="绿圣诞雪花" /><span>绿雪花抱</span></div>
             </div>
             <div class="pair-hero" id="g2PairView" style="display:none;">
               <div class="pair-pill" id="g2PairA" style="background:#e11d48;">🔴 红贴纸</div>
@@ -1517,7 +1519,8 @@
         tipBody.textContent = TEACHER_TIPS[currentScene];
         floatTipBody.textContent = TEACHER_TIPS[currentScene];
         maxVisited = Math.max(maxVisited, currentScene);
-        if (currentScene === 1) { walkIdx = 1; g1State = "idle"; g1Rolled = false; }
+        if (currentScene === 0) { setS0Step("pattern"); }
+        else if (currentScene === 1) { walkIdx = 1; g1State = "idle"; g1Rolled = false; }
         else if (currentScene === 2) { walkIdx = 2; g2State = "idle"; g2Rolled = false; }
         else if (currentScene === 3) { walkIdx = g3Mode === "same" ? 3 : 4; g3State = "idle"; g3Rolled = false; }
         setSceneView(currentScene, sceneViewMode[currentScene]);
@@ -1531,8 +1534,29 @@
         b.addEventListener("click", () => { goToScene(Number(b.dataset.goto)); setTeacherDrawer(false); })
       );
 
-      // Scene 0 roll call & music
+      // Scene 0 roll call (Step 1: Patterns only -> Step 2: Numbers 1-6 only) & music
       const rcBanner = document.getElementById("rollcallBanner");
+      const s0PatternGrid = document.getElementById("s0PatternGrid");
+      const s0NumberGrid = document.getElementById("s0NumberGrid");
+      const s0StepBtn = document.getElementById("s0StepBtn");
+      let s0SubStep = "pattern"; // "pattern" | "number"
+
+      function setS0Step(mode) {
+        s0SubStep = mode;
+        const isPattern = mode === "pattern";
+        s0PatternGrid.style.display = isPattern ? "grid" : "none";
+        s0NumberGrid.style.display = isPattern ? "none" : "grid";
+        s0StepBtn.textContent = isPattern ? "🔢 再看数字 1–6" : "🎄 回看圣诞图案";
+        rcBanner.textContent = isPattern
+          ? "先认一认圣诞图案，点谁就举举小手！"
+          : "再看贴纸上的数字 1–6，伸出小手指点一点！";
+      }
+      s0StepBtn.addEventListener("click", () => {
+        if (activeBgmSlotId === getSceneBgmSlot(0).id && currentScene === 0) stopWalkBeat();
+        playPop();
+        setS0Step(s0SubStep === "pattern" ? "number" : "pattern");
+        setFlowStep(0, s0SubStep === "number" ? 3 : 2);
+      });
       document.querySelectorAll("[data-rc-color]").forEach((btn) =>
         btn.addEventListener("click", () => {
           playPop();
@@ -1628,10 +1652,10 @@
       // Scene 2: Color & Christmas Pattern Hug (hides stickers until dice is rolled; looping walk video while walking)
       let g2Mode = "same", g2PairIdx = 0, g2State = "idle", g2Rolled = false;
       const COLOR_PAIRS = [
-        { a: "红圣诞树", ac: "#e11d48", ai: "./assets/stickers/red-tree-1.png", b: "黄圣诞袜", bc: "#ca8a04", bi: "./assets/stickers/yellow-stocking-1.png" },
-        { a: "蓝圣诞铃铛", ac: "#0284c7", ai: "./assets/stickers/blue-bell-1.png", b: "绿圣诞雪花", bc: "#16a34a", bi: "./assets/stickers/green-snowflake-1.png" },
-        { a: "红圣诞树", ac: "#e11d48", ai: "./assets/stickers/red-tree-1.png", b: "蓝圣诞铃铛", bc: "#0284c7", bi: "./assets/stickers/blue-bell-1.png" },
-        { a: "黄圣诞袜", ac: "#ca8a04", ai: "./assets/stickers/yellow-stocking-1.png", b: "绿圣诞雪花", bc: "#16a34a", bi: "./assets/stickers/green-snowflake-1.png" },
+        { a: "红圣诞树", ac: "#e11d48", ai: "./assets/stickers/red-tree-plain.png", b: "黄圣诞袜", bc: "#ca8a04", bi: "./assets/stickers/yellow-stocking-plain.png" },
+        { a: "蓝圣诞铃铛", ac: "#0284c7", ai: "./assets/stickers/blue-bell-plain.png", b: "绿圣诞雪花", bc: "#16a34a", bi: "./assets/stickers/green-snowflake-plain.png" },
+        { a: "红圣诞树", ac: "#e11d48", ai: "./assets/stickers/red-tree-plain.png", b: "蓝圣诞铃铛", bc: "#0284c7", bi: "./assets/stickers/blue-bell-plain.png" },
+        { a: "黄圣诞袜", ac: "#ca8a04", ai: "./assets/stickers/yellow-stocking-plain.png", b: "绿圣诞雪花", bc: "#16a34a", bi: "./assets/stickers/green-snowflake-plain.png" },
       ];
       function renderG2() {
         const isWalk = g2State === "walk";
@@ -1801,10 +1825,10 @@
       const nextCountRoll = createShuffleBag([2, 3, 4, 5, 6]);
       const nextColorPairRoll = createShuffleBag([0, 1, 2, 3]);
       const nextColorSpotRoll = createShuffleBag([
-        { kind: "sticker", img: "./assets/stickers/red-tree-1.png", label: "红圣诞树" },
-        { kind: "sticker", img: "./assets/stickers/yellow-stocking-1.png", label: "黄圣诞袜" },
-        { kind: "sticker", img: "./assets/stickers/blue-bell-1.png", label: "蓝圣诞铃铛" },
-        { kind: "sticker", img: "./assets/stickers/green-snowflake-1.png", label: "绿圣诞雪花" },
+        { kind: "sticker", img: "./assets/stickers/red-tree-plain.png", label: "红圣诞树" },
+        { kind: "sticker", img: "./assets/stickers/yellow-stocking-plain.png", label: "黄圣诞袜" },
+        { kind: "sticker", img: "./assets/stickers/blue-bell-plain.png", label: "蓝圣诞铃铛" },
+        { kind: "sticker", img: "./assets/stickers/green-snowflake-plain.png", label: "绿圣诞雪花" },
       ]);
       const nextNumPairRoll = createShuffleBag([0, 1, 2]);
       const nextNumSpotRoll = createShuffleBag([1, 2, 3, 4, 5, 6]);
@@ -1838,10 +1862,10 @@
         { kind: "pose", emoji: "💕", label: "贴肩膀" },
       ];
       const COLOR_FACES = [
-        { kind: "sticker", img: "./assets/stickers/red-tree-1.png", label: "红圣诞树" },
-        { kind: "sticker", img: "./assets/stickers/yellow-stocking-1.png", label: "黄圣诞袜" },
-        { kind: "sticker", img: "./assets/stickers/blue-bell-1.png", label: "蓝圣诞铃铛" },
-        { kind: "sticker", img: "./assets/stickers/green-snowflake-1.png", label: "绿圣诞雪花" },
+        { kind: "sticker", img: "./assets/stickers/red-tree-plain.png", label: "红圣诞树" },
+        { kind: "sticker", img: "./assets/stickers/yellow-stocking-plain.png", label: "黄圣诞袜" },
+        { kind: "sticker", img: "./assets/stickers/blue-bell-plain.png", label: "蓝圣诞铃铛" },
+        { kind: "sticker", img: "./assets/stickers/green-snowflake-plain.png", label: "绿圣诞雪花" },
       ];
       const COUNT_FACES = [
         { kind: "num", big: "2", dots: "● ●" },
@@ -2031,9 +2055,10 @@
         if (sceneIdx === 0) {
           return [
             { target: () => document.querySelector('#frame-0 [data-play-vid]'), run: () => { playActiveVideo(); setFlowStep(0, 1); } },
-            { target: () => document.querySelector('#frame-0 [data-enter-play]'), run: () => { setSceneView(0, "play"); playPop(); setFlowStep(0, 2); } },
-            { target: () => document.getElementById("s0MusicBtn"), run: () => { setSceneView(0, "play"); pauseAllVideos(); startStageBgm(0, false); setFlowStep(0, 3); } },
-            { target: () => document.getElementById("freezeBtn"), run: () => { if (!freezeOverlay.classList.contains("show")) toggleFreeze(); setFlowStep(0, 4); } },
+            { target: () => document.querySelector('#frame-0 [data-enter-play]'), run: () => { setSceneView(0, "play"); setS0Step("pattern"); playPop(); setFlowStep(0, 2); } },
+            { target: () => document.getElementById("s0StepBtn"), run: () => { setSceneView(0, "play"); setS0Step("number"); playPop(); setFlowStep(0, 3); } },
+            { target: () => document.getElementById("s0MusicBtn"), run: () => { setSceneView(0, "play"); pauseAllVideos(); startStageBgm(0, false); setFlowStep(0, 4); } },
+            { target: () => document.getElementById("freezeBtn"), run: () => { if (!freezeOverlay.classList.contains("show")) toggleFreeze(); setFlowStep(0, 5); } },
             { target: () => flowStageNextBtn, run: () => goToScene(1) },
           ];
         }
