@@ -156,7 +156,7 @@ function bundleConsole() {
   let html = fs.readFileSync(tplPath, "utf8");
 
   const audioKeys = [
-    "cue-walk", "cue-freeze", "cue-count-2", "cue-count-3", "cue-count-4", "cue-count-5",
+    "cue-walk", "cue-freeze", "cue-count-2", "cue-count-3", "cue-count-4", "cue-count-5", "cue-count-6",
     "cue-color-same", "cue-color-pair", "cue-num-same", "cue-num-pair", "cue-award",
     "cue-snowstorm", "cue-sun", "cue-box"
   ];

@@ -16,13 +16,19 @@ const PROJECT_DIR = path.resolve(ASSETS_DIR, "..");
 const VIDEOS_DIR = path.join(PROJECT_DIR, "videos");
 const CHROME = `${process.env.HOME}/.cache/hyperframes/chrome/chrome-headless-shell/mac_arm-158.0.8127.88/chrome-headless-shell-mac-arm64/chrome-headless-shell`;
 
+const STICKERS_DIR = path.join(ASSETS_DIR, "stickers");
+function stickerImg(name) {
+  const b64 = fs.readFileSync(path.join(STICKERS_DIR, `${name}.png`)).toString("base64");
+  return `<img class="st-ico" src="data:image/png;base64,${b64}" />`;
+}
+
 const CLIPS = [
   {
     id: "01-warmup",
     voA: "stage-vo-01-a.mp3",
     voB: "stage-vo-01-b.mp3",
-    pillA: "👸 绕着艾莎转圈圈 · 看看颜色与形状贴纸",
-    pillB: "❄️ 艾莎施魔法！抱紧肩膀变身小雪人 ⭐",
+    pillA: () => `绕着艾莎转圈圈 · 认识 ${stickerImg("red-tree-1")} ${stickerImg("yellow-stocking-2")} ${stickerImg("blue-bell-3")} ${stickerImg("green-snowflake-4")} 贴纸`,
+    pillB: () => `❄️ 艾莎施魔法！抱紧肩膀变身小雪人 ⭐`,
     accentA: "#38bdf8",
     accentB: "#fde047",
   },
@@ -30,8 +36,8 @@ const CLIPS = [
     id: "02-count-hug",
     voA: "stage-vo-02-a.mp3",
     voB: "stage-vo-02-b.mp3",
-    pillA: "👸 绕着艾莎转圈圈 · ❄️ 大风雪来啦！2人抱一抱 ●●",
-    pillB: "⛄ 3个人抱成小雪球 ●●● · 老师来凑数",
+    pillA: () => `🐰 兔子跳转圈圈 · ❄️ 大风雪！2人抱一抱 ●●`,
+    pillB: () => `🎲 骰子抽人数（2–6人）· ⛄ 抱成小雪球 · 老师来凑数`,
     accentA: "#fb923c",
     accentB: "#38bdf8",
   },
@@ -39,8 +45,8 @@ const CLIPS = [
     id: "03a-color-same",
     voA: "stage-vo-03a-a.mp3",
     voB: "stage-vo-03a-b.mp3",
-    pillA: "🎨 小朋友转圈圈 · 看看胸前贴纸什么颜色",
-    pillB: "🔴 红抱红 · 🔵 蓝抱蓝 · 🙌 举高高喊耶",
+    pillA: () => `🦊 踮脚转圈圈 · 看看贴纸 ${stickerImg("red-tree-1")} ${stickerImg("yellow-stocking-1")} ${stickerImg("blue-bell-1")} ${stickerImg("green-snowflake-1")}`,
+    pillB: () => `一样图案抱一抱 · ${stickerImg("red-tree-1")}抱${stickerImg("red-tree-2")} · ${stickerImg("blue-bell-1")}抱${stickerImg("blue-bell-2")} 🙌`,
     accentA: "#fb7185",
     accentB: "#38bdf8",
   },
@@ -48,8 +54,8 @@ const CLIPS = [
     id: "03b-color-pair",
     voA: "stage-vo-03b-a.mp3",
     voB: "stage-vo-03b-b.mp3",
-    pillA: "👸 艾莎变冰盒！🔴 红贴纸找 🟡 黄贴纸",
-    pillB: "🔴 红 🤝 🟡 黄 · 摇摇暖暖抱一抱",
+    pillA: () => `🎲 魔法骰子抽一对！${stickerImg("red-tree-1")} 红圣诞树 找 ${stickerImg("yellow-stocking-1")} 黄圣诞袜`,
+    pillB: () => `${stickerImg("red-tree-1")} 🤝 ${stickerImg("yellow-stocking-1")} · 摇摇暖暖抱一抱 ☀️`,
     accentA: "#facc15",
     accentB: "#fb7185",
   },
@@ -57,8 +63,8 @@ const CLIPS = [
     id: "04a-num-same",
     voA: "stage-vo-04a-a.mp3",
     voB: "stage-vo-04a-b.mp3",
-    pillA: "🔢 小朋友转圈圈 · 数数形状贴纸上的数字",
-    pillB: "🔢 一样数字抱一抱 · 2●● 🤝 2●●",
+    pillA: () => `🐻 大步转圈圈 · 数数贴纸数字 ${stickerImg("red-tree-1")} ${stickerImg("yellow-stocking-2")} ${stickerImg("blue-bell-3")} ${stickerImg("green-snowflake-6")}`,
+    pillB: () => `一样数字抱一抱 · ${stickerImg("yellow-stocking-2")} 🤝 ${stickerImg("blue-bell-2")} · ${stickerImg("red-tree-6")} 🤝 ${stickerImg("green-snowflake-6")}`,
     accentA: "#38bdf8",
     accentB: "#4ade80",
   },
@@ -66,8 +72,8 @@ const CLIPS = [
     id: "04b-num-pair",
     voA: "stage-vo-04b-a.mp3",
     voB: "stage-vo-04b-b.mp3",
-    pillA: "🦋 小朋友转圈圈 · 🎁 1 ● 找 2 ●●",
-    pillB: "1 ● 🤝 2 ●● 击掌抱抱 · 5 找老师",
+    pillA: () => `🎲 数字好朋友配对！${stickerImg("red-tree-1")}找${stickerImg("yellow-stocking-2")} · ${stickerImg("blue-bell-3")}找${stickerImg("green-snowflake-4")} · ${stickerImg("red-tree-5")}找${stickerImg("blue-bell-6")}`,
+    pillB: () => `${stickerImg("red-tree-1")} 🤝 ${stickerImg("yellow-stocking-2")} · ${stickerImg("red-tree-5")} 🤝 ${stickerImg("blue-bell-6")} 暖暖抱一抱 ☀️`,
     accentA: "#4ade80",
     accentB: "#facc15",
   },
@@ -75,8 +81,8 @@ const CLIPS = [
     id: "05-cooldown",
     voA: "stage-vo-05-a.mp3",
     voB: "stage-vo-05-b.mp3",
-    pillA: "🫧 慢慢转圈坐下来 · 吸气闻花香 · 呼出小雪花",
-    pillB: "👸 艾莎挥棒点亮5颗星 · 城堡解冻啦 ⭐",
+    pillA: () => `🫧 慢慢转圈坐下来 · 吸气闻花香 · 呼出小雪花`,
+    pillB: () => `👸 艾莎挥棒点亮5颗星 · 城堡解冻大合影 ⭐`,
     accentA: "#7dd3fc",
     accentB: "#fde047",
   },
@@ -137,6 +143,8 @@ async function renderOverlayPngs() {
     });
 
   await send("Page.enable");
+  const { frameTree } = await send("Page.getFrameTree");
+  const frameId = frameTree.frame.id;
   await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
   await send("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } });
 
@@ -144,29 +152,41 @@ async function renderOverlayPngs() {
     const html = `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8" /><style>
       html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; background: transparent; overflow: hidden;
         font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
-      .wrap { position: fixed; left: 0; right: 0; bottom: 40px; display: flex; justify-content: center; }
+      .wrap { position: fixed; left: 0; right: 0; bottom: 38px; display: flex; justify-content: center; }
       .pill {
-        background: rgba(10, 28, 56, 0.90);
+        background: rgba(10, 28, 56, 0.92);
         color: #ffffff;
         border: 5px solid ${accent};
         border-radius: 999px;
-        padding: 18px 50px;
-        font-size: 46px;
+        padding: 12px 40px;
+        font-size: 40px;
         font-weight: 900;
-        letter-spacing: 1.5px;
+        letter-spacing: 1px;
         box-shadow: 0 14px 36px rgba(6, 18, 38, 0.48);
         white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 1840px;
+      }
+      .st-ico {
+        height: 64px;
+        width: 64px;
+        object-fit: contain;
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+        vertical-align: middle;
+        flex: none;
       }
     </style></head><body><div class="wrap"><div class="pill">${text}</div></div></body></html>`;
-    await send("Page.navigate", { url: `data:text/html;charset=utf-8,${encodeURIComponent(html)}` });
-    await new Promise((r) => setTimeout(r, 150));
+    await send("Page.setDocumentContent", { frameId, html });
+    await new Promise((r) => setTimeout(r, 250));
     const { data } = await send("Page.captureScreenshot", { format: "png" });
     fs.writeFileSync(outPng, Buffer.from(data, "base64"));
   }
 
   for (const clip of CLIPS) {
-    await snapPill(clip.pillA, clip.accentA, path.join(VIDEOS_DIR, `.ov-${clip.id}-a.png`));
-    await snapPill(clip.pillB, clip.accentB, path.join(VIDEOS_DIR, `.ov-${clip.id}-b.png`));
+    await snapPill(clip.pillA(), clip.accentA, path.join(VIDEOS_DIR, `.ov-${clip.id}-a.png`));
+    await snapPill(clip.pillB(), clip.accentB, path.join(VIDEOS_DIR, `.ov-${clip.id}-b.png`));
   }
 
   ws.close();

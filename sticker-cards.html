@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <title>冰雪动物城 · 圈圈抱抱大挑战（20张正交胸贴 + 老师小抄 A4打印版）</title>
+  <title>冰雪动物城 · 圈圈抱抱大挑战（24张圣诞实图胸贴 + 老师小抄 A4打印版）</title>
   <style>
     :root {
       --ink: #0f2544;
@@ -33,43 +33,41 @@
 
     .page {
       width: 210mm; height: 296mm; background: #ffffff; position: relative; overflow: hidden;
-      padding: 11mm 12mm; box-shadow: 0 12px 30px rgba(15, 37, 68, 0.16);
-      display: flex; flex-direction: column; gap: 5mm;
+      padding: 10mm 11mm; box-shadow: 0 12px 30px rgba(15, 37, 68, 0.16);
+      display: flex; flex-direction: column; gap: 4.5mm;
       page-break-after: always; break-after: page;
     }
     .page:last-child { page-break-after: auto; break-after: auto; }
 
     .page-head {
       display: flex; align-items: baseline; justify-content: space-between;
-      border-bottom: 1.5px dashed #cbd5e1; padding-bottom: 3mm;
+      border-bottom: 1.5px dashed #cbd5e1; padding-bottom: 2.5mm;
     }
-    .page-head h1 { margin: 0; font-size: 16pt; font-weight: 900; color: #0c2340; }
-    .page-head span { font-size: 9.5pt; color: #475569; font-weight: 700; }
+    .page-head h1 { margin: 0; font-size: 15pt; font-weight: 900; color: #0c2340; }
+    .page-head span { font-size: 9pt; color: #475569; font-weight: 700; }
 
     .sticker-grid {
       flex: 1; display: grid; grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(5, 1fr); gap: 4.5mm 6mm;
+      grid-template-rows: repeat(6, 1fr); gap: 3.5mm 5.5mm;
     }
 
     .sticker-card {
-      border-radius: 14mm; border: 3.5mm solid var(--c-main); background: var(--c-bg);
-      padding: 3mm 5mm; display: flex; align-items: center; justify-content: space-between;
-      position: relative; overflow: hidden;
+      border-radius: 12mm; border: 3mm solid var(--c-main); background: var(--c-bg);
+      padding: 2mm 4.5mm; display: flex; align-items: center; justify-content: space-between;
+      gap: 3mm; position: relative; overflow: hidden;
     }
-    .sticker-card::after {
-      content: "❄️"; position: absolute; top: 1.5mm; right: 3.5mm; font-size: 11pt; opacity: 0.45;
+    .st-art {
+      width: 31mm; height: 31mm; object-fit: contain; flex: none;
+      filter: drop-shadow(0 2px 4px rgba(15, 37, 68, 0.18));
     }
-    .st-left { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 24mm; gap: 1mm; }
-    .st-icon { font-size: 28pt; line-height: 1; }
+    .st-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4mm; }
     .st-color-name {
       font-size: 10pt; font-weight: 900; color: #ffffff; background: var(--c-dark);
-      padding: 1mm 3mm; border-radius: 999px; white-space: nowrap;
+      padding: 0.8mm 3.5mm; border-radius: 999px; white-space: nowrap;
     }
-    .st-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5mm; }
-    .st-num { font-size: 36pt; font-weight: 900; line-height: 0.95; color: var(--c-dark); }
-    .st-dots { display: flex; gap: 2mm; align-items: center; justify-content: center; }
-    .st-dot { width: 4.2mm; height: 4.2mm; border-radius: 50%; background: var(--c-dark); }
-    .st-tag { font-size: 7.5pt; font-weight: 800; color: #475569; letter-spacing: 0.5px; }
+    .st-num { font-size: 28pt; font-weight: 900; line-height: 0.95; color: var(--c-dark); }
+    .st-dots { display: flex; gap: 1.6mm; align-items: center; justify-content: center; }
+    .st-dot { width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--c-dark); }
 
     .theme-red { --c-main: var(--red); --c-dark: var(--red-dark); --c-bg: var(--red-bg); }
     .theme-yellow { --c-main: var(--yellow); --c-dark: var(--yellow-dark); --c-bg: var(--yellow-bg); }
@@ -77,22 +75,19 @@
     .theme-green { --c-main: var(--green); --c-dark: var(--green-dark); --c-bg: var(--green-bg); }
     .theme-teacher { --c-main: #f59e0b; --c-dark: #78350f; --c-bg: #fffbeb; }
 
-    /* Page 3: Spares + Teacher Wildcards + Pocket Cue Card */
-    .spare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm 6mm; }
-    .spare-grid .sticker-card { height: 42mm; }
     .teacher-badge-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6mm; }
-    .teacher-badge-row .sticker-card { height: 44mm; border-style: double; border-width: 4mm; }
+    .teacher-badge-row .sticker-card { height: 42mm; border-style: double; border-width: 4mm; }
 
     .pocket-cue {
       flex: 1; border: 2px dashed #0284c7; border-radius: 6mm; padding: 5mm 6mm;
-      background: #f8fafc; display: flex; flex-direction: column; gap: 3mm;
+      background: #f8fafc; display: flex; flex-direction: column; gap: 3.5mm;
     }
     .pocket-cue h2 { margin: 0; font-size: 13pt; color: #0369a1; display: flex; justify-content: space-between; }
     .cue-table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
-    .cue-table th, .cue-table td { border: 1px solid #cbd5e1; padding: 1.6mm 2.4mm; text-align: left; }
+    .cue-table th, .cue-table td { border: 1px solid #cbd5e1; padding: 1.8mm 2.6mm; text-align: left; }
     .cue-table th { background: #e0f2fe; color: #0c2340; font-weight: 900; }
-    .cue-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; font-size: 8.6pt; line-height: 1.45; }
-    .cue-box { background: #ffffff; border: 1px solid #bae6fd; border-radius: 3mm; padding: 2.5mm 3mm; }
+    .cue-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; font-size: 8.6pt; line-height: 1.5; }
+    .cue-box { background: #ffffff; border: 1px solid #bae6fd; border-radius: 3mm; padding: 3mm 3.5mm; }
     .cue-box strong { color: #0c2340; }
 
     @media print {
@@ -107,130 +102,114 @@
 <body>
   <div class="toolbar">
     <div class="toolbar-left">
-      <strong>❄️ 冰雪动物城 · 圈圈抱抱大挑战｜20 张正交胸贴 + 老师口袋控场小抄</strong>
-      <span>第 1-2 页：4色 × 数字1-5（含等量圆点）共 20 张正式贴 · 第 3 页：4 张备用贴 + 2 张老师百搭牌 + 剪裁小抄</span>
+      <strong>🖨️ 冰雪动物城 · 24 张真实圣诞图案胸贴（4图案 × 数字 1–6）+ 老师百搭牌 + 口袋小抄</strong>
+      <span>A4 彩色打印共 3 页：第 1 页红圣诞树 1–6 &amp; 黄圣诞袜 1–6；第 2 页蓝圣诞铃铛 1–6 &amp; 绿圣诞雪花 1–6；第 3 页老师百搭牌与控场速查卡。</span>
     </div>
-    <button onclick="window.print()">🖨️ 一键打印 / 存为 PDF</button>
+    <button onclick="window.print()">🖨️ 立即打印 / 导出 PDF</button>
   </div>
 
-  <div class="sheets" id="sheets"></div>
+  <main class="sheets" id="sheets"></main>
 
   <script>
     (() => {
-      const COLORS = [
-        { key: "red", cls: "theme-red", name: "草莓红", icon: "🦊" },
-        { key: "yellow", cls: "theme-yellow", name: "暖阳黄", icon: "⛄" },
-        { key: "blue", cls: "theme-blue", name: "冰晶蓝", icon: "🐰" },
-        { key: "green", cls: "theme-green", name: "树懒绿", icon: "🦥" },
+      const FAMILIES = [
+        { key: "red-tree", label: "红圣诞树", cls: "theme-red" },
+        { key: "yellow-stocking", label: "黄圣诞袜", cls: "theme-yellow" },
+        { key: "blue-bell", label: "蓝圣诞铃铛", cls: "theme-blue" },
+        { key: "green-snowflake", label: "绿圣诞雪花", cls: "theme-green" },
       ];
 
       function dotsHtml(n) {
-        return Array.from({ length: n }, () => `<span class="st-dot"></span>`).join("");
+        return Array.from({ length: n }, () => '<span class="st-dot"></span>').join("");
       }
 
-      function cardHtml(color, num, tagText, extraClass = "") {
+      function cardHtml(fam, num) {
         return `
-          <div class="sticker-card ${color.cls} ${extraClass}" data-card-kind="${extraClass || "official"}" data-color="${color.key}" data-num="${num}">
-            <div class="st-left">
-              <div class="st-icon">${color.icon}</div>
-              <div class="st-color-name">${color.name}</div>
-            </div>
+          <div class="sticker-card ${fam.cls}" data-card-kind="student">
+            <img class="st-art" src="./assets/stickers/${fam.key}-${num}.png" alt="${fam.label} ${num}" />
             <div class="st-center">
+              <div class="st-color-name">${fam.label}</div>
               <div class="st-num">${num}</div>
               <div class="st-dots">${dotsHtml(num)}</div>
-              <div class="st-tag">${tagText}</div>
             </div>
           </div>
         `;
       }
-
-      // Build 20 official stickers: Page 1 (Red 1-5 + Yellow 1-5), Page 2 (Blue 1-5 + Green 1-5)
-      const page1Cards = [];
-      const page2Cards = [];
-      for (let num = 1; num <= 5; num++) {
-        page1Cards.push(cardHtml(COLORS[0], num, `萌警 #${num} · 草莓红`));
-        page1Cards.push(cardHtml(COLORS[1], num, `萌警 #${num} · 暖阳黄`));
-        page2Cards.push(cardHtml(COLORS[2], num, `萌警 #${num} · 冰晶蓝`));
-        page2Cards.push(cardHtml(COLORS[3], num, `萌警 #${num} · 树懒绿`));
-      }
-
-      const spareCards = [
-        cardHtml(COLORS[0], 1, "备用贴 · 红 1", "spare"),
-        cardHtml(COLORS[1], 2, "备用贴 · 黄 2", "spare"),
-        cardHtml(COLORS[2], 3, "备用贴 · 蓝 3", "spare"),
-        cardHtml(COLORS[3], 4, "备用贴 · 绿 4", "spare"),
-      ];
 
       function teacherCardHtml(role) {
         return `
           <div class="sticker-card theme-teacher" data-card-kind="teacher">
-            <div class="st-left">
-              <div class="st-icon">🌟</div>
-              <div class="st-color-name">百搭队长</div>
-            </div>
+            <div style="font-size:32pt; padding-left:4mm;">🌟</div>
             <div class="st-center">
+              <div class="st-color-name">百搭抱抱队长</div>
               <div class="st-num" style="font-size:20pt;">${role}</div>
-              <div style="font-size:9.5pt; font-weight:900; color:#92400e;">任意颜色 · 任意数字都可抱</div>
-              <div class="st-tag">冰雪动物城 · 零落单补位专用</div>
+              <div style="font-size:9pt; font-weight:900; color:#92400e;">任意圣诞图案 · 数字 1–6 皆可抱</div>
             </div>
           </div>
         `;
       }
 
-      const sheets = document.getElementById("sheets");
-      sheets.innerHTML = `
+      const page1Cards = [];
+      const page2Cards = [];
+      for (let num = 1; num <= 6; num++) {
+        page1Cards.push(cardHtml(FAMILIES[0], num));
+        page1Cards.push(cardHtml(FAMILIES[1], num));
+        page2Cards.push(cardHtml(FAMILIES[2], num));
+        page2Cards.push(cardHtml(FAMILIES[3], num));
+      }
+
+      document.getElementById("sheets").innerHTML = `
         <section class="page" data-page="1">
           <div class="page-head">
-            <h1>冰雪动物城胸贴（第 1 页 · 草莓红 1-5 & 暖阳黄 1-5）</h1>
-            <span>裁剪贴于幼儿胸前 · 10 / 20</span>
+            <h1>圣诞胸贴（第 1 页 · 红圣诞树 1–6 &amp; 黄圣诞袜 1–6）</h1>
+            <span>裁剪贴于幼儿胸前 · 12 / 24</span>
           </div>
           <div class="sticker-grid">${page1Cards.join("")}</div>
         </section>
 
         <section class="page" data-page="2">
           <div class="page-head">
-            <h1>冰雪动物城胸贴（第 2 页 · 冰晶蓝 1-5 & 树懒绿 1-5）</h1>
-            <span>裁剪贴于幼儿胸前 · 20 / 20</span>
+            <h1>圣诞胸贴（第 2 页 · 蓝圣诞铃铛 1–6 &amp; 绿圣诞雪花 1–6）</h1>
+            <span>裁剪贴于幼儿胸前 · 24 / 24</span>
           </div>
           <div class="sticker-grid">${page2Cards.join("")}</div>
         </section>
 
         <section class="page" data-page="3">
           <div class="page-head">
-            <h1>备用贴纸 · 老师百搭胸牌 · 40分钟口袋控场小抄</h1>
+            <h1>老师百搭胸牌 · 40 分钟口袋控场小抄（24 人版）</h1>
             <span>沿虚线裁剪折进口袋</span>
           </div>
-          <div class="spare-grid">${spareCards.join("")}</div>
           <div class="teacher-badge-row">
             ${teacherCardHtml("主讲队长")}
             ${teacherCardHtml("配班队长")}
           </div>
           <div class="pocket-cue" data-card-kind="pocket-cue">
-            <h2><span>📋 40 分钟口袋控场速查卡（小班 20 人）</span><span>P播24s动画 · M开冰盒 · Space走/风雪抱 · S出太阳 · R小雪人 · B休息</span></h2>
+            <h2><span>📋 40 分钟口袋控场速查卡（24 人 · 圣诞贴纸 1–6）</span><span>Enter 顺推 · M 扔骰子 · Space 走/停 · S 出太阳 · R 小雪人 · B 休息</span></h2>
             <table class="cue-table">
               <thead>
-                <tr><th>时间</th><th>环节</th><th>24 秒动画 + 变身走法 + 趣味互动</th><th>防失控 / 凑数</th></tr>
+                <tr><th>时间</th><th>环节</th><th>24 秒教学片 + 顺时针走圈循环片</th><th>控场要点</th></tr>
               </thead>
               <tbody>
-                <tr><td>0-5m</td><td>热身导入</td><td>P 播 01 企鹅走+小雪人 → 拉圈学企鹅摇摆走 → 点亮认贴纸</td><td>练 1 次 R 键变身小雪人，点亮第 1 星</td></tr>
-                <tr><td>5-15m</td><td>游戏一：按人数</td><td>P 播 02 兔子跳+风雪抱 → M 开冰盒抽人数+抱姿 → S 出太阳</td><td>中场按 B 休息；3 人剩 2 娃由 2 老师搂抱</td></tr>
-                <tr><td>15-25m</td><td>游戏二：按颜色</td><td>玩法一 P 播 03a(狐狸踮脚走) · 休息后玩法二 P 播 03b(冰盒红找黄)</td><td>玩法二 M 开冰盒一次只看一对，抱好按 S 出太阳</td></tr>
-                <tr><td>25-35m</td><td>游戏三：按数字</td><td>玩法一 P 播 04a(小熊大步走) · 休息后玩法二 P 播 04b(蝴蝶飞1找2)</td><td>伸手指带娃数圆点，5 号宝宝直接跑来抱老师</td></tr>
-                <tr><td>35-40m</td><td>放松总结</td><td>P 播 05 呼吸+解冻城堡 → 坐圈吹雪花 → 空格集齐 5 星放烟花</td><td>35m 准时坐圈收心，全班合影留念</td></tr>
+                <tr><td>0-5m</td><td>热身导入</td><td>01 圣诞贴纸转圈 + 变身小雪人 → 企鹅摇摆走圈 → 点名认图案和 1–6</td><td>练 1 次 R 键变身小雪人，点亮第 1 星</td></tr>
+                <tr><td>5-15m</td><td>游戏一：按人数</td><td>02 兔子跳 + 2–6 人大风雪抱 → M 扔人数骰子 → Waka Waka 兔子走圈</td><td>2–6 人随机抽，中场按 B 休息，老师凑数</td></tr>
+                <tr><td>15-25m</td><td>游戏二：按图案</td><td>03a 狐狸踮脚同图案抱 → 休息后⚙️切玩法二 03b 圣诞贴纸找朋友</td><td>Dai Dai 走圈，扔双圣诞贴纸骰子一次看一对</td></tr>
+                <tr><td>25-35m</td><td>游戏三：按数字</td><td>04a 小熊大步同数字抱（1–6）→ 休息后切玩法二 04b（1↔2/3↔4/5↔6）</td><td>Let It Go 走圈，伸手指带娃数圆点</td></tr>
+                <tr><td>35-40m</td><td>放松总结</td><td>05 坐下吹雪花 + 解冻城堡 → 薛之谦舒缓深呼吸 → 5 星烟花大合影</td><td>35m 准时坐圈收心，举贴纸大合影</td></tr>
               </tbody>
             </table>
             <div class="cue-notes">
               <div class="cue-box">
-                <strong>缺勤减牌对照（实到 16-19 人）：</strong><br>
-                19人：收起绿5，1 位老师持百搭牌顶替绿5。<br>
-                18人：收起蓝5与绿5（红黄各5、蓝绿各4，红↔黄5对、蓝↔绿4对仍满配）。<br>
-                17人：收起蓝5、绿5、红5，1 位老师顶替红5。<br>
-                16人：收起四色 5 号（4色×1-4刚好 16 人完美整除）。
+                <strong>实到人数配牌对照（16–24 人）：</strong><br>
+                24 人：四套 1–6 全发，1↔2 / 3↔4 / 5↔6 完美整除。<br>
+                20 人：收起四色 6 号（保留 1–5），5 号配对由老师补位。<br>
+                16 人：收起四色 5、6 号（保留 1–4），四套 1–4 完美整除。<br>
+                奇数实到：主讲/配班老师戴百搭队长牌随时补位，保证零落单。
               </div>
               <div class="cue-box">
                 <strong>万能刹停口令与安全红线：</strong><br>
                 口令：喊「艾莎施魔法！」+ 按 R 键，全班抱肩蹲稳喊「变身小雪人，一动不动！」。<br>
-                安全：全程单向顺时针踩线走，严禁对冲奔跑，抱团时轻抱肩膀不拽衣领。
+                安全：全程单向顺时针踩发光圈走，严禁对冲奔跑，抱团轻抱肩膀不拽衣领。
               </div>
             </div>
           </div>
