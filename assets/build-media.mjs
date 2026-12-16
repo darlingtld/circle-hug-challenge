@@ -157,8 +157,11 @@ function bundleConsole() {
 
   const audioKeys = [
     "cue-walk", "cue-freeze", "cue-count-2", "cue-count-3", "cue-count-4", "cue-count-5", "cue-count-6",
-    "cue-color-same", "cue-color-pair", "cue-num-same", "cue-num-pair", "cue-award",
-    "cue-snowstorm", "cue-sun", "cue-box"
+    "cue-color-same", "cue-color-pair",
+    "cue-pattern-pair-0", "cue-pattern-pair-1", "cue-pattern-pair-2",
+    "cue-num-same", "cue-num-pair",
+    "cue-num-pair-0", "cue-num-pair-1", "cue-num-pair-2",
+    "cue-award", "cue-snowstorm", "cue-sun", "cue-box"
   ];
   const audioObj = {};
   for (const key of audioKeys) {
