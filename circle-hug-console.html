@@ -1032,7 +1032,6 @@
               <button class="toy-btn green" id="g1StartBtn">▶ 开始走圈</button>
               <button class="toy-btn orange" id="g1StopBtn">⏹ 停！揭晓抱抱</button>
               <button class="toy-btn gold" id="g1SunBtn" data-dock-sun style="display:none;">☀️ 抱好啦！出太阳</button>
-              <button class="toy-btn ghost" id="g1DiceBtn" data-open-dice>🎲 提前扔骰子</button>
             </div>
           </div>
         </div>
@@ -1075,7 +1074,6 @@
               <button class="toy-btn green" id="g2StartBtn">▶ 开始走圈</button>
               <button class="toy-btn orange" id="g2StopBtn">⏹ 停！抱一抱</button>
               <button class="toy-btn gold" id="g2SunBtn" data-dock-sun style="display:none;">☀️ 抱好啦！出太阳</button>
-              <button class="toy-btn ghost" id="g2DiceBtn" data-open-dice>🎲 扔抱姿骰子</button>
             </div>
           </div>
         </div>
@@ -1133,7 +1131,6 @@
               <button class="toy-btn green" id="g4StartBtn">▶ 开始走圈</button>
               <button class="toy-btn orange" id="g4StopBtn">⏹ 停！揭晓配对</button>
               <button class="toy-btn gold" id="g4SunBtn" data-dock-sun style="display:none;">☀️ 抱好啦！出太阳</button>
-              <button class="toy-btn ghost" id="g4DiceBtn" data-open-dice>🎲 提前抽配对</button>
             </div>
           </div>
         </div>
@@ -1178,7 +1175,6 @@
               <button class="toy-btn green" id="g5StartBtn">▶ 开始走圈</button>
               <button class="toy-btn orange" id="g5StopBtn">⏹ 停！抱一抱</button>
               <button class="toy-btn gold" id="g5SunBtn" data-dock-sun style="display:none;">☀️ 抱好啦！出太阳</button>
-              <button class="toy-btn ghost" id="g5DiceBtn" data-open-dice>🎲 扔抱姿骰子</button>
             </div>
           </div>
         </div>
@@ -1236,7 +1232,6 @@
               <button class="toy-btn green" id="g7StartBtn">▶ 开始走圈</button>
               <button class="toy-btn orange" id="g7StopBtn">⏹ 停！揭晓配对</button>
               <button class="toy-btn gold" id="g7SunBtn" data-dock-sun style="display:none;">☀️ 抱好啦！出太阳</button>
-              <button class="toy-btn ghost" id="g7DiceBtn" data-open-dice>🎲 提前抽配对</button>
             </div>
           </div>
         </div>
@@ -1311,15 +1306,15 @@
     <div class="rest-clock" id="restClock">01:00</div>
   </div>
 
-  <!-- Clean High-Contrast Magic Dice Overlay (M) -->
+  <!-- Clean High-Contrast Magic Dice Overlay (Auto-Reveal on Stop) -->
   <div class="overlay" id="diceOverlay" role="dialog" aria-label="魔法骰子抽题">
     <button class="dice-close-x" id="diceCloseBtn" aria-label="关闭">✕</button>
-    <h1 class="dice-heading" id="diceTitle">🎲 三、二、一，扔骰子！</h1>
+    <h1 class="dice-heading" id="diceTitle">❄️ 大风雪停！快看抱抱任务！</h1>
     <div class="dice-stage" id="diceStage"></div>
     <div class="dice-footer" id="diceResult">
       <div class="dice-summary-pill" id="diceResultTask"></div>
       <div class="dice-actions">
-        <button class="toy-btn green" id="diceGoWalkBtn">🎵 放音乐开始走圈！</button>
+        <button class="toy-btn green" id="diceGoWalkBtn">🤗 看大图抱一抱！</button>
         <button class="toy-btn magic" id="diceRerollBtn">🎲 再扔一次</button>
       </div>
     </div>
@@ -1398,7 +1393,7 @@
     </div>
 
     <div class="td-shortcuts">
-      <strong>盲按快捷键：</strong>Enter 顺推主流程 · Space 走圈/急停 · M 扔骰子 · P 播动画 · F 动画全屏 · R 小雪人 · S 出太阳 · B 休息 · T 小抄 · V 静音 · ←/→ 切关
+      <strong>盲按快捷键：</strong>Enter 顺推主流程 · Space 走圈/急停 · P 播动画 · F 动画全屏 · R 小雪人 · S 出太阳 · B 休息 · T 小抄 · V 静音 · ←/→ 切关
     </div>
   </aside>
 
@@ -2361,7 +2356,6 @@
         const startBtn = document.getElementById(`g${sceneIdx}StartBtn`);
         const stopBtn = document.getElementById(`g${sceneIdx}StopBtn`);
         const sunBtn = document.getElementById(`g${sceneIdx}SunBtn`);
-        const diceBtn = document.getElementById(`g${sceneIdx}DiceBtn`);
         if (!startBtn || !stopBtn) return;
 
         const isIdle = st.phase === "idle";
@@ -2383,9 +2377,6 @@
           sunBtn.classList.toggle("hero-cta", isStop && !st.sunned);
           sunBtn.classList.toggle("recessed", isStop && st.sunned);
           sunBtn.textContent = st.sunned ? "☀️ 再暖一次" : "☀️ 抱好啦！出太阳";
-        }
-        if (diceBtn) {
-          diceBtn.style.display = isWalk ? "none" : "inline-flex";
         }
       }
 
@@ -2585,8 +2576,7 @@
         setSceneView(sceneIdx, "play");
         pauseAllVideos(true);
         const st = stageStates[sceneIdx];
-        // Start of a new round clears previous round's result; manual pre-roll from idle stays locked for this walk
-        if (st.phase === "stop") st.revealed = false;
+        st.revealed = false;
         st.sunned = false;
         st.phase = "walk";
         renderAllGames();
@@ -2603,27 +2593,13 @@
         pauseAllWalkVideos();
         st.phase = "stop";
 
-        // If teacher manually pre-rolled before walking, snap straight to the giant hug card
-        if (st.revealed) {
-          renderAllGames();
-          setWeather("storm");
-          playWindWhoosh();
-          if (sceneIdx === 1) setTimeout(() => playVoice(`cue-count-${g1Count}`), 260);
-          else if (sceneIdx === 2) setTimeout(() => playVoice("cue-color-same"), 260);
-          else if (sceneIdx === 4) setTimeout(() => playVoice(`cue-pattern-pair-${g4SchemeIdx}`), 260);
-          else if (sceneIdx === 5) setTimeout(() => playVoice("cue-num-same"), 260);
-          else if (sceneIdx === 7) setTimeout(() => playVoice(`cue-num-pair-${g7SchemeIdx}`), 260);
-          setFlowStep(sceneIdx, 3);
-          return;
-        }
-
         st.round += 1;
         const usePose = st.round >= 2; // Round 1 keeps rules simple (basic hug); Round 2+ unlocks pose die
         st.poseActive = usePose;
 
         if (sceneIdx === 1 || sceneIdx === 4 || sceneIdx === 7 || usePose) {
           // Auto-roll quick reveal dice on stop!
-          rollMagicDice({ onStopReveal: true, sceneIdx, usePose });
+          rollMagicDice({ sceneIdx, usePose });
         } else {
           // Round 1 of 2A/3A (Same Pattern / Same Number): instant snowstorm hug without extra die
           st.revealed = true;
@@ -2693,7 +2669,6 @@
       const diceResultTask = document.getElementById("diceResultTask");
       let diceTimers = [];
       let diceRolling = false;
-      let diceLastTriggerWasStop = false;
 
       function clearDiceTimers() {
         diceTimers.forEach((t) => clearTimeout(t));
@@ -2780,18 +2755,16 @@
       }
 
       function rollMagicDice(opts = {}) {
-        const onStopReveal = Boolean(opts && opts.onStopReveal);
         const sceneIdx = typeof opts?.sceneIdx === "number" ? opts.sceneIdx : currentScene;
         const st = stageStates[sceneIdx] || { round: 1, poseActive: false };
         const usePose = typeof opts?.usePose === "boolean" ? opts.usePose : (st.round >= 2);
-        diceLastTriggerWasStop = onStopReveal;
 
         clearDiceTimers();
         stopWalkBeat(); pauseAllVideos();
         diceRolling = true;
         diceOverlay.classList.add("show");
         diceResult.classList.remove("show");
-        diceTitle.textContent = onStopReveal ? "❄️ 大风雪停！快看抱抱任务！" : "🎲 三、二、一，骰子滚起来！";
+        diceTitle.textContent = "❄️ 大风雪停！快看抱抱任务！";
 
         if (usePose) poseIdx = nextPoseRoll();
         const poseFinal = POSE_FACES[poseIdx];
@@ -2811,7 +2784,7 @@
             st.revealed = true;
             st.poseActive = usePose;
             const poseTxt = usePose ? ` · ${HUG_POSES[poseIdx]}` : "";
-            finishDiceReveal(`${g1Count} 个人抱一抱${poseTxt}`, 1, onStopReveal);
+            finishDiceReveal(`${g1Count} 个人抱一抱${poseTxt}`, 1);
           }, usePose ? 1080 : 820));
         } else if (sceneIdx === 4) {
           g4SchemeIdx = nextPatternPairRoll();
@@ -2826,7 +2799,7 @@
             st.revealed = true;
             st.poseActive = usePose;
             const poseTxt = usePose ? ` · ${HUG_POSES[poseIdx]}` : "";
-            finishDiceReveal(`全班找朋友：${faceA.label}${poseTxt}`, 4, onStopReveal);
+            finishDiceReveal(`全班找朋友：${faceA.label}${poseTxt}`, 4);
           }, usePose ? 1100 : 840));
         } else if (sceneIdx === 7) {
           g7SchemeIdx = nextNumPairRoll();
@@ -2841,7 +2814,7 @@
             st.revealed = true;
             st.poseActive = usePose;
             const poseTxt = usePose ? ` · ${HUG_POSES[poseIdx]}` : "";
-            finishDiceReveal(`全班找数字：${faceA.label}${poseTxt}`, 7, onStopReveal);
+            finishDiceReveal(`全班找数字：${faceA.label}${poseTxt}`, 7);
           }, usePose ? 1100 : 840));
         } else {
           // 2A / 5A / other: ONLY roll Pose Die (never misleading single pattern or single number!)
@@ -2853,37 +2826,30 @@
               st.poseActive = true;
             }
             const label = sceneIdx === 2 ? "全班一样圣诞图案抱" : (sceneIdx === 5 ? "全班一样数字 1–6 抱" : "全班暖暖大拥抱");
-            finishDiceReveal(`${label} · ${HUG_POSES[poseIdx]}`, sceneIdx, onStopReveal);
+            finishDiceReveal(`${label} · ${HUG_POSES[poseIdx]}`, sceneIdx);
           }, 820));
         }
       }
 
-      function finishDiceReveal(summaryLabel, sceneIdx, onStopReveal) {
+      function finishDiceReveal(summaryLabel, sceneIdx) {
         diceRolling = false;
         syncFunBadges();
         burstConfetti(36, window.innerWidth * 0.5, window.innerHeight * 0.45);
-        diceTitle.textContent = onStopReveal ? "❄️ 快按屏幕抱一抱！" : "✨ 骰子停住啦！";
+        diceTitle.textContent = "❄️ 快按屏幕抱一抱！";
         diceResultTask.textContent = summaryLabel;
-        const goBtn = document.getElementById("diceGoWalkBtn");
-        if (onStopReveal) {
-          goBtn.textContent = "🤗 看大图抱一抱！";
-          setWeather("storm");
-          playWindWhoosh();
-          if (sceneIdx === 1) setTimeout(() => playVoice(`cue-count-${g1Count}`), 240);
-          else if (sceneIdx === 2) setTimeout(() => playVoice("cue-color-same"), 240);
-          else if (sceneIdx === 4) setTimeout(() => playVoice(`cue-pattern-pair-${g4SchemeIdx}`), 240);
-          else if (sceneIdx === 5) setTimeout(() => playVoice("cue-num-same"), 240);
-          else if (sceneIdx === 7) setTimeout(() => playVoice(`cue-num-pair-${g7SchemeIdx}`), 240);
-          if (GAME_SCENES.has(sceneIdx)) setFlowStep(sceneIdx, 3);
-          // Auto-dismiss after 1.15s hold straight onto the full-screen giant hug board (zero extra teacher click)
-          diceTimers.push(setTimeout(() => {
-            if (diceOverlay.classList.contains("show") && diceLastTriggerWasStop) closeDiceModalOnly();
-          }, 1150));
-        } else {
-          const slot = getSceneBgmSlot(sceneIdx);
-          goBtn.textContent = `🎵 放《${slot.title}》开始走圈！`;
-          playChime();
-        }
+        document.getElementById("diceGoWalkBtn").textContent = "🤗 看大图抱一抱！";
+        setWeather("storm");
+        playWindWhoosh();
+        if (sceneIdx === 1) setTimeout(() => playVoice(`cue-count-${g1Count}`), 240);
+        else if (sceneIdx === 2) setTimeout(() => playVoice("cue-color-same"), 240);
+        else if (sceneIdx === 4) setTimeout(() => playVoice(`cue-pattern-pair-${g4SchemeIdx}`), 240);
+        else if (sceneIdx === 5) setTimeout(() => playVoice("cue-num-same"), 240);
+        else if (sceneIdx === 7) setTimeout(() => playVoice(`cue-num-pair-${g7SchemeIdx}`), 240);
+        if (GAME_SCENES.has(sceneIdx)) setFlowStep(sceneIdx, 3);
+        // Auto-dismiss after 1.15s hold straight onto the full-screen giant hug board (zero extra teacher click)
+        diceTimers.push(setTimeout(() => {
+          if (diceOverlay.classList.contains("show")) closeDiceModalOnly();
+        }, 1150));
         diceResult.classList.add("show");
       }
 
@@ -2895,14 +2861,10 @@
 
       function confirmDiceAction() {
         closeDiceModalOnly();
-        if (!diceLastTriggerWasStop && GAME_SCENES.has(currentScene)) {
-          startGameWalk(currentScene);
-        }
       }
 
-      document.querySelectorAll("[data-open-dice]").forEach((btn) => btn.addEventListener("click", () => rollMagicDice()));
       document.getElementById("diceGoWalkBtn").addEventListener("click", confirmDiceAction);
-      document.getElementById("diceRerollBtn").addEventListener("click", () => rollMagicDice({ onStopReveal: diceLastTriggerWasStop, sceneIdx: currentScene }));
+      document.getElementById("diceRerollBtn").addEventListener("click", () => rollMagicDice({ sceneIdx: currentScene }));
       document.getElementById("diceCloseBtn").addEventListener("click", closeDiceModalOnly);
       diceOverlay.addEventListener("click", (e) => { if (e.target === diceOverlay && !diceRolling) closeDiceModalOnly(); });
 
@@ -3104,7 +3066,6 @@
           if (diceOverlay.classList.contains("show")) { clearDiceTimers(); diceRolling = false; diceOverlay.classList.remove("show"); }
           return;
         }
-        if (e.code === "KeyM") { e.preventDefault(); rollMagicDice(); return; }
         if (e.code === "KeyS") { e.preventDefault(); triggerSunshine(); return; }
         if (e.code === "KeyR") { e.preventDefault(); toggleFreeze(); return; }
         if (e.code === "KeyB") { e.preventDefault(); toggleRest(); return; }
