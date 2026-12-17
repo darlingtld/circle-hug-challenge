@@ -193,15 +193,13 @@ async function renderOverlayPngs() {
   chrome.kill();
 }
 
-async function muxAll() {
-  await renderOverlayPngs();
+async function muxAll(onlyIds = null) {
+  const targets = onlyIds && onlyIds.length > 0 ? CLIPS.filter((c) => onlyIds.includes(c.id)) : CLIPS;
 
-  for (const clip of CLIPS) {
+  for (const clip of targets) {
     const rawA = path.join(VIDEOS_DIR, `raw-${clip.id}-a.mp4`);
     const rawB = path.join(VIDEOS_DIR, `raw-${clip.id}-b.mp4`);
     const lastPng = path.join(VIDEOS_DIR, `raw-${clip.id}-a-last.png`);
-    const ovA = path.join(VIDEOS_DIR, `.ov-${clip.id}-a.png`);
-    const ovB = path.join(VIDEOS_DIR, `.ov-${clip.id}-b.png`);
     const voA = path.join(ASSETS_DIR, clip.voA);
     const voB = path.join(ASSETS_DIR, clip.voB);
     const outPath = path.join(VIDEOS_DIR, `${clip.id}.mp4`);
@@ -213,22 +211,18 @@ async function muxAll() {
     const durA = probeDuration(rawA);
     const fadeDur = 0.40;
     const xfadeOffset = Math.max(0.5, durA - fadeDur).toFixed(3);
-    const switchT = Number(xfadeOffset).toFixed(2);
     const voBDelayMs = Math.round((Number(xfadeOffset) + 0.45) * 1000);
 
-    // Filter graph:
-    //  [0:v] & [1:v] -> normalize fps/timebase -> xfade seamlessly
-    //  -> overlay Beat A pill (0..switchT) -> overlay Beat B pill (switchT..end)
-    //  [0:a] & [1:a] -> acrossfade -> duck to 0.26 -> mix with voA (+550ms) and voB (+voBDelayMs)
+    // Clean unobstructed 1080p video: zero burned-in dark bars or pills covering children!
+    // [0:v] & [1:v] -> scale 1920x1080, fps 24 -> seamless xfade
+    // [0:a] & [1:a] -> acrossfade -> duck to 0.24 -> mix slow Mandarin voiceovers A (+550ms) and B (+voBDelayMs)
     const filterComplex = [
-      `[0:v]fps=24,format=yuv420p,settb=AVTB[v0]`,
-      `[1:v]fps=24,format=yuv420p,settb=AVTB[v1]`,
-      `[v0][v1]xfade=transition=fade:duration=${fadeDur}:offset=${xfadeOffset}[vm]`,
-      `[vm][2:v]overlay=0:0:format=auto:enable='lt(t,${switchT})'[vm1]`,
-      `[vm1][3:v]overlay=0:0:format=auto:enable='gte(t,${switchT})'[vout]`,
-      `[0:a][1:a]acrossfade=d=${fadeDur}:c1=tri:c2=tri,volume=0.26[sfx]`,
-      `[4:a]adelay=550|550,volume=1.38[va]`,
-      `[5:a]adelay=${voBDelayMs}|${voBDelayMs},volume=1.38[vb]`,
+      `[0:v]scale=1920:1080:flags=lanczos,fps=24,format=yuv420p,settb=AVTB[v0]`,
+      `[1:v]scale=1920:1080:flags=lanczos,fps=24,format=yuv420p,settb=AVTB[v1]`,
+      `[v0][v1]xfade=transition=fade:duration=${fadeDur}:offset=${xfadeOffset}[vout]`,
+      `[0:a][1:a]acrossfade=d=${fadeDur}:c1=tri:c2=tri,volume=0.24[sfx]`,
+      `[2:a]adelay=550|550,volume=1.38[va]`,
+      `[3:a]adelay=${voBDelayMs}|${voBDelayMs},volume=1.38[vb]`,
       `[sfx][va][vb]amix=inputs=3:duration=first:dropout_transition=0[aout]`,
     ].join(";");
 
@@ -236,8 +230,6 @@ async function muxAll() {
       "-y", "-v", "error",
       "-i", rawA,
       "-i", rawB,
-      "-i", ovA,
-      "-i", ovB,
       "-i", voA,
       "-i", voB,
       "-filter_complex", filterComplex,
@@ -249,18 +241,24 @@ async function muxAll() {
       outPath,
     ]);
 
-    for (const tmp of [ovA, ovB, rawA, rawB, lastPng]) {
+    for (const tmp of [rawA, rawB, lastPng]) {
       if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
     }
     const finalDur = probeDuration(outPath);
-    console.log("Muxed 24s video:", outPath, `(${finalDur.toFixed(2)}s, ${(fs.statSync(outPath).size / 1024 / 1024).toFixed(2)} MB)`);
+    console.log("Muxed clean 24s video:", outPath, `(${finalDur.toFixed(2)}s, ${(fs.statSync(outPath).size / 1024 / 1024).toFixed(2)} MB)`);
   }
 }
 
 const exIdx = process.argv.indexOf("--extract-last");
+const onlyIdx = process.argv.indexOf("--only");
 if (exIdx >= 0) {
   const ids = process.argv.slice(exIdx + 1);
   for (const id of ids) extractLastFrame(id);
+} else if (onlyIdx >= 0) {
+  muxAll(process.argv.slice(onlyIdx + 1)).catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
 } else {
   muxAll().catch((err) => {
     console.error(err);
