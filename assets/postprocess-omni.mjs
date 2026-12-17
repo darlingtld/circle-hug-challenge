@@ -14,7 +14,11 @@ import path from "node:path";
 const ASSETS_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname));
 const PROJECT_DIR = path.resolve(ASSETS_DIR, "..");
 const VIDEOS_DIR = path.join(PROJECT_DIR, "videos");
-const CHROME = `${process.env.HOME}/.cache/hyperframes/chrome/chrome-headless-shell/mac_arm-158.0.8127.88/chrome-headless-shell-mac-arm64/chrome-headless-shell`;
+const CHROME =
+  process.env.CHROME_BIN ||
+  (fs.existsSync("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    : "google-chrome");
 
 const STICKERS_DIR = path.join(ASSETS_DIR, "stickers");
 function stickerImg(name) {

@@ -85,6 +85,12 @@
       display: inline-block; background: #0f294a; color: #fde047;
       padding: 2px 9px; border-radius: 8px; font-family: ui-monospace, monospace; margin-right: 6px;
     }
+    .oss-footer {
+      text-align: center; font-size: 14px; color: var(--ink-soft);
+      padding: 6px 12px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+    }
+    .oss-footer a { color: var(--ice-deep); font-weight: 800; text-decoration: none; }
+    .oss-footer a:hover { text-decoration: underline; }
     @media (max-width: 720px) { .sticker-strip { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
@@ -172,6 +178,13 @@
         <div class="key-chip"><kbd>←</kbd><kbd>→</kbd> 切换 9 大课堂站点</div>
       </div>
     </section>
+
+    <footer class="oss-footer">
+      <span>MIT 开源项目（第三方 BGM 除外）</span>
+      <a href="https://github.com/darlingtld/circle-hug-challenge" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="./CONTRIBUTING.md">参与贡献</a>
+      <a href="./LICENSE">MIT License</a>
+    </footer>
   </main>
 </body>
 </html>

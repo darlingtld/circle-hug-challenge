@@ -1,9 +1,15 @@
 #!/usr/bin/env node
 /**
- * Extracts 24 transparent 512x512 RGBA sticker PNGs from the 4 downloaded 2048x2048
- * Christmas sticker sheets (3 cols x 2 rows each, numbers 1..6), dropping the bottom-right
- * watermark band (y >= 1908) and using exterior BFS flood-fill so interior white areas
+ * Extracts 24 transparent 512x512 RGBA sticker PNGs from 4 2048x2048 sticker sheets
+ * (3 cols x 2 rows each, numbers 1..6), dropping the bottom-right watermark band
+ * (y >= 93.1% height) and using exterior BFS flood-fill so interior white areas
  * (stocking fluffy cuff, numeral outlines, white die-cut edge) remain 100% opaque.
+ *
+ * Usage:
+ *   node assets/extract-stickers.mjs <sheet-dir>
+ *   STICKER_SRC_DIR=/path/to/sheets node assets/extract-stickers.mjs
+ *
+ * Expects red-tree.jpg, yellow-stocking.jpg, blue-bell.jpg, green-snowflake.jpg in <sheet-dir>.
  */
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -13,24 +19,28 @@ const ASSETS_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname))
 const OUT_DIR = path.join(ASSETS_DIR, "stickers");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
+const SRC_DIR = process.argv[2] || process.env.STICKER_SRC_DIR;
+if (!SRC_DIR) {
+  console.error("Usage: node assets/extract-stickers.mjs <sheet-dir>");
+  console.error("Expected files: red-tree.jpg, yellow-stocking.jpg, blue-bell.jpg, green-snowflake.jpg");
+  process.exit(1);
+}
+
 const SHEETS = [
-  {
-    src: "/Users/lingda_tang/Downloads/Weixin Image_20261215201643_7108_24.jpg",
-    prefix: "red-tree",
-  },
-  {
-    src: "/Users/lingda_tang/Downloads/Weixin Image_20261215201642_7107_24.jpg",
-    prefix: "yellow-stocking",
-  },
-  {
-    src: "/Users/lingda_tang/Downloads/Weixin Image_20261215201644_7109_24.jpg",
-    prefix: "blue-bell",
-  },
-  {
-    src: "/Users/lingda_tang/Downloads/Weixin Image_20261215201645_7110_24.jpg",
-    prefix: "green-snowflake",
-  },
-];
+  "red-tree",
+  "yellow-stocking",
+  "blue-bell",
+  "green-snowflake",
+].map((prefix) => ({
+  src: path.join(SRC_DIR, `${prefix}.jpg`),
+  prefix,
+}));
+
+for (const sheet of SHEETS) {
+  if (!fs.existsSync(sheet.src)) {
+    throw new Error(`Missing sticker sheet: ${sheet.src}`);
+  }
+}
 
 function findSpans(flags, minLen = 40) {
   const spans = [];

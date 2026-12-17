@@ -5,8 +5,9 @@
  * - 7 two-beat gameplay teaching videos (24.0s, 1080p, Mandarin toddler VO + marimba BGM, zero text occlusion)
  *
  * Usage:
- *   node docs/circle-hug-challenge/assets/render-videos.mjs               # render all 11
- *   node docs/circle-hug-challenge/assets/render-videos.mjs 01-warmup     # render specific clip(s)
+ *   node assets/render-videos.mjs               # render all 11
+ *   node assets/render-videos.mjs 01-warmup     # render specific clip(s)
+ *   CHROME_BIN=/path/to/chrome node assets/render-videos.mjs
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -16,7 +17,11 @@ import { spawn, execFileSync } from "node:child_process";
 const ASSETS_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname));
 const PROJECT_DIR = path.resolve(ASSETS_DIR, "..");
 const VIDEOS_DIR = path.join(PROJECT_DIR, "videos");
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME =
+  process.env.CHROME_BIN ||
+  (fs.existsSync("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    : "google-chrome");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
