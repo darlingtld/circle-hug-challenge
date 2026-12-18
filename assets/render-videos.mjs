@@ -32,17 +32,18 @@ const MIME = {
 };
 
 const CLIPS = [
+  { id: "walk-kids",       dur: 8.0, fps: 24, w: 1280, h: 720, audio: null },
   { id: "walk-01-penguin", dur: 8.0, fps: 24, w: 1280, h: 720, audio: null },
   { id: "walk-02-rabbit",  dur: 8.0, fps: 24, w: 1280, h: 720, audio: null },
   { id: "walk-03-fox",     dur: 8.0, fps: 24, w: 1280, h: 720, audio: null },
   { id: "walk-04-bear",    dur: 8.0, fps: 24, w: 1280, h: 720, audio: null },
-  { id: "01-warmup",     dur: 24.0, fps: 24, w: 1920, h: 1080, audio: { voA: "stage-vo-01-a.mp3",  voB: "stage-vo-01-b.mp3",  delayBMs: 12200 } },
+  { id: "01-warmup",     dur: 24.0, fps: 24, w: 1920, h: 1080, audio: { voA: "stage-vo-01-a.mp3",  voB: "stage-vo-01-b.mp3",  delayBMs: 12000 } },
   { id: "02-count-hug",  dur: 24.0, fps: 24, w: 1920, h: 1080, audio: { voA: "stage-vo-02-a.mp3",  voB: "stage-vo-02-b.mp3",  delayBMs: 11800 } },
   { id: "03a-color-same",dur: 24.0, fps: 24, w: 1920, h: 1080, audio: { voA: "stage-vo-03a-a.mp3", voB: "stage-vo-03a-b.mp3", delayBMs: 11600 } },
   { id: "03b-color-pair",dur: 24.0, fps: 24, w: 1920, h: 1080, audio: { voA: "stage-vo-03b-a.mp3", voB: "stage-vo-03b-b.mp3", delayBMs: 11200 } },
   { id: "04a-num-same",  dur: 24.0, fps: 24, w: 1920, h: 1080, audio: { voA: "stage-vo-04a-a.mp3", voB: "stage-vo-04a-b.mp3", delayBMs: 11600 } },
   { id: "04b-num-pair",  dur: 24.0, fps: 24, w: 1920, h: 1080, audio: { voA: "stage-vo-04b-a.mp3", voB: "stage-vo-04b-b.mp3", delayBMs: 11200 } },
-  { id: "05-cooldown",   dur: 24.0, fps: 24, w: 1920, h: 1080, audio: { voA: "stage-vo-05-a.mp3",  voB: "stage-vo-05-b.mp3",  delayBMs: 12600 } },
+  { id: "05-cooldown",   dur: 24.0, fps: 24, w: 1920, h: 1080, audio: { voA: "stage-vo-05-a.mp3",  voB: "stage-vo-05-b.mp3",  delayBMs: 11200 } },
 ];
 
 async function ensurePatrolBgm() {

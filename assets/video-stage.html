@@ -24,12 +24,18 @@
       stock: "./stickers/yellow-stocking-plain.png",
       bell: "./stickers/blue-bell-plain.png",
       snow: "./stickers/green-snowflake-plain.png",
-      n1: "./stickers/red-tree-1.png",
-      n2: "./stickers/yellow-stocking-2.png",
-      n3: "./stickers/blue-bell-3.png",
-      n4: "./stickers/green-snowflake-4.png",
-      n5: "./stickers/red-tree-5.png",
-      n6: "./stickers/blue-bell-6.png",
+      n1:  "./stickers/red-tree-1.png",
+      n1b: "./stickers/yellow-stocking-1.png",
+      n2:  "./stickers/yellow-stocking-2.png",
+      n2b: "./stickers/green-snowflake-2.png",
+      n3:  "./stickers/blue-bell-3.png",
+      n3b: "./stickers/red-tree-3.png",
+      n4:  "./stickers/green-snowflake-4.png",
+      n4b: "./stickers/blue-bell-4.png",
+      n5:  "./stickers/red-tree-5.png",
+      n5b: "./stickers/green-snowflake-5.png",
+      n6:  "./stickers/blue-bell-6.png",
+      n6b: "./stickers/yellow-stocking-6.png",
     };
 
     const IMGS = {};
@@ -76,11 +82,17 @@
       bell:  { label: "蓝圣诞铃铛", color: "#0284c7", light: "#e0f2fe" },
       snow:  { label: "绿圣诞雪花", color: "#16a34a", light: "#dcfce7" },
       n1:    { label: "1", color: "#e11d48", light: "#ffe4e6" },
+      n1b:   { label: "1", color: "#d97706", light: "#fef3c7" },
       n2:    { label: "2", color: "#d97706", light: "#fef3c7" },
+      n2b:   { label: "2", color: "#16a34a", light: "#dcfce7" },
       n3:    { label: "3", color: "#0284c7", light: "#e0f2fe" },
+      n3b:   { label: "3", color: "#e11d48", light: "#ffe4e6" },
       n4:    { label: "4", color: "#16a34a", light: "#dcfce7" },
+      n4b:   { label: "4", color: "#0284c7", light: "#e0f2fe" },
       n5:    { label: "5", color: "#e11d48", light: "#ffe4e6" },
+      n5b:   { label: "5", color: "#16a34a", light: "#dcfce7" },
       n6:    { label: "6", color: "#0284c7", light: "#e0f2fe" },
+      n6b:   { label: "6", color: "#d97706", light: "#fef3c7" },
     };
 
     // Deterministic seeded PRNG for snow/sparkles/fireworks
@@ -681,40 +693,201 @@
       }
     }
 
-    // Fireworks particles for Scene 05 Beat B
+    // Cinema-grade Disney-castle-finale fireworks (twilight sky veil + launch rockets + double-ring chrysanthemum, golden willow, and giant heart bursts!)
+    const FW_STARS = (() => {
+      const r = makeRng(909);
+      return Array.from({ length: 85 }, () => ({
+        x: r() * W,
+        y: r() * (H * 0.46),
+        sz: 1.4 + r() * 2.6,
+        ph: r() * Math.PI * 2,
+      }));
+    })();
+
     const FW_BURSTS = (() => {
-      const r = makeRng(2026);
-      const palette = ["#fde047", "#fb7185", "#38bdf8", "#4ade80", "#c084fc"];
-      return Array.from({ length: 7 }, (_, i) => {
-        const cx = 240 + r() * (W - 480);
-        const cy = 110 + r() * 210;
-        const start = 15.6 + i * 1.05;
-        const pts = Array.from({ length: 22 }, (__, j) => {
-          const ang = (j / 22) * Math.PI * 2 + r() * 0.2;
-          const spd = 120 + r() * 140;
-          return { vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, col: palette[(i + j) % palette.length] };
-        });
-        return { cx, cy, start, pts };
+      const r = makeRng(202612);
+      const specs = [
+        // Opening triple-sky salute!
+        { cx: 340,  cy: 260, start: 11.3, type: "chrys",  c1: "#ff2e88", c2: "#ffb703", rad: 390 },
+        { cx: 1580, cy: 250, start: 11.4, type: "chrys",  c1: "#00d9ff", c2: "#ffb703", rad: 390 },
+        { cx: 960,  cy: 290, start: 11.7, type: "willow", c1: "#ffbe0b", c2: "#ff5e3a", rad: 430 },
+        // Twin Hearts + Side Chrysanthemums
+        { cx: 480,  cy: 265, start: 12.6, type: "heart",  c1: "#ff2e88", c2: "#ffbe0b", rad: 310 },
+        { cx: 1440, cy: 265, start: 12.7, type: "heart",  c1: "#ff2e88", c2: "#00d9ff", rad: 310 },
+        { cx: 960,  cy: 230, start: 13.0, type: "chrys",  c1: "#ffb703", c2: "#a855f7", rad: 410 },
+        // Golden Willow Curtain across the whole castle
+        { cx: 280,  cy: 230, start: 13.9, type: "willow", c1: "#ffbe0b", c2: "#ff6b35", rad: 420 },
+        { cx: 740,  cy: 210, start: 14.1, type: "chrys",  c1: "#00e5ff", c2: "#ff2e88", rad: 380 },
+        { cx: 1180, cy: 210, start: 14.2, type: "chrys",  c1: "#22e58b", c2: "#ffb703", rad: 380 },
+        { cx: 1640, cy: 230, start: 14.3, type: "willow", c1: "#ffbe0b", c2: "#ff2e88", rad: 420 },
+        // Giant Center Heart + Side Salvo
+        { cx: 960,  cy: 280, start: 15.2, type: "heart",  c1: "#ff2e88", c2: "#ffbe0b", rad: 360 },
+        { cx: 360,  cy: 270, start: 15.4, type: "chrys",  c1: "#a855f7", c2: "#00e5ff", rad: 370 },
+        { cx: 1560, cy: 270, start: 15.5, type: "chrys",  c1: "#ff5e3a", c2: "#ffbe0b", rad: 370 },
+        // Mid-Finale Rainbow Barrage
+        { cx: 560,  cy: 220, start: 16.5, type: "willow", c1: "#ffbe0b", c2: "#ff5e3a", rad: 440 },
+        { cx: 1360, cy: 220, start: 16.6, type: "willow", c1: "#00e5ff", c2: "#a855f7", rad: 440 },
+        { cx: 960,  cy: 250, start: 17.0, type: "chrys",  c1: "#ff2e88", c2: "#22e58b", rad: 430 },
+        { cx: 260,  cy: 290, start: 17.8, type: "chrys",  c1: "#ffbe0b", c2: "#ff2e88", rad: 360 },
+        { cx: 1660, cy: 290, start: 17.9, type: "chrys",  c1: "#00d9ff", c2: "#ffbe0b", rad: 360 },
+        { cx: 680,  cy: 250, start: 18.4, type: "heart",  c1: "#ff2e88", c2: "#ffbe0b", rad: 300 },
+        { cx: 1240, cy: 250, start: 18.5, type: "heart",  c1: "#00d9ff", c2: "#ffbe0b", rad: 300 },
+        // Grand Finale 6-Shell Sky Saturation!
+        { cx: 300,  cy: 230, start: 19.6, type: "willow", c1: "#ffbe0b", c2: "#ff5e3a", rad: 450 },
+        { cx: 1620, cy: 230, start: 19.6, type: "willow", c1: "#ffbe0b", c2: "#ff2e88", rad: 450 },
+        { cx: 640,  cy: 200, start: 19.9, type: "chrys",  c1: "#00e5ff", c2: "#ffbe0b", rad: 410 },
+        { cx: 1280, cy: 200, start: 19.9, type: "chrys",  c1: "#ff2e88", c2: "#ffbe0b", rad: 410 },
+        { cx: 960,  cy: 260, start: 20.3, type: "heart",  c1: "#ff2e88", c2: "#ffbe0b", rad: 390 },
+        { cx: 960,  cy: 210, start: 21.1, type: "willow", c1: "#ffbe0b", c2: "#ff5e3a", rad: 490 },
+      ];
+      return specs.map((sp) => {
+        const pts = [];
+        if (sp.type === "heart") {
+          const n = 64;
+          for (let j = 0; j < n; j++) {
+            const a = (j / n) * Math.PI * 2;
+            const hx = 16 * Math.pow(Math.sin(a), 3);
+            const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+            const sc = (sp.rad / 16) * (0.94 + r() * 0.12);
+            pts.push({ vx: hx * sc, vy: hy * sc, col: j % 3 === 0 ? sp.c2 : sp.c1, sz: 7.2, drag: 1.45, grav: 48, sparkle: j % 2 === 0 });
+          }
+          for (let j = 0; j < 34; j++) {
+            const a = (j / 34) * Math.PI * 2;
+            const spd = sp.rad * (0.34 + r() * 0.28);
+            pts.push({ vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, col: sp.c2, sz: 5.0, drag: 1.65, grav: 58, sparkle: true });
+          }
+        } else if (sp.type === "willow") {
+          const n = 84;
+          for (let j = 0; j < n; j++) {
+            const a = (j / n) * Math.PI * 2 + (r() - 0.5) * 0.12;
+            const spd = sp.rad * (0.45 + r() * 0.65);
+            pts.push({ vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 45, col: j % 2 === 0 ? sp.c1 : sp.c2, sz: 6.4, drag: 1.0, grav: 165, sparkle: true });
+          }
+        } else {
+          // Huge triple-tier chrysanthemum
+          for (let j = 0; j < 64; j++) {
+            const a = (j / 64) * Math.PI * 2 + (r() - 0.5) * 0.08;
+            const spd = sp.rad * (0.88 + r() * 0.22);
+            pts.push({ vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, col: sp.c1, sz: 7.0, drag: 1.38, grav: 82, sparkle: j % 3 === 0 });
+          }
+          for (let j = 0; j < 40; j++) {
+            const a = (j / 40) * Math.PI * 2 + 0.1;
+            const spd = sp.rad * (0.48 + r() * 0.16);
+            pts.push({ vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, col: sp.c2, sz: 5.6, drag: 1.55, grav: 72, sparkle: true });
+          }
+        }
+        return { ...sp, launchX: sp.cx + (r() - 0.5) * 160, pts };
       });
     })();
 
+    function drawTwilightSkyVeil(t, alpha = 1) {
+      if (alpha <= 0) return;
+      ctx.save();
+      const grad = ctx.createLinearGradient(0, 0, 0, H * 0.68);
+      grad.addColorStop(0, `rgba(6, 10, 40, ${0.92 * alpha})`);
+      grad.addColorStop(0.38, `rgba(15, 24, 76, ${0.74 * alpha})`);
+      grad.addColorStop(0.72, `rgba(26, 46, 118, ${0.32 * alpha})`);
+      grad.addColorStop(1, "rgba(26, 46, 118, 0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H * 0.68);
+
+      // Twinkling fairytale stars in upper twilight sky
+      for (const st of FW_STARS) {
+        const tw = 0.35 + 0.65 * Math.abs(Math.sin(t * 3.0 + st.ph));
+        ctx.fillStyle = `rgba(255, 245, 195, ${tw * alpha * 0.95})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.sz, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
     function drawFireworks(t) {
+      ctx.save();
       for (const b of FW_BURSTS) {
         const dt = t - b.start;
-        if (dt < 0 || dt > 1.8) continue;
-        const p = dt / 1.8;
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, 1 - p);
-        for (const pt of b.pts) {
-          const px = b.cx + pt.vx * dt;
-          const py = b.cy + pt.vy * dt + 95 * dt * dt;
-          ctx.fillStyle = pt.col;
-          ctx.beginPath();
-          ctx.arc(px, py, 6 * (1 - p * 0.4), 0, Math.PI * 2);
-          ctx.fill();
+        // 1) Ascending glowing golden rocket comet for 0.45s before burst
+        if (dt >= -0.45 && dt < 0) {
+          const rp = (dt + 0.45) / 0.45;
+          const rx = lerp(b.launchX, b.cx, rp);
+          const ry = lerp(H * 0.72, b.cy, 1 - Math.pow(1 - rp, 2));
+          const tx = lerp(b.launchX, b.cx, Math.max(0, rp - 0.2));
+          const ty = lerp(H * 0.72, b.cy, 1 - Math.pow(1 - Math.max(0, rp - 0.2), 2));
+          ctx.lineCap = "round";
+          ctx.strokeStyle = "rgba(255, 190, 11, 0.55)";
+          ctx.lineWidth = 12;
+          ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(rx, ry); ctx.stroke();
+          ctx.strokeStyle = "#fff8dc";
+          ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(rx, ry); ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(rx, ry, 7, 0, Math.PI * 2); ctx.fill();
+          continue;
         }
-        ctx.restore();
+        const dur = b.type === "willow" ? 2.8 : 2.3;
+        if (dt < 0 || dt > dur) continue;
+        const p = dt / dur;
+
+        // 2) Vibrant colored detonation flash & sky illumination halo
+        if (dt < 0.65) {
+          const fl = 1 - dt / 0.65;
+          const bloomR = b.rad * (0.65 + (1 - fl) * 0.85);
+          ctx.save();
+          ctx.globalCompositeOperation = "screen";
+          const fg = ctx.createRadialGradient(b.cx, b.cy, 0, b.cx, b.cy, bloomR);
+          fg.addColorStop(0, `rgba(255, 252, 230, ${fl * 0.92})`);
+          fg.addColorStop(0.28, `${b.c1}${Math.round(fl * 200).toString(16).padStart(2, "0")}`);
+          fg.addColorStop(0.65, `${b.c2}${Math.round(fl * 90).toString(16).padStart(2, "0")}`);
+          fg.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = fg;
+          ctx.beginPath(); ctx.arc(b.cx, b.cy, bloomR, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        // 3) Two-pass saturated neon-glow spark ribbons + 4-point star flares
+        const fade = Math.pow(Math.max(0, 1 - p), 1.15);
+        ctx.lineCap = "round";
+        for (const pt of b.pts) {
+          const posAt = (tau) => {
+            const e = (1 - Math.exp(-pt.drag * tau)) / pt.drag;
+            return {
+              x: b.cx + pt.vx * e,
+              y: b.cy + pt.vy * e + 0.5 * pt.grav * tau * tau,
+            };
+          };
+          const head = posAt(dt);
+          const tail = posAt(Math.max(0, dt - (b.type === "willow" ? 0.44 : 0.28)));
+          const tw = pt.sparkle ? (0.55 + 0.45 * Math.sin(t * 34 + pt.vx)) : 1;
+          const a = clamp(fade * tw, 0, 1);
+
+          // Pass 1: Wide saturated neon color glow halo
+          ctx.globalAlpha = a * 0.42;
+          ctx.strokeStyle = pt.col;
+          ctx.lineWidth = Math.max(4, pt.sz * 2.5 * (1 - p * 0.35));
+          ctx.beginPath(); ctx.moveTo(tail.x, tail.y); ctx.lineTo(head.x, head.y); ctx.stroke();
+
+          // Pass 2: Crisp saturated ribbon core
+          ctx.globalAlpha = a * 0.96;
+          ctx.strokeStyle = pt.col;
+          ctx.lineWidth = Math.max(2, pt.sz * 1.05 * (1 - p * 0.4));
+          ctx.beginPath(); ctx.moveTo(tail.x, tail.y); ctx.lineTo(head.x, head.y); ctx.stroke();
+
+          // Pass 3: Luminous star tip flare
+          const tipR = Math.max(2.4, pt.sz * 0.72 * (1 - p * 0.35));
+          ctx.fillStyle = "#fffbe6";
+          ctx.beginPath(); ctx.arc(head.x, head.y, tipR, 0, Math.PI * 2); ctx.fill();
+          if (pt.sparkle && p < 0.72) {
+            ctx.strokeStyle = pt.col;
+            ctx.lineWidth = 2;
+            const cr = tipR * 2.4;
+            ctx.beginPath();
+            ctx.moveTo(head.x - cr, head.y); ctx.lineTo(head.x + cr, head.y);
+            ctx.moveTo(head.x, head.y - cr); ctx.lineTo(head.x, head.y + cr);
+            ctx.stroke();
+          }
+        }
       }
+      ctx.restore();
     }
 
     // =========================================================================
@@ -740,6 +913,7 @@
       // -----------------------------------------------------------------------
       if (clipId.startsWith("walk-")) {
         const gaitMap = {
+          "walk-kids": "walk",
           "walk-01-penguin": "penguin",
           "walk-02-rabbit": "rabbit",
           "walk-03-fox": "fox",
@@ -769,89 +943,167 @@
       }
 
       // -----------------------------------------------------------------------
-      // 01-warmup (24s): Beat A = clockwise penguin walk + 4 sticker spotlight;
-      //                  Beat B = Elsa casts magic -> Snowman freeze!
+      // 01-warmup (24s): Game Intro — Princess Elsa & Kids only (zero animals)
+      //   Beat A (0..12s): Elsa welcomes kids -> clockwise cheerful walk around Elsa
+      //   Beat B (12..24s): Magic stop -> kids hug in pairs -> 4 Christmas stickers preview
       // -----------------------------------------------------------------------
       if (clipId === "01-warmup") {
         const stickers = ["tree", "stock", "bell", "snow", "tree", "stock", "bell", "snow"];
-        const freezeAt = 12.2;
-        const isFrozen = t >= freezeAt;
-        const walkT = Math.min(t, freezeAt);
-        const magicBurst = isFrozen ? Math.max(0.25, 1 - (t - freezeAt) * 0.15) : 0.15;
-        drawMagicFloorRing(walkT, isFrozen ? "#60a5fa" : "#38bdf8", "#ffffff");
+        const walkStart = 3.6;
+        const stopAt = 12.0;
+        const hugStart = 12.6;
+        const stickerShowAt = 18.0;
 
-        // Highlight which sticker is being named in Beat A (0..11.5s)
+        const walkT = clamp(t - walkStart, 0, stopAt - walkStart);
+        const walkBlend = t < walkStart ? 0 : smooth((t - walkStart) / 0.6);
+        const hugProg = t >= hugStart ? smooth((t - hugStart) / 1.6) : 0;
+        const isHugging = t >= hugStart + 1.4;
+        const celebrate = t >= hugStart + 1.5;
+
+        const magicBurst = t >= stopAt
+          ? Math.max(0.35, 1.1 - (t - stopAt) * 0.22)
+          : (t < walkStart ? 0.35 + 0.1 * Math.sin(t * 4) : 0.18);
+
+        drawMagicFloorRing(walkT, t >= stopAt ? "#fde047" : "#38bdf8", "#ffffff");
+
+        // Quadrant-matched pair anchors at stopAt (0.48 * 8.4 = 4.032 rad -> zero crossover across Elsa!)
+        const pairAnchors = [
+          { x: RING_CX - 340, y: RING_CY - 125 }, // Pair 0 (i=0,1): top-left
+          { x: RING_CX + 340, y: RING_CY - 125 }, // Pair 1 (i=2,3): top-right
+          { x: RING_CX + 340, y: RING_CY + 135 }, // Pair 2 (i=4,5): bottom-right
+          { x: RING_CX - 340, y: RING_CY + 135 }, // Pair 3 (i=6,7): bottom-left
+        ];
+
+        // Gentle sequential highlight across the 4 plain Christmas stickers during 18..24s
         let activeSticker = null;
-        if (t > 4.2 && t <= 6.2) activeSticker = "tree";
-        else if (t > 6.2 && t <= 8.0) activeSticker = "stock";
-        else if (t > 8.0 && t <= 9.8) activeSticker = "bell";
-        else if (t > 9.8 && t < freezeAt) activeSticker = "snow";
+        if (t >= stickerShowAt) {
+          const order = ["tree", "stock", "bell", "snow"];
+          const idx = Math.min(3, Math.floor((t - stickerShowAt) / 1.45));
+          activeSticker = order[idx];
+        }
 
         const actors = stickers.map((sk, i) => {
-          const theta = (i * Math.PI * 2) / 8 + 0.46 * walkT;
-          const pos = ringPos(theta);
-          const blendFront = isFrozen ? smooth((t - freezeAt) / 0.5) : 0;
+          const theta = (i * Math.PI * 2) / 8 + 0.48 * walkT;
+          const ringP = ringPos(theta);
+          const cluster = Math.floor(i / 2);
+          const side = i % 2 === 0 ? -1 : 1;
+          const targetX = pairAnchors[cluster].x + side * 34;
+          const targetY = pairAnchors[cluster].y;
+          const targetScale = cluster >= 2 ? 1.06 : 0.92;
+
+          let pose = "wave";
+          if (t >= walkStart && t < hugStart + 1.4) pose = "move";
+          else if (isHugging) pose = t >= stickerShowAt ? "hug" : "rock";
+
+          let facingFront = 1;
+          if (t >= walkStart && t < hugStart) facingFront = 1 - walkBlend;
+          else if (t >= hugStart) facingFront = lerp(0, 0.85, hugProg);
+
           return {
-            ...pos,
+            x: lerp(ringP.x, targetX, hugProg),
+            y: lerp(ringP.y, targetY, hugProg),
+            scale: lerp(ringP.scale, targetScale, hugProg),
             profile: KID_PROFILES[i],
             stickerKey: sk,
-            facingFront: blendFront,
-            gait: "penguin",
-            pose: isFrozen ? "snowman" : "move",
+            dirX: hugProg > 0.35 ? -side : ringP.dirX,
+            facingFront,
+            gait: "walk",
+            pose,
+            hugLean: isHugging ? -side * 0.14 : 0,
             t,
             phase: i * 0.7,
             highlight: activeSticker === sk,
-            frozen: isFrozen,
           };
         });
-        drawAllActors(actors, { t, magicBurst });
 
-        // Upper-sky visual indicator (generous horizontal padding, zero text clipping!)
-        if (activeSticker) {
-          const meta = STICKER_META[activeSticker];
-          drawSkyPillBadge(W / 2, 126, 440, 146, "#ffffff", meta.color, () => {
-            ctx.drawImage(IMGS[activeSticker], -184, -56, 112, 112);
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "900 44px 'PingFang SC', sans-serif";
-            ctx.textAlign = "left";
-            ctx.textBaseline = "middle";
-            ctx.fillText(meta.label, -48, 2);
-          }, easeOutBack(clamp((t % 1.8) * 3, 0, 1)));
+        drawAllActors(actors, { t, magicBurst, celebrate });
+
+        // Floating hearts cleanly above the hats of the two foreground hugging pairs
+        if (isHugging) {
+          drawHeartArc(RING_CX - 374, RING_CY + 65, RING_CX - 306, RING_CY + 65, t);
+          drawHeartArc(RING_CX + 306, RING_CY + 65, RING_CX + 374, RING_CY + 65, t);
         }
-        if (isFrozen) {
-          drawSnowstorm(t, smooth((t - freezeAt) / 0.8) * 0.75);
-          drawSkyPillBadge(W / 2, 126, 460, 128, "#fde047", "#0284c7", () => {
+
+        // Gentle celebratory snow flurry right when Elsa casts the stop magic
+        if (t >= stopAt && t < stickerShowAt) {
+          const flurry = smooth((t - stopAt) / 0.5) * (1 - smooth((t - 16.5) / 1.5));
+          drawSnowstorm(t, flurry * 0.48);
+        }
+
+        // Upper-sky visual captions (placed cleanly in y=40..250, zero text clipping!)
+        if (t < walkStart) {
+          drawSkyPillBadge(W / 2, 126, 600, 124, "#fde047", "#0284c7", () => {
             ctx.fillStyle = "#ffffff";
             ctx.font = "900 46px 'PingFang SC', sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText("❄️ 变身小雪人！", 0, 2);
-          });
+            ctx.fillText("❄️ 艾莎公主 · 圈圈抱抱", 0, 2);
+          }, easeOutBack(clamp(t * 2.5, 0, 1)));
+        } else if (t < stopAt) {
+          drawSkyPillBadge(W / 2, 126, 660, 124, "#ffffff", "#0ea5e9", () => {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 44px 'PingFang SC', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("🎵 音乐响 · 围着艾莎走圈圈", 0, 2);
+          }, easeOutBack(clamp((t - walkStart) * 3, 0, 1)));
+        } else if (t < stickerShowAt) {
+          drawSkyPillBadge(W / 2, 126, 660, 126, "#fde047", "#f97316", () => {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 44px 'PingFang SC', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("✨ 停！快找小伙伴抱一抱", 0, 2);
+          }, easeOutBack(clamp((t - stopAt) * 3, 0, 1)));
+        } else {
+          const order = ["tree", "stock", "bell", "snow"];
+          drawSkyPillBadge(W / 2, 126, 1080, 146, "#fde047", "rgba(255,255,255,0.96)", () => {
+            order.forEach((sk, idx) => {
+              const cx = -445 + idx * 108;
+              const isAct = activeSticker === sk;
+              const sz = isAct ? 98 : 84;
+              if (isAct) {
+                ctx.fillStyle = "rgba(253, 224, 71, 0.45)";
+                ctx.beginPath();
+                ctx.arc(cx, 0, 54, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.drawImage(IMGS[sk], cx - sz / 2, -sz / 2, sz, sz);
+            });
+            ctx.fillStyle = "#0c2340";
+            ctx.font = "900 40px 'PingFang SC', sans-serif";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText("看胸前小贴纸 · 找朋友抱抱！", -36, 2);
+          }, easeOutBack(clamp((t - stickerShowAt) * 3, 0, 1)));
         }
         return;
       }
 
       // -----------------------------------------------------------------------
-      // 02-count-hug (24s): Beat A = bunny hop -> die rolls 2 -> 2-kid rock hugs;
-      //                     Beat B = die rolls 3 -> 3-kid hugs + teacher fills 2->3!
+      // 02-count-hug (24s): Kid-focused Count Hug intro (zero animals)
+      //   Beat A (0..11.8s): Kids walk around Elsa -> die rolls 2 -> 2-kid hugs
+      //   Beat B (11.8..24s): Die rolls 3 -> 3-kid hugs + teacher fills 2->3!
       // -----------------------------------------------------------------------
       if (clipId === "02-count-hug") {
         const stickers = ["tree", "stock", "bell", "snow", "tree", "stock", "bell", "snow"];
-        const beatB = t >= 11.6;
+        const beatB = t >= 11.8;
         drawMagicFloorRing(t, "#38bdf8", "#fef08a");
+
+        // Quadrant-aligned pair anchors at stopAt=4.5s (0.55*4.5=2.475 rad -> zero crossover across Elsa!)
+        const pairAnchors = [
+          { x: RING_CX - 340, y: RING_CY + 135, sc: 1.06 }, // Pair 0 (i=0,1): bottom-left
+          { x: RING_CX - 350, y: RING_CY - 125, sc: 0.92 }, // Pair 1 (i=2,3): top-left
+          { x: RING_CX + 350, y: RING_CY - 125, sc: 0.92 }, // Pair 2 (i=4,5): top-right
+          { x: RING_CX + 340, y: RING_CY + 135, sc: 1.06 }, // Pair 3 (i=6,7): bottom-right
+        ];
 
         const actors = [];
         if (!beatB) {
-          // Beat A: 0..4.2s walk; 4.2..6.2s die rolls 2; 6.2..11.6s pair up into 4 cozy 2-kid clusters rocking!
+          // Beat A: 0..4.5s kids walk clockwise; 4.5..5.8s die rolls 2; 5.8..11.8s 4 cozy 2-kid hugs!
           const stopAt = 4.5;
           const walkT = Math.min(t, stopAt);
           const hugProg = smooth((t - 5.6) / 1.4);
-          const pairAnchors = [
-            { x: RING_CX - 340, y: RING_CY + 135 },
-            { x: RING_CX + 340, y: RING_CY + 135 },
-            { x: RING_CX - 350, y: RING_CY - 125 },
-            { x: RING_CX + 350, y: RING_CY - 125 },
-          ];
           for (let i = 0; i < 8; i++) {
             const theta = (i * Math.PI * 2) / 8 + 0.55 * walkT;
             const ringP = ringPos(theta);
@@ -863,21 +1115,33 @@
             actors.push({
               x: lerp(ringP.x, targetX, hugProg),
               y: lerp(ringP.y, targetY, hugProg),
-              scale: lerp(ringP.scale, cluster < 2 ? 1.06 : 0.92, hugProg),
+              scale: lerp(ringP.scale, pairAnchors[cluster].sc, hugProg),
               profile: KID_PROFILES[i],
               stickerKey: stickers[i],
               dirX: hugProg > 0.3 ? -side : ringP.dirX,
-              facingFront: hugProg * 0.75,
-              gait: "rabbit",
+              facingFront: hugProg * 0.78,
+              gait: "walk",
               pose: isHug ? "rock" : "move",
               hugLean: isHug ? -side * 0.14 : 0,
               t,
               phase: i * 0.6,
             });
           }
-          drawAllActors(actors, { t, magicBurst: t >= 4.2 ? 0.65 : 0.15 });
-          if (t >= 4.0) {
-            drawSnowstorm(t, smooth((t - 4.0) / 0.8) * 0.55);
+          drawAllActors(actors, { t, magicBurst: t >= 4.2 ? 0.65 : 0.18 });
+          if (t >= 6.9) {
+            drawHeartArc(RING_CX - 374, RING_CY + 65, RING_CX - 306, RING_CY + 65, t);
+            drawHeartArc(RING_CX + 306, RING_CY + 65, RING_CX + 374, RING_CY + 65, t);
+          }
+          if (t < 4.0) {
+            drawSkyPillBadge(W / 2, 126, 660, 124, "#ffffff", "#0ea5e9", () => {
+              ctx.fillStyle = "#ffffff";
+              ctx.font = "900 44px 'PingFang SC', sans-serif";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText("🎵 第一关 · 围着艾莎走圈圈", 0, 2);
+            }, easeOutBack(clamp(t * 2.5, 0, 1)));
+          } else {
+            drawSnowstorm(t, smooth((t - 4.0) / 0.8) * 0.45);
             drawSkyDie(W / 2, 145, 165, (t - 4.0) / 1.3, (rolling) => {
               const val = rolling ? (Math.floor(t * 14) % 4) + 2 : 2;
               ctx.fillStyle = "#0284c7";
@@ -891,66 +1155,68 @@
             });
           }
         } else {
-          // Beat B: Die rolls 3! Kids form 3-kid snowball hugs; bottom-right 2 kids get Teacher joining to make 3!
-          const regroupStart = 12.2;
+          // Beat B: Die rolls 3! Kids smoothly regroup from Beat A pairs into 3-kid hugs; Teacher joins 2->3!
+          const regroupStart = 12.4;
           const regroupProg = smooth((t - regroupStart) / 1.5);
           const teacherJoin = smooth((t - 16.5) / 1.8);
           const triClusters = [
-            // Left 3-kid cluster
+            // Left 3-kid cluster (i=0,1,2)
             [
-              { x: RING_CX - 410, y: RING_CY + 70, dir: 1 },
-              { x: RING_CX - 345, y: RING_CY + 45, dir: 1 },
-              { x: RING_CX - 285, y: RING_CY + 70, dir: -1 },
+              { x: RING_CX - 410, y: RING_CY + 90, dir: 1, sc: 1.06 },
+              { x: RING_CX - 345, y: RING_CY + 65, dir: 1, sc: 1.02 },
+              { x: RING_CX - 285, y: RING_CY + 90, dir: -1, sc: 1.06 },
             ],
-            // Top-center-right 3-kid cluster
+            // Top-right 3-kid cluster (i=3,4,5)
             [
-              { x: RING_CX + 230, y: RING_CY - 125, dir: 1 },
-              { x: RING_CX + 290, y: RING_CY - 145, dir: -1 },
-              { x: RING_CX + 350, y: RING_CY - 125, dir: -1 },
+              { x: RING_CX + 230, y: RING_CY - 125, dir: 1, sc: 0.92 },
+              { x: RING_CX + 290, y: RING_CY - 145, dir: -1, sc: 0.90 },
+              { x: RING_CX + 350, y: RING_CY - 125, dir: -1, sc: 0.92 },
             ],
-            // Bottom-right 2-kid cluster + Teacher joining!
+            // Bottom-right 2-kid cluster + Teacher joining to make 3! (i=6,7)
             [
-              { x: RING_CX + 275, y: RING_CY + 120, dir: 1 },
-              { x: RING_CX + 345, y: RING_CY + 120, dir: -1 },
+              { x: RING_CX + 275, y: RING_CY + 135, dir: 1, sc: 1.06 },
+              { x: RING_CX + 345, y: RING_CY + 135, dir: -1, sc: 1.06 },
             ],
           ];
           const slots = [...triClusters[0], ...triClusters[1], ...triClusters[2]];
           for (let i = 0; i < 8; i++) {
-            const startX = RING_CX + (i < 4 ? -340 : 340) + (i % 2 === 0 ? -34 : 34);
-            const startY = RING_CY + (i % 4 < 2 ? 135 : -125);
+            const cluster = Math.floor(i / 2);
+            const side = i % 2 === 0 ? -1 : 1;
+            const startX = pairAnchors[cluster].x + side * 34;
+            const startY = pairAnchors[cluster].y;
             const tgt = slots[i];
             actors.push({
               x: lerp(startX, tgt.x, regroupProg),
               y: lerp(startY, tgt.y, regroupProg),
-              scale: tgt.y > RING_CY ? 1.06 : 0.92,
+              scale: lerp(pairAnchors[cluster].sc, tgt.sc, regroupProg),
               profile: KID_PROFILES[i],
               stickerKey: stickers[i],
               dirX: tgt.dir,
-              facingFront: 0.78,
-              gait: "rabbit",
+              facingFront: 0.8,
+              gait: "walk",
               pose: regroupProg > 0.85 ? "hug" : "move",
               t,
               phase: i * 0.5,
             });
           }
-          // Friendly Teacher rushes in from right edge to complete the 2->3 snowball hug!
+          // Friendly Teacher rushes in from right edge to complete the 2->3 hug!
           actors.push({
             x: lerp(W - 140, RING_CX + 422, teacherJoin),
-            y: lerp(RING_CY + 165, RING_CY + 125, teacherJoin),
+            y: lerp(RING_CY + 165, RING_CY + 135, teacherJoin),
             scale: 1.06,
             profile: TEACHER_PROFILE,
             stickerKey: null,
             dirX: -1,
-            facingFront: teacherJoin > 0.8 ? 0.7 : 0.2,
-            gait: "move",
+            facingFront: teacherJoin > 0.8 ? 0.75 : 0.2,
+            gait: "walk",
             pose: teacherJoin > 0.85 ? "hug" : "move",
             highlight: teacherJoin > 0.1 && teacherJoin < 0.95,
             t,
             phase: 0.2,
           });
-          drawAllActors(actors, { t, magicBurst: 0.7 });
-          drawSnowstorm(t, 0.5);
-          drawSkyDie(W / 2, 145, 165, (t - 11.6) / 1.3, (rolling) => {
+          drawAllActors(actors, { t, magicBurst: 0.65, celebrate: teacherJoin > 0.85 });
+          drawSnowstorm(t, 0.42);
+          drawSkyDie(W / 2, 145, 165, (t - 11.8) / 1.3, (rolling) => {
             const val = rolling ? (Math.floor(t * 14) % 4) + 2 : 3;
             ctx.fillStyle = "#0284c7";
             ctx.font = "900 84px 'PingFang SC', sans-serif";
@@ -966,11 +1232,11 @@
       }
 
       // -----------------------------------------------------------------------
-      // 03a-color-same (24s): Beat A = fox tiptoe + highlight 4 stickers;
-      //                        Beat B = snowstorm -> identical stickers hug!
+      // 03a-color-same (24s): Kid-focused Same Pattern Hug (zero animals)
+      //   Beat A = kids walk around Elsa + highlight 4 stickers;
+      //   Beat B = snowstorm -> identical stickers hug!
       // -----------------------------------------------------------------------
       if (clipId === "03a-color-same") {
-        // Order around ring: tree, stock, bell, snow, tree, stock, bell, snow
         const stickers = ["tree", "stock", "bell", "snow", "tree", "stock", "bell", "snow"];
         const snowAt = 11.4;
         const walkT = Math.min(t, snowAt);
@@ -1007,15 +1273,27 @@
             stickerKey: sk,
             dirX: hugProg > 0.35 ? slot.d : ringP.dirX,
             facingFront: hugProg * 0.78,
-            gait: "fox",
+            gait: "walk",
             pose: isHugging ? "hug" : "move",
             highlight: activeSk === sk,
             t,
             phase: i * 0.7,
           });
         }
-        drawAllActors(actors, { t, magicBurst: t >= snowAt ? 0.65 : 0.15 });
-        if (activeSk) {
+        drawAllActors(actors, { t, magicBurst: t >= snowAt ? 0.65 : 0.15, celebrate: t >= snowAt + 2.1 });
+        if (t >= snowAt + 2.1) {
+          drawHeartArc(RING_CX - 360, RING_CY + 65, RING_CX - 285, RING_CY + 65, t);
+          drawHeartArc(RING_CX + 285, RING_CY + 65, RING_CX + 360, RING_CY + 65, t);
+        }
+        if (t < 4.5) {
+          drawSkyPillBadge(W / 2, 126, 660, 124, "#ffffff", "#0ea5e9", () => {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 44px 'PingFang SC', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("🎵 第二关 · 围着艾莎走圈圈", 0, 2);
+          }, easeOutBack(clamp(t * 2.5, 0, 1)));
+        } else if (activeSk) {
           const m = STICKER_META[activeSk];
           drawSkyPillBadge(W / 2, 126, 440, 146, "#ffffff", m.color, () => {
             ctx.drawImage(IMGS[activeSk], -184, -56, 112, 112);
@@ -1027,7 +1305,7 @@
           });
         }
         if (t >= snowAt) {
-          drawSnowstorm(t, smooth((t - snowAt) / 0.8) * 0.6);
+          drawSnowstorm(t, smooth((t - snowAt) / 0.8) * 0.5);
           drawSkyPillBadge(W / 2, 126, 560, 128, "#fde047", "#0284c7", () => {
             ctx.fillStyle = "#ffffff";
             ctx.font = "900 44px 'PingFang SC', sans-serif";
@@ -1040,8 +1318,9 @@
       }
 
       // -----------------------------------------------------------------------
-      // 03b-color-pair (24s): Beat A = Elsa spins sticker pairing (Tree<->Stocking, Bell<->Snowflake);
-      //                        Beat B = Tree holds Stocking, Bell hugs Snowflake, rocking!
+      // 03b-color-pair (24s): Kid-focused Pattern Pairing (zero animals)
+      //   Beat A = kids walk around Elsa -> reveal pairing (Tree<->Stocking, Bell<->Snowflake);
+      //   Beat B = Tree hugs Stocking, Bell hugs Snowflake, rocking!
       // -----------------------------------------------------------------------
       if (clipId === "03b-color-pair") {
         const stickers = ["tree", "stock", "bell", "snow", "tree", "stock", "bell", "snow"];
@@ -1076,20 +1355,28 @@
             stickerKey: stickers[i],
             dirX: pairProg > 0.35 ? slot.d : ringP.dirX,
             facingFront: pairProg * 0.78,
-            gait: "fox",
+            gait: "walk",
             pose: isRock ? "rock" : "move",
             t,
             phase: i * 0.7,
           });
         }
-        drawAllActors(actors, { t, magicBurst: t >= 2.0 ? 0.72 : 0.2 });
+        drawAllActors(actors, { t, magicBurst: t >= 3.2 ? 0.65 : 0.2, celebrate: t >= pairAt + 2.1 });
 
         if (t >= pairAt + 2.0) {
-          drawHeartArc(RING_CX - 365, RING_CY + 135, RING_CX - 285, RING_CY + 135, t);
-          drawHeartArc(RING_CX + 285, RING_CY + 135, RING_CX + 365, RING_CY + 135, t);
+          drawHeartArc(RING_CX - 365, RING_CY + 65, RING_CX - 285, RING_CY + 65, t);
+          drawHeartArc(RING_CX + 285, RING_CY + 65, RING_CX + 365, RING_CY + 65, t);
         }
 
-        if (t >= 3.2) {
+        if (t < 3.2) {
+          drawSkyPillBadge(W / 2, 126, 620, 124, "#ffffff", "#0ea5e9", () => {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 44px 'PingFang SC', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("🎵 第三关 · 图案找朋友", 0, 2);
+          }, easeOutBack(clamp(t * 2.5, 0, 1)));
+        } else {
           // Upper-sky visual pairing legend (Tree <-> Stocking | Bell <-> Snowflake)
           drawSkyPillBadge(W / 2 - 280, 130, 440, 140, "#ffffff", "rgba(255,255,255,0.95)", () => {
             ctx.drawImage(IMGS.tree, -170, -55, 110, 110);
@@ -1114,17 +1401,19 @@
       }
 
       // -----------------------------------------------------------------------
-      // 04a-num-same (24s): Beat A = 12 kids with 1..6 stickers bear-march clockwise;
-      //                       Beat B = snowstorm -> 1-1, 2-2, 3-3, 4-4, 5-5, 6-6 hug!
+      // 04a-num-same (24s): Kid-focused Same Number Hug 1..6 (zero animals)
+      //   Beat A = 12 kids walk clockwise around Elsa + highlight 1..6;
+      //   Beat B = snowstorm -> 1-1, 2-2, 3-3, 4-4, 5-5, 6-6 hug!
       // -----------------------------------------------------------------------
       if (clipId === "04a-num-same") {
-        const stickers = ["n1", "n2", "n3", "n4", "n5", "n6", "n1", "n2", "n3", "n4", "n5", "n6"];
+        // Every same-number pair wears TWO DIFFERENT Christmas patterns & colors!
+        const stickers = ["n1", "n2", "n3", "n4", "n5", "n6", "n1b", "n2b", "n3b", "n4b", "n5b", "n6b"];
         const snowAt = 11.4;
         const walkT = Math.min(t, snowAt);
         const hugProg = t >= snowAt ? smooth((t - snowAt) / 2.2) : 0;
         drawMagicFloorRing(walkT, "#38bdf8", "#fde047");
 
-        // 6 matching pairs placed neatly around Elsa
+        // 6 matching pairs placed neatly around Elsa (keyed by base number n1..n6)
         const dests = {
           n1: [{ x: RING_CX - 430, y: RING_CY + 140, d: 1 }, { x: RING_CX - 365, y: RING_CY + 140, d: -1 }],
           n2: [{ x: RING_CX - 35,  y: RING_CY + 195, d: 1 }, { x: RING_CX + 35,  y: RING_CY + 195, d: -1 }],
@@ -1136,16 +1425,17 @@
         const seen = { n1: 0, n2: 0, n3: 0, n4: 0, n5: 0, n6: 0 };
 
         // Count highlight 1..6 during Beat A
-        let activeNum = null;
+        let activeBase = null;
         if (t > 5.0 && t < snowAt) {
           const idx = Math.min(6, 1 + Math.floor((t - 5.0) / 0.95));
-          activeNum = "n" + idx;
+          activeBase = "n" + idx;
         }
 
         const actors = [];
         for (let i = 0; i < 12; i++) {
           const sk = stickers[i];
-          const slot = dests[sk][seen[sk]++];
+          const base = sk.slice(0, 2); // "n1".."n6"
+          const slot = dests[base][seen[base]++];
           const theta = (i * Math.PI * 2) / 12 + 0.42 * walkT;
           const ringP = ringPos(theta);
           const isHugging = t >= snowAt + 2.1;
@@ -1157,59 +1447,79 @@
             stickerKey: sk,
             dirX: hugProg > 0.35 ? slot.d : ringP.dirX,
             facingFront: hugProg * 0.78,
-            gait: "bear",
+            gait: "walk",
             pose: isHugging ? "hug" : "move",
-            highlight: activeNum === sk || (t >= snowAt && (sk === "n2" || sk === "n6")),
+            highlight: activeBase === base || (t >= snowAt && (base === "n2" || base === "n6")),
             t,
             phase: i * 0.55,
           });
         }
-        drawAllActors(actors, { t, magicBurst: t >= snowAt ? 0.65 : 0.15 });
+        drawAllActors(actors, { t, magicBurst: t >= snowAt ? 0.65 : 0.15, celebrate: t >= snowAt + 2.1 });
 
-        if (activeNum) {
-          const m = STICKER_META[activeNum];
-          drawSkyPillBadge(W / 2, 130, 260, 145, "#ffffff", m.color, () => {
-            ctx.drawImage(IMGS[activeNum], -100, -52, 104, 104);
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "900 72px 'PingFang SC', sans-serif";
-            ctx.textAlign = "left";
-            ctx.textBaseline = "middle";
-            ctx.fillText(m.label, 22, 4);
-          });
+        if (t >= snowAt + 2.1) {
+          drawHeartArc(RING_CX - 430, RING_CY + 70, RING_CX - 365, RING_CY + 70, t);
+          drawHeartArc(RING_CX - 35,  RING_CY + 125, RING_CX + 35,  RING_CY + 125, t);
+          drawHeartArc(RING_CX + 365, RING_CY + 70, RING_CX + 430, RING_CY + 70, t);
         }
-        if (t >= snowAt) {
-          drawSnowstorm(t, smooth((t - snowAt) / 0.8) * 0.6);
-          drawSkyPillBadge(W / 2, 126, 580, 128, "#fde047", "#0284c7", () => {
+
+        if (t < 4.9) {
+          drawSkyPillBadge(W / 2, 126, 660, 124, "#ffffff", "#0ea5e9", () => {
             ctx.fillStyle = "#ffffff";
             ctx.font = "900 44px 'PingFang SC', sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText("一样数字 1–6 抱一抱！", 0, 2);
+            ctx.fillText("🎵 第四关 · 围着艾莎走圈圈", 0, 2);
+          }, easeOutBack(clamp(t * 2.5, 0, 1)));
+        } else if (activeBase) {
+          const m = STICKER_META[activeBase];
+          // Show BOTH distinct-pattern stickers for this number!
+          drawSkyPillBadge(W / 2, 130, 440, 146, "#fde047", "rgba(255,255,255,0.96)", () => {
+            ctx.drawImage(IMGS[activeBase], -176, -52, 104, 104);
+            ctx.fillStyle = "#e11d48";
+            ctx.font = "900 42px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("🤝", -24, 4);
+            ctx.drawImage(IMGS[activeBase + "b"], 22, -52, 104, 104);
+            ctx.fillStyle = "#0284c7";
+            ctx.font = "900 62px 'PingFang SC', sans-serif";
+            ctx.textAlign = "left";
+            ctx.fillText(m.label, 146, 4);
+          });
+        }
+        if (t >= snowAt) {
+          drawSnowstorm(t, smooth((t - snowAt) / 0.8) * 0.5);
+          drawSkyPillBadge(W / 2, 126, 660, 128, "#fde047", "#0284c7", () => {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 42px 'PingFang SC', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("不同图案 · 一样数字抱一抱！", 0, 2);
           });
         }
         return;
       }
 
       // -----------------------------------------------------------------------
-      // 04b-num-pair (24s): Beat A = dice reveal 1<->2, 3<->4, 5<->6;
-      //                     Beat B = 1 hugs 2, 3 hugs 4, 5 hugs 6 + Sun shines!
+      // 04b-num-pair (24s): Dual Pairing (Pattern + Number 1..6, zero animals)
+      //   Rule: Tree<->Stocking, Bell<->Snowflake AND 1<->2, 3<->4, 5<->6
+      //   Pairs: RedTree1<->YellowStocking2, BlueBell3<->GreenSnow4, RedTree5<->YellowStocking6!
       // -----------------------------------------------------------------------
       if (clipId === "04b-num-pair") {
-        const stickers = ["n1", "n2", "n3", "n4", "n5", "n6"];
+        const stickers = ["n1", "n2", "n3", "n4", "n5", "n6b"];
         const pairAt = 10.6;
-        const sunAt = 18.2;
         const walkT = Math.min(t, pairAt);
         const pairProg = t >= pairAt ? smooth((t - pairAt) / 2.2) : 0;
         drawMagicFloorRing(walkT, "#38bdf8", "#fde047");
 
-        // 3 clear unobstructed pair stations beside Elsa: (1,2), (3,4), (5,6)
+        // 3 clear unobstructed dual-matched pair stations beside Elsa
         const pairSlots = [
-          { x: RING_CX - 375, y: RING_CY + 135, d: 1 },  // 1
-          { x: RING_CX - 295, y: RING_CY + 135, d: -1 }, // 2
-          { x: RING_CX - 365, y: RING_CY - 135, d: 1 },  // 3
-          { x: RING_CX - 285, y: RING_CY - 135, d: -1 }, // 4
-          { x: RING_CX + 295, y: RING_CY + 135, d: 1 },  // 5
-          { x: RING_CX + 375, y: RING_CY + 135, d: -1 }, // 6
+          { x: RING_CX - 375, y: RING_CY + 135, d: 1 },  // RedTree 1
+          { x: RING_CX - 295, y: RING_CY + 135, d: -1 }, // YellowStocking 2
+          { x: RING_CX - 365, y: RING_CY - 135, d: 1 },  // BlueBell 3
+          { x: RING_CX - 285, y: RING_CY - 135, d: -1 }, // GreenSnow 4
+          { x: RING_CX + 295, y: RING_CY + 135, d: 1 },  // RedTree 5
+          { x: RING_CX + 375, y: RING_CY + 135, d: -1 }, // YellowStocking 6
         ];
 
         const actors = [];
@@ -1226,114 +1536,185 @@
             stickerKey: stickers[i],
             dirX: pairProg > 0.35 ? slot.d : ringP.dirX,
             facingFront: pairProg * 0.78,
-            gait: "bear",
+            gait: "walk",
             pose: isHugging ? "hug" : "move",
             t,
             phase: i * 0.8,
           });
         }
-        drawAllActors(actors, { t, magicBurst: t >= 2.0 ? 0.65 : 0.2, celebrate: t >= sunAt });
+        drawAllActors(actors, { t, magicBurst: t >= 3.2 ? 0.65 : 0.2, celebrate: t >= pairAt + 2.0 });
 
         if (t >= pairAt + 2.0) {
-          drawHeartArc(RING_CX - 365, RING_CY + 135, RING_CX - 285, RING_CY + 135, t);
-          drawHeartArc(RING_CX + 285, RING_CY + 135, RING_CX + 365, RING_CY + 135, t);
+          drawHeartArc(RING_CX - 375, RING_CY + 65, RING_CX - 295, RING_CY + 65, t);
+          drawHeartArc(RING_CX + 295, RING_CY + 65, RING_CX + 375, RING_CY + 65, t);
         }
 
-        if (t >= 3.2) {
-          const pairs = [["n1", "n2"], ["n3", "n4"], ["n5", "n6"]];
-          pairs.forEach(([a, b], idx) => {
-            const px = W / 2 + (idx - 1) * 380;
-            drawSkyPillBadge(px, 130, 340, 128, "#ffffff", "rgba(255,255,255,0.95)", () => {
-              ctx.drawImage(IMGS[a], -132, -46, 92, 92);
+        if (t < 3.2) {
+          drawSkyPillBadge(W / 2, 126, 700, 124, "#ffffff", "#0ea5e9", () => {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 44px 'PingFang SC', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("🎵 第五关 · 图案 + 数字找朋友", 0, 2);
+          }, easeOutBack(clamp(t * 2.5, 0, 1)));
+        } else {
+          // Top rule banner + 3 explicit dual-matched sticker pair cards
+          drawSkyPillBadge(W / 2, 56, 620, 68, "#fde047", "#0284c7", () => {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 32px 'PingFang SC', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("✨ 图案 + 数字都要配对哦！", 0, 2);
+          });
+          const pairs = [
+            { a: "n1", b: "n2", txt: "红树1 ↔ 黄袜2" },
+            { a: "n3", b: "n4", txt: "蓝铃3 ↔ 绿雪4" },
+            { a: "n5", b: "n6b", txt: "红树5 ↔ 黄袜6" },
+          ];
+          pairs.forEach(({ a, b, txt }, idx) => {
+            const px = W / 2 + (idx - 1) * 410;
+            drawSkyPillBadge(px, 174, 376, 134, "#ffffff", "rgba(255,255,255,0.96)", () => {
+              ctx.drawImage(IMGS[a], -134, -58, 86, 86);
               ctx.fillStyle = "#e11d48";
-              ctx.font = "900 36px sans-serif";
+              ctx.font = "900 34px sans-serif";
               ctx.textAlign = "center";
               ctx.textBaseline = "middle";
-              ctx.fillText("🤝", 0, 2);
-              ctx.drawImage(IMGS[b], 40, -46, 92, 92);
+              ctx.fillText("🤝", 0, -14);
+              ctx.drawImage(IMGS[b], 48, -58, 86, 86);
+              ctx.fillStyle = "#0c2340";
+              ctx.font = "900 26px 'PingFang SC', sans-serif";
+              ctx.fillText(txt, 0, 44);
             });
           });
         }
 
-        if (t >= pairAt && t < sunAt) {
-          drawSnowstorm(t, smooth((t - pairAt) / 0.8) * 0.5);
-        }
-        if (t >= sunAt) {
-          drawSunbeams(t, smooth((t - sunAt) / 1.2));
+        if (t >= pairAt) {
+          drawSnowstorm(t, smooth((t - pairAt) / 0.8) * 0.45);
         }
         return;
       }
 
       // -----------------------------------------------------------------------
-      // 05-cooldown (24s): Beat A = sit & breathe with cyan breathing ring + snow puffs;
-      //                    Beat B = 5 stars light up -> castle thaws -> fireworks!
+      // 05-cooldown (24s): Pure Princess Elsa & Kids Fireworks Group Photo (zero animals)
+      //   Beat A (0..11.2s): All 8 kids wave & cheer around Princess Elsa!
+      //   Beat B (11.2..24s): Fireworks bloom across the sky -> group photo celebration!
       // -----------------------------------------------------------------------
       if (clipId === "05-cooldown") {
         const stickers = ["tree", "stock", "bell", "snow", "tree", "stock", "bell", "snow"];
-        const beatB = t >= 12.6;
-        const standProg = beatB ? smooth((t - 12.6) / 1.4) : 0;
-        drawMagicFloorRing(t * 0.3, beatB ? "#fde047" : "#7dd3fc", "#ffffff");
+        const beatB = t >= 11.2;
+        const gatherProg = beatB ? smooth((t - 11.2) / 1.4) : 0;
+        drawMagicFloorRing(t * 0.35, beatB ? "#fde047" : "#38bdf8", "#ffffff");
 
-        // 8 kids seated peacefully around Elsa in Beat A, then stand and wave happily in Beat B
+        // Semi-circle group-photo arc around Princess Elsa in Beat B
+        const photoArc = [
+          { x: RING_CX - 430, y: RING_CY + 135, sc: 1.06 },
+          { x: RING_CX - 310, y: RING_CY + 150, sc: 1.08 },
+          { x: RING_CX - 190, y: RING_CY + 160, sc: 1.10 },
+          { x: RING_CX - 260, y: RING_CY - 80,  sc: 0.94 },
+          { x: RING_CX + 260, y: RING_CY - 80,  sc: 0.94 },
+          { x: RING_CX + 190, y: RING_CY + 160, sc: 1.10 },
+          { x: RING_CX + 310, y: RING_CY + 150, sc: 1.08 },
+          { x: RING_CX + 430, y: RING_CY + 135, sc: 1.06 },
+        ];
+
         const actors = stickers.map((sk, i) => {
-          const theta = (i * Math.PI * 2) / 8 + (beatB ? 0 : 0.03 * Math.sin(t + i));
+          const theta = (i * Math.PI * 2) / 8 + 0.04 * Math.sin(t + i);
           const pos = ringPos(theta);
+          const target = photoArc[i];
           return {
-            ...pos,
+            x: lerp(pos.x, target.x, gatherProg),
+            y: lerp(pos.y, target.y, gatherProg),
+            scale: lerp(pos.scale, target.sc, gatherProg),
             profile: KID_PROFILES[i],
             stickerKey: sk,
-            dirX: pos.x < RING_CX ? 1 : -1,
-            facingFront: 0.9,
+            dirX: target.x < RING_CX ? 1 : -1,
+            facingFront: 1,
             gait: "walk",
-            pose: standProg > 0.5 ? "wave" : "sit",
+            pose: "wave",
             t,
             phase: i * 0.6,
           };
         });
 
-        drawAllActors(actors, { t, magicBurst: beatB ? 1.0 : 0.25, celebrate: beatB });
+        if (beatB) {
+          drawTwilightSkyVeil(t, smooth((t - 11.2) / 1.1));
+          drawFireworks(t);
+        }
+        drawAllActors(actors, { t, magicBurst: beatB ? 1.0 : 0.45, celebrate: true });
 
         if (!beatB) {
-          // Gentle translucent breathing pill/orb in the sky (4s inhale, 4s exhale — text 100% inside!)
-          const bPhase = (Math.sin((t / 4.2) * Math.PI - Math.PI / 2) + 1) * 0.5;
-          const scaleP = 0.92 + bPhase * 0.16;
-          drawSkyPillBadge(W / 2, 128, 360, 124, "#38bdf8", "rgba(224, 242, 254, 0.96)", () => {
-            ctx.fillStyle = "#0369a1";
-            ctx.font = "900 40px 'PingFang SC', sans-serif";
+          drawSkyPillBadge(W / 2, 126, 740, 126, "#fde047", "#0284c7", () => {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 44px 'PingFang SC', sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText(bPhase > 0.5 ? "呼气吹雪花 ❄️" : "🌸 吸气闻花香", 0, 2);
-          }, scaleP);
+            ctx.fillText("🎉 圈圈抱抱 · 全部通关啦！", 0, 2);
+          }, easeOutBack(clamp(t * 2.5, 0, 1)));
         } else {
-          // 5 Glowing Castle Stars light up in the upper sky + Fireworks + Sunbeams!
-          drawSunbeams(t, smooth((t - 13.6) / 1.4));
-          drawFireworks(t);
-          for (let s = 0; s < 5; s++) {
-            const appear = smooth((t - (13.0 + s * 0.35)) / 0.45);
-            if (appear <= 0) continue;
-            const sx = W / 2 + (s - 2) * 112;
-            const sy = 122 + Math.abs(s - 2) * 14;
-            ctx.save();
-            ctx.translate(sx, sy);
-            ctx.scale(easeOutBack(appear), easeOutBack(appear));
+          drawSkyPillBadge(W / 2, 92, 740, 112, "#fde047", "rgba(15, 23, 66, 0.84)", () => {
             ctx.fillStyle = "#fde047";
-            ctx.strokeStyle = "#ffffff";
-            ctx.lineWidth = 5;
-            ctx.shadowColor = "#f59e0b";
-            ctx.shadowBlur = 24;
-            ctx.beginPath();
-            for (let k = 0; k < 10; k++) {
-              const rad = k % 2 === 0 ? 44 : 20;
-              const ang = (k * Math.PI) / 5 - Math.PI / 2;
-              if (k === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-              else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-            }
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-            ctx.restore();
-          }
+            ctx.font = "900 44px 'PingFang SC', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("🎆 放烟花啦 · 一起拍大合影！", 0, 2);
+          }, easeOutBack(clamp((t - 11.2) * 3, 0, 1)));
         }
+        return;
+      }
+
+      // Clean still background for #awardBgImg (enchanted twilight castle sky + Princess Elsa & 8 kids)
+      if (clipId === "award-still") {
+        const stickers = ["tree", "stock", "bell", "snow", "tree", "stock", "bell", "snow"];
+        drawTwilightSkyVeil(t, 0.92);
+        drawMagicFloorRing(t * 0.35, "#fde047", "#ffffff");
+        const photoArc = [
+          { x: RING_CX - 460, y: RING_CY + 135, sc: 1.08 },
+          { x: RING_CX - 335, y: RING_CY + 150, sc: 1.10 },
+          { x: RING_CX - 205, y: RING_CY + 162, sc: 1.12 },
+          { x: RING_CX - 285, y: RING_CY - 85,  sc: 0.96 },
+          { x: RING_CX + 285, y: RING_CY - 85,  sc: 0.96 },
+          { x: RING_CX + 205, y: RING_CY + 162, sc: 1.12 },
+          { x: RING_CX + 335, y: RING_CY + 150, sc: 1.10 },
+          { x: RING_CX + 460, y: RING_CY + 135, sc: 1.08 },
+        ];
+        const actors = stickers.map((sk, i) => ({
+          x: photoArc[i].x,
+          y: photoArc[i].y,
+          scale: photoArc[i].sc,
+          profile: KID_PROFILES[i],
+          stickerKey: sk,
+          dirX: photoArc[i].x < RING_CX ? 1 : -1,
+          facingFront: 1,
+          gait: "walk",
+          pose: "wave",
+          t,
+          phase: i * 0.6,
+        }));
+        drawAllActors(actors, { t, magicBurst: 1.0, celebrate: true });
+        return;
+      }
+
+      // Clean still background for #freezeOverlayImg (Princess Elsa + 8 kids frozen like snowmen, zero animals)
+      if (clipId === "freeze-still") {
+        const stickers = ["tree", "stock", "bell", "snow", "tree", "stock", "bell", "snow"];
+        drawMagicFloorRing(t * 0.2, "#60a5fa", "#ffffff");
+        const actors = stickers.map((sk, i) => {
+          const theta = (i * Math.PI * 2) / 8 + 0.35;
+          const pos = ringPos(theta);
+          return {
+            ...pos,
+            profile: KID_PROFILES[i],
+            stickerKey: sk,
+            facingFront: 1,
+            gait: "walk",
+            pose: "snowman",
+            frozen: true,
+            t,
+            phase: i * 0.7,
+          };
+        });
+        drawAllActors(actors, { t, magicBurst: 0.95 });
+        drawSnowstorm(t, 0.75);
         return;
       }
     };
