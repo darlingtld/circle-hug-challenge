@@ -361,25 +361,66 @@
     .num-bubble.lit { background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%); color: #713f12; transform: scale(1.04); box-shadow: 0 0 0 6px #fde047, 0 14px 28px rgba(15, 42, 78, 0.18); }
 
     /* Game 2 & 3 Same / Pair Visual Islands (Bright Accessible Toy Palette) */
-    .color-islands { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; width: 100%; flex: 1; }
+    .color-islands { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; flex: 1; min-height: 0; }
     .color-island {
       border-radius: 32px; border: 5px solid #ffffff;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-      color: #ffffff; font-size: clamp(24px, 2.5vw, 34px); font-weight: 900; padding: 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      color: #ffffff; font-size: clamp(22px, 2.2vw, 30px); font-weight: 900; padding: 14px 16px;
       text-shadow: 0 2px 8px rgba(0,0,0,0.2);
       box-shadow: 0 14px 28px rgba(15, 42, 78, 0.16), 0 5px 0 rgba(15, 42, 78, 0.08), inset 0 -6px 0 rgba(0, 0, 0, 0.12);
     }
     .color-island.is-yellow { color: #451a03; text-shadow: none; }
+    .color-island .island-pair-row {
+      display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.8vw, 24px);
+    }
     .color-island .island-medallion {
-      width: clamp(118px, 12.5vw, 174px); height: clamp(118px, 12.5vw, 174px);
-      border-radius: 50%; background: rgba(255, 255, 255, 0.28); border: 3px solid rgba(255, 255, 255, 0.6);
+      width: clamp(92px, 9.2vw, 130px); height: clamp(92px, 9.2vw, 130px);
+      border-radius: 50%; background: rgba(255, 255, 255, 0.32); border: 3.5px solid rgba(255, 255, 255, 0.72);
       display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.35);
     }
-    .color-island.is-yellow .island-medallion { background: rgba(255, 255, 255, 0.55); }
+    .color-island.is-yellow .island-medallion { background: rgba(255, 255, 255, 0.62); }
     .color-island img {
-      width: 84%; height: 84%;
-      object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.22));
+      width: 82%; height: 82%;
+      object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
     }
+    .color-island .island-heart {
+      width: clamp(46px, 4.4vw, 58px); height: clamp(46px, 4.4vw, 58px);
+      border-radius: 50%; background: #ffffff; border: 3.5px solid #fda4af;
+      display: flex; align-items: center; justify-content: center; flex: none;
+      box-shadow: 0 6px 16px rgba(15, 42, 78, 0.18);
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    /* Kid-friendly Pre-Walk Visual Hints (zero reading needed!) */
+    .kid-hint-strip {
+      display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.8vw, 24px);
+      flex-wrap: wrap; padding: 4px 8px;
+    }
+    .kid-hint-card {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.96); border: 4px solid #ffffff; border-radius: 26px;
+      padding: 10px 18px; box-shadow: 0 12px 26px rgba(2, 132, 199, 0.15), 0 5px 0 rgba(125, 211, 252, 0.7);
+      animation: waitBob 2.6s ease-in-out infinite;
+    }
+    .kid-hint-card:nth-child(2) { animation-delay: 0.25s; }
+    .kid-hint-card img {
+      width: clamp(58px, 5.8vw, 80px); height: clamp(58px, 5.8vw, 80px);
+      object-fit: contain; filter: drop-shadow(0 4px 8px rgba(15, 42, 78, 0.16));
+    }
+    .kid-hint-q {
+      width: clamp(58px, 5.8vw, 80px); height: clamp(58px, 5.8vw, 80px);
+      border-radius: 18px; background: linear-gradient(145deg, #e0f2fe, #bae6fd);
+      border: 3.5px dashed #38bdf8; color: #0284c7;
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(32px, 3.2vw, 44px); font-weight: 900;
+    }
+    .kid-hint-num {
+      font-size: clamp(38px, 3.8vw, 52px); font-weight: 900; color: #0284c7;
+      background: #e0f2fe; border-radius: 16px; padding: 4px 16px; line-height: 1.1;
+    }
+    .kid-hint-buddies { display: inline-flex; align-items: center; gap: 4px; }
+    .kid-hint-buddies svg { width: clamp(44px, 4.4vw, 58px); height: clamp(44px, 4.4vw, 58px); }
 
     .num-islands {
       display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr);
@@ -500,77 +541,52 @@
       45% { transform: scale(1.14); }
     }
 
-    /* Stage 5 Dual-Rule Board: ① Pattern Pairing + ② Number Pairing + Dual-Matched Sticker Examples */
+    /* Stage 5 Full 12-Pair Direct Visual Sticker Board (Zero Mental Algebra for 4-Year-Olds!) */
     .dual-pair-board {
       width: 100%; flex: 1; min-height: 0;
-      display: flex; flex-direction: column; gap: 12px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
     }
-    .dual-band {
-      display: flex; flex-direction: column; gap: 8px; min-height: 0;
-      background: rgba(255, 255, 255, 0.92); border: 4px solid #ffffff; border-radius: 28px;
-      padding: 10px 14px; box-shadow: 0 10px 24px rgba(15, 42, 78, 0.10);
+    .pair-zone {
+      display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden;
+      background: rgba(255, 255, 255, 0.94); border: 4px solid #ffffff; border-radius: 28px;
+      padding: 8px 12px 10px; box-shadow: 0 12px 26px rgba(15, 42, 78, 0.11);
     }
-    .dual-band.pattern-band { flex: 0.92; }
-    .dual-band.num-band { flex: 1.15; }
-    .dual-band-head {
+    .pair-zone-head {
       display: flex; align-items: center; justify-content: center; gap: 8px; flex: none;
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border: 2.5px solid #bae6fd;
+      border-radius: 999px; padding: 3px 16px;
+      font-size: clamp(15px, 1.4vw, 19px); font-weight: 900; color: #0c2340;
     }
-    .dual-tag {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 3px 16px; border-radius: 999px; font-size: clamp(15px, 1.45vw, 19px); font-weight: 900;
-      color: #ffffff; background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    .pair-zone-head img { width: 26px; height: 26px; object-fit: contain; }
+    .pair-zone-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 8px; flex: 1; min-height: 0;
     }
-    .dual-tag.num-tag { background: linear-gradient(135deg, #f97316, #e11d48); box-shadow: 0 4px 10px rgba(225, 29, 72, 0.2); }
-    .dual-pattern-row {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; flex: 1; min-height: 0;
+    .sticker-pair-tile {
+      display: flex; align-items: center; justify-content: center; gap: clamp(6px, 0.8vw, 12px);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 3px solid #dbeafe; border-radius: 20px; padding: 4px 8px; min-height: 0;
+      box-shadow: 0 6px 14px rgba(15, 42, 78, 0.08);
     }
-    .dual-pattern-card {
-      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
-      background: #f8fafc; border: 3px solid #e0f2fe; border-radius: 22px; padding: 8px 10px;
+    .spt-chip {
+      height: 92%; aspect-ratio: 1 / 1; max-width: 82px; max-height: 82px;
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 10px rgba(15, 42, 78, 0.12);
+      flex: none; padding: 3px;
     }
-    .dual-p-pill {
-      height: 100%; border-radius: 16px; padding: 6px 10px;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      color: #ffffff; font-size: clamp(17px, 1.65vw, 23px); font-weight: 900;
-      border: 2.5px solid rgba(255,255,255,0.7); box-shadow: inset 0 -3px 0 rgba(0,0,0,0.12);
+    .spt-chip img {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: drop-shadow(0 3px 6px rgba(15, 42, 78, 0.18));
     }
-    .dual-p-pill.is-yellow { color: #451a03; }
-    .dual-p-pill .dp-ring {
-      width: clamp(44px, 4.2vw, 60px); height: clamp(44px, 4.2vw, 60px);
-      border-radius: 50%; background: rgba(255,255,255,0.34); border: 2px solid rgba(255,255,255,0.65);
-      display: flex; align-items: center; justify-content: center; flex: none;
+    .spt-heart {
+      width: clamp(30px, 2.8vw, 38px); height: clamp(30px, 2.8vw, 38px);
+      border-radius: 50%; flex: none;
+      background: linear-gradient(145deg, #fff1f2, #ffe4e6); border: 2.5px solid #fda4af;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.15);
+      animation: heartBeat 1.5s ease-in-out infinite;
     }
-    .dual-p-pill.is-yellow .dp-ring { background: rgba(255,255,255,0.65); }
-    .dual-p-pill img { width: 84%; height: 84%; object-fit: contain; }
-
-    .dual-num-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; flex: 1; min-height: 0;
-    }
-    .dual-num-card {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
-      border: 3px solid #bae6fd; border-radius: 22px; padding: 8px 10px;
-    }
-    .dn-top {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-    }
-    .dn-badge {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-width: clamp(58px, 5.4vw, 78px); height: clamp(58px, 5.4vw, 78px);
-      border-radius: 18px; border: 3.5px solid #ffffff; color: #ffffff;
-      box-shadow: 0 6px 14px rgba(15, 42, 78, 0.16), inset 0 -3px 0 rgba(0,0,0,0.14);
-      line-height: 1;
-    }
-    .dn-badge.is-yellow { color: #451a03; }
-    .dn-badge .dn-n { font-size: clamp(32px, 3.2vw, 46px); font-weight: 900; }
-    .dn-badge .dn-d { font-size: clamp(10px, 0.9vw, 13px); letter-spacing: 1px; margin-top: 2px; opacity: 0.92; }
-    .dn-example {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      background: #ffffff; border: 2px solid #fde68a; border-radius: 999px;
-      padding: 3px 12px; font-size: clamp(13px, 1.25vw, 16px); font-weight: 900; color: #92400e;
-    }
-    .dn-example img { width: clamp(28px, 2.5vw, 36px); height: clamp(28px, 2.5vw, 36px); object-fit: contain; }
     .dual-wait-preview {
       display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
     }
@@ -1022,9 +1038,25 @@
               <div class="round-chip" id="g1RoundChip"><span>第 1 轮 · 暖暖抱</span><span class="round-crystals"><i></i><i></i><i></i></span></div>
             </div>
             <div class="mystery-wait-card" id="g1WaitView" data-start-scene="1">
-              <div class="mystery-halo"><div class="mystery-die-icon">?</div></div>
+              <div class="kid-hint-strip" aria-label="按数字几个小朋友抱一抱">
+                <div class="kid-hint-card">
+                  <span class="kid-hint-num">2</span>
+                  <span class="kid-hint-buddies">
+                    <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#fb7185" stroke="#fff" stroke-width="5"/><circle cx="40" cy="30" r="14" fill="#fde68a"/><circle cx="35" cy="28" r="2.6" fill="#0f172a"/><circle cx="45" cy="28" r="2.6" fill="#0f172a"/><path d="M35 34 Q40 40 45 34" stroke="#b91c1c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 61 C24 47 56 47 58 61 Z" fill="#fff"/></svg>
+                    <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#38bdf8" stroke="#fff" stroke-width="5"/><circle cx="40" cy="30" r="14" fill="#fde68a"/><circle cx="35" cy="28" r="2.6" fill="#0f172a"/><circle cx="45" cy="28" r="2.6" fill="#0f172a"/><path d="M35 34 Q40 40 45 34" stroke="#b91c1c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 61 C24 47 56 47 58 61 Z" fill="#fff"/></svg>
+                  </span>
+                </div>
+                <div class="kid-hint-card">
+                  <span class="kid-hint-num" style="color:#d97706;background:#fef3c7;">3</span>
+                  <span class="kid-hint-buddies">
+                    <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#facc15" stroke="#fff" stroke-width="5"/><circle cx="40" cy="30" r="14" fill="#fde68a"/><circle cx="35" cy="28" r="2.6" fill="#0f172a"/><circle cx="45" cy="28" r="2.6" fill="#0f172a"/><path d="M35 34 Q40 40 45 34" stroke="#b91c1c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 61 C24 47 56 47 58 61 Z" fill="#fff"/></svg>
+                    <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#4ade80" stroke="#fff" stroke-width="5"/><circle cx="40" cy="30" r="14" fill="#fde68a"/><circle cx="35" cy="28" r="2.6" fill="#0f172a"/><circle cx="45" cy="28" r="2.6" fill="#0f172a"/><path d="M35 34 Q40 40 45 34" stroke="#b91c1c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 61 C24 47 56 47 58 61 Z" fill="#fff"/></svg>
+                    <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#c084fc" stroke="#fff" stroke-width="5"/><circle cx="40" cy="30" r="14" fill="#fde68a"/><circle cx="35" cy="28" r="2.6" fill="#0f172a"/><circle cx="45" cy="28" r="2.6" fill="#0f172a"/><path d="M35 34 Q40 40 45 34" stroke="#b91c1c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 61 C24 47 56 47 58 61 Z" fill="#fff"/></svg>
+                  </span>
+                </div>
+              </div>
               <div class="mystery-animal-pill" id="g1WaitAnimal">❄️ 围着艾莎公主走圈圈！</div>
-              <div class="mystery-wait-text">点击「开始走圈」，音乐停时魔法骰子揭晓几个人抱</div>
+              <div class="mystery-wait-text">点击「开始走圈」，音乐停时骰子滚出几，就几个小朋友抱一抱！</div>
             </div>
             <div class="hero-stage-card" id="g1Card" style="display:none;">
               <div class="count-hero-layout">
@@ -1064,15 +1096,54 @@
               <div class="round-chip" id="g2RoundChip"><span>第 1 轮 · 暖暖抱</span><span class="round-crystals"><i></i><i></i><i></i></span></div>
             </div>
             <div class="mystery-wait-card" id="g2WaitView" data-start-scene="2">
-              <div class="mystery-halo"><div class="mystery-die-icon">🎄</div></div>
+              <div class="kid-hint-strip" aria-label="一样图案抱一抱示例">
+                <div class="kid-hint-card">
+                  <img src="./assets/stickers/red-tree-plain.png" alt="红圣诞树" />
+                  <span class="snp-heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+                  <img src="./assets/stickers/red-tree-plain.png" alt="红圣诞树" />
+                </div>
+                <div class="kid-hint-card">
+                  <img src="./assets/stickers/blue-bell-plain.png" alt="蓝圣诞铃铛" />
+                  <span class="snp-heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+                  <img src="./assets/stickers/blue-bell-plain.png" alt="蓝圣诞铃铛" />
+                </div>
+              </div>
               <div class="mystery-animal-pill" id="g2WaitAnimal">❄️ 围着艾莎公主走圈圈！</div>
-              <div class="mystery-wait-text">点击「开始走圈」，音乐停找一样圣诞图案抱一抱</div>
+              <div class="mystery-wait-text">点击「开始走圈」，音乐停找一样圣诞图案抱一抱！</div>
             </div>
             <div class="color-islands" id="g2SameView" style="display:none;">
-              <div class="color-island" style="background:linear-gradient(150deg,#fb7185,#e11d48);"><div class="island-medallion"><img src="./assets/stickers/red-tree-plain.png" alt="红圣诞树" /></div><span>红圣诞树抱</span></div>
-              <div class="color-island is-yellow" style="background:linear-gradient(150deg,#fde047,#f59e0b);"><div class="island-medallion"><img src="./assets/stickers/yellow-stocking-plain.png" alt="黄圣诞袜" /></div><span>黄圣诞袜抱</span></div>
-              <div class="color-island" style="background:linear-gradient(150deg,#38bdf8,#0284c7);"><div class="island-medallion"><img src="./assets/stickers/blue-bell-plain.png" alt="蓝圣诞铃铛" /></div><span>蓝铃铛抱</span></div>
-              <div class="color-island" style="background:linear-gradient(150deg,#4ade80,#16a34a);"><div class="island-medallion"><img src="./assets/stickers/green-snowflake-plain.png" alt="绿圣诞雪花" /></div><span>绿雪花抱</span></div>
+              <div class="color-island" style="background:linear-gradient(150deg,#fb7185,#e11d48);">
+                <div class="island-pair-row">
+                  <div class="island-medallion"><img src="./assets/stickers/red-tree-plain.png" alt="红圣诞树" /></div>
+                  <div class="island-heart"><svg width="28" height="28" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                  <div class="island-medallion"><img src="./assets/stickers/red-tree-plain.png" alt="红圣诞树" /></div>
+                </div>
+                <span>红圣诞树抱一起</span>
+              </div>
+              <div class="color-island is-yellow" style="background:linear-gradient(150deg,#fde047,#f59e0b);">
+                <div class="island-pair-row">
+                  <div class="island-medallion"><img src="./assets/stickers/yellow-stocking-plain.png" alt="黄圣诞袜" /></div>
+                  <div class="island-heart"><svg width="28" height="28" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                  <div class="island-medallion"><img src="./assets/stickers/yellow-stocking-plain.png" alt="黄圣诞袜" /></div>
+                </div>
+                <span>黄圣诞袜抱一起</span>
+              </div>
+              <div class="color-island" style="background:linear-gradient(150deg,#38bdf8,#0284c7);">
+                <div class="island-pair-row">
+                  <div class="island-medallion"><img src="./assets/stickers/blue-bell-plain.png" alt="蓝圣诞铃铛" /></div>
+                  <div class="island-heart"><svg width="28" height="28" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                  <div class="island-medallion"><img src="./assets/stickers/blue-bell-plain.png" alt="蓝圣诞铃铛" /></div>
+                </div>
+                <span>蓝铃铛抱一起</span>
+              </div>
+              <div class="color-island" style="background:linear-gradient(150deg,#4ade80,#16a34a);">
+                <div class="island-pair-row">
+                  <div class="island-medallion"><img src="./assets/stickers/green-snowflake-plain.png" alt="绿圣诞雪花" /></div>
+                  <div class="island-heart"><svg width="28" height="28" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                  <div class="island-medallion"><img src="./assets/stickers/green-snowflake-plain.png" alt="绿圣诞雪花" /></div>
+                </div>
+                <span>绿雪花抱一起</span>
+              </div>
             </div>
             <div class="walk-stage-wrap" id="walkWrap-2">
               <div class="walk-task-badge" id="walkBadge-2"></div>
@@ -1104,9 +1175,20 @@
               <div class="round-chip" id="g3RoundChip"><span>第 1 轮 · 暖暖抱</span><span class="round-crystals"><i></i><i></i><i></i></span></div>
             </div>
             <div class="mystery-wait-card" id="g3WaitView" data-start-scene="3">
-              <div class="mystery-halo"><div class="mystery-die-icon">?</div></div>
+              <div class="kid-hint-strip" aria-label="不同图案找朋友示例">
+                <div class="kid-hint-card">
+                  <img src="./assets/stickers/red-tree-plain.png" alt="红圣诞树" />
+                  <span class="snp-heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+                  <span class="kid-hint-q">?</span>
+                </div>
+                <div class="kid-hint-card">
+                  <img src="./assets/stickers/blue-bell-plain.png" alt="蓝圣诞铃铛" />
+                  <span class="snp-heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+                  <span class="kid-hint-q">?</span>
+                </div>
+              </div>
               <div class="mystery-animal-pill" id="g3WaitAnimal">❄️ 围着艾莎公主走圈圈！</div>
-              <div class="mystery-wait-text">点击「开始走圈」，音乐停揭晓全班配对好朋友</div>
+              <div class="mystery-wait-text">点击「开始走圈」，音乐停揭晓谁和谁是好朋友！</div>
             </div>
             <div class="whole-pair-grid two-rows" id="g3PairBoard" style="display:none;"></div>
             <div class="walk-stage-wrap" id="walkWrap-3">
@@ -1216,23 +1298,20 @@
               <div class="round-chip" id="g5RoundChip"><span>第 1 轮 · 抱一抱</span><span class="round-crystals"><i></i><i></i><i></i></span></div>
             </div>
             <div class="mystery-wait-card" id="g5WaitView" data-start-scene="5">
-              <div class="dual-wait-preview" aria-label="图案配对加数字配对">
-                <div class="dwp-box">
-                  <img src="./assets/stickers/red-tree-plain.png" alt="图案" />
-                  <span style="color:#f43f5e;">❤️</span>
-                  <img src="./assets/stickers/yellow-stocking-plain.png" alt="图案" />
-                  <span>图案配对</span>
+              <div class="kid-hint-strip" aria-label="找到一模一样的贴纸抱旁边的好朋友">
+                <div class="kid-hint-card">
+                  <img src="./assets/stickers/red-tree-1.png" alt="红圣诞树1" />
+                  <span class="snp-heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+                  <img src="./assets/stickers/yellow-stocking-2.png" alt="黄圣诞袜2" />
                 </div>
-                <span class="dwp-plus">＋</span>
-                <div class="dwp-box">
-                  <span class="snp-tile c-red" style="width:54px;height:54px;font-size:32px;border-radius:14px;">1</span>
-                  <span style="color:#f43f5e;">❤️</span>
-                  <span class="snp-tile c-yellow" style="width:54px;height:54px;font-size:32px;border-radius:14px;">2</span>
-                  <span>数字配对</span>
+                <div class="kid-hint-card">
+                  <img src="./assets/stickers/blue-bell-3.png" alt="蓝铃铛3" />
+                  <span class="snp-heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+                  <img src="./assets/stickers/green-snowflake-4.png" alt="绿雪花4" />
                 </div>
               </div>
               <div class="mystery-animal-pill" id="g5WaitAnimal">❄️ 围着艾莎公主走圈圈！</div>
-              <div class="mystery-wait-text">点击「开始走圈」，音乐停同时揭晓「图案 + 数字」双重好朋友！</div>
+              <div class="mystery-wait-text">点击「开始走圈」，音乐停亮出 12 对贴纸，找到自己抱一抱！</div>
             </div>
             <div class="dual-pair-board" id="g5PairBoard" style="display:none;"></div>
             <div class="walk-stage-wrap" id="walkWrap-5">
@@ -2378,69 +2457,53 @@
         const pill = document.getElementById("g5Pill");
         pill.className = "play-status-pill " + (st.phase === "stop" ? "storm" : "walking");
         pill.textContent = st.revealed
-          ? (st.phase === "stop" ? "❄️ 大风雪！图案 + 数字都要配对抱！" : KIDS_WALK_LABEL)
-          : "🎄 准备走圈 · 停下来揭晓图案+数字双重配对";
+          ? (st.phase === "stop" ? "❄️ 大风雪！找到自己的贴纸，抱旁边的好朋友！" : KIDS_WALK_LABEL)
+          : "🎄 准备走圈 · 停下来亮出 12 对贴纸";
 
         const waitAnimal = document.getElementById("g5WaitAnimal");
         if (waitAnimal) waitAnimal.textContent = "❄️ 围着艾莎公主走圈圈！";
 
         document.getElementById("g5WaitView").style.display = (!isWalk && !st.revealed) ? "flex" : "none";
         const board = document.getElementById("g5PairBoard");
-        board.style.display = (!isWalk && st.revealed) ? "flex" : "none";
+        board.style.display = (!isWalk && st.revealed) ? "grid" : "none";
 
+        const SOFT_BG = {
+          tree: "linear-gradient(145deg, #ffe4e6, #fecdd3)",
+          stock: "linear-gradient(145deg, #fef9c3, #fde68a)",
+          bell: "linear-gradient(145deg, #e0f2fe, #bae6fd)",
+          snow: "linear-gradient(145deg, #dcfce7, #bbf7d0)",
+        };
+        const MINI_HEART = `<svg width="20" height="20" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
         const sch = NUMBER_PAIR_SCHEMES[g5SchemeIdx];
-        const patternHtml = sch.patternPairs.map(([ka, kb]) => {
-          const A = PATTERN_STAMPS[ka], B = PATTERN_STAMPS[kb];
-          return `
-            <div class="dual-pattern-card">
-              <div class="dual-p-pill ${A.isYellow ? "is-yellow" : ""}" style="background:${A.bg};">
-                <div class="dp-ring"><img src="${A.img}" alt="${A.name}" /></div>
-                <span>${A.name}</span>
-              </div>
-              <div class="pair-bridge sm" aria-hidden="true">${HEART_BRIDGE_SVG}</div>
-              <div class="dual-p-pill ${B.isYellow ? "is-yellow" : ""}" style="background:${B.bg};">
-                <div class="dp-ring"><img src="${B.img}" alt="${B.name}" /></div>
-                <span>${B.name}</span>
-              </div>
-            </div>`;
-        }).join("");
 
-        const numHtml = sch.pairs.map(([na, nb], idx) => {
-          const [ka, kb] = sch.examples[idx];
+        board.innerHTML = sch.patternPairs.map(([ka, kb]) => {
           const pA = PATTERN_STAMPS[ka], pB = PATTERN_STAMPS[kb];
-          const imgA = `./assets/stickers/${STICKER_FILE_PREFIX[ka]}-${na}.png`;
-          const imgB = `./assets/stickers/${STICKER_FILE_PREFIX[kb]}-${nb}.png`;
+          // Build all 6 exact 1-to-1 pairs for this pattern pair across the 3 number pairs
+          const tilesHtml = sch.pairs.flatMap(([na, nb]) => [
+            { a: ka, na, b: kb, nb },
+            { a: ka, na: nb, b: kb, nb: na },
+          ]).map(({ a, na, b, nb }) => {
+            const imgA = `./assets/stickers/${STICKER_FILE_PREFIX[a]}-${na}.png`;
+            const imgB = `./assets/stickers/${STICKER_FILE_PREFIX[b]}-${nb}.png`;
+            return `
+              <div class="sticker-pair-tile">
+                <div class="spt-chip" style="background:${SOFT_BG[a]};"><img src="${imgA}" alt="${PATTERN_STAMPS[a].name}${na}" /></div>
+                <div class="spt-heart" aria-hidden="true">${MINI_HEART}</div>
+                <div class="spt-chip" style="background:${SOFT_BG[b]};"><img src="${imgB}" alt="${PATTERN_STAMPS[b].name}${nb}" /></div>
+              </div>`;
+          }).join("");
           return `
-            <div class="dual-num-card">
-              <div class="dn-top">
-                <div class="dn-badge ${pA.isYellow ? "is-yellow" : ""}" style="background:${pA.bg};">
-                  <span class="dn-n">${na}</span>
-                  <span class="dn-d">${"●".repeat(na)}</span>
-                </div>
-                <div class="pair-bridge sm" aria-hidden="true">${HEART_BRIDGE_SVG}</div>
-                <div class="dn-badge ${pB.isYellow ? "is-yellow" : ""}" style="background:${pB.bg};">
-                  <span class="dn-n">${nb}</span>
-                  <span class="dn-d">${"●".repeat(nb)}</span>
-                </div>
-              </div>
-              <div class="dn-example">
-                <span>例：</span>
-                <img src="${imgA}" alt="${pA.name}${na}" />
+            <div class="pair-zone">
+              <div class="pair-zone-head">
+                <img src="${pA.img}" alt="${pA.name}" />
+                <span>${pA.name}</span>
                 <span style="color:#f43f5e;">❤️</span>
-                <img src="${imgB}" alt="${pB.name}${nb}" />
+                <img src="${pB.img}" alt="${pB.name}" />
+                <span>${pB.name}</span>
               </div>
+              <div class="pair-zone-grid">${tilesHtml}</div>
             </div>`;
         }).join("");
-
-        board.innerHTML = `
-          <div class="dual-band pattern-band">
-            <div class="dual-band-head"><span class="dual-tag">① 先看图案 · 图案要配对</span></div>
-            <div class="dual-pattern-row">${patternHtml}</div>
-          </div>
-          <div class="dual-band num-band">
-            <div class="dual-band-head"><span class="dual-tag num-tag">② 再看数字 · 数字也要配对</span></div>
-            <div class="dual-num-row">${numHtml}</div>
-          </div>`;
 
         const w5 = document.getElementById("walkWrap-5");
         w5.classList.toggle("show", isWalk);
