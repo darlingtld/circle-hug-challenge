@@ -101,6 +101,21 @@
     }
 
     .hud-right { display: flex; align-items: center; gap: 10px; }
+    .hud-jump-btn {
+      height: 46px; padding: 0 18px; border-radius: 999px;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4f46e5 100%);
+      color: #fef08a; font-family: var(--font-kid); font-size: 16px; font-weight: 900;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 8px 18px rgba(30, 27, 75, 0.22), inset 0 -2px 0 rgba(250, 204, 21, 0.35);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .hud-jump-btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.08); }
+    .hud-jump-btn:active { transform: scale(0.95); }
+    .hud-jump-btn.active {
+      background: linear-gradient(135deg, #fde047, #f59e0b); color: #451a03;
+      box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.55), 0 8px 18px rgba(245, 158, 11, 0.32);
+    }
     .teacher-fab {
       width: 46px; height: 46px; border-radius: 50%;
       border: 3px solid rgba(255, 255, 255, 0.95);
@@ -969,6 +984,7 @@
         <div class="stage-badge" id="stageLabel">❄️ 游戏介绍 · 认识小贴纸</div>
       </div>
       <div class="hud-right">
+        <button class="hud-jump-btn" id="fireworksShowBtn" title="一键切换到迪士尼城堡烟花秀视频步骤">🎆 城堡烟花秀</button>
         <button class="teacher-fab" id="teacherDrawerBtn" title="老师控场百宝箱" aria-label="老师控场百宝箱">
           <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
         </button>
@@ -1355,6 +1371,7 @@
             <div class="kid-actions">
               <button class="toy-btn gold" id="s6AwardBtn">🎆 放一波烟花</button>
               <button class="toy-btn blue" id="s6BgmBtn">🎵 播合影音乐</button>
+              <button class="toy-btn ghost" id="s6ShowVideoBtn">🎬 回看城堡烟花秀</button>
             </div>
           </div>
         </div>
@@ -1369,7 +1386,7 @@
         <button class="rail-dot" data-rail-goto="3" title="第三关 · 图案找朋友"></button>
         <button class="rail-dot" data-rail-goto="4" title="第四关 · 同数字抱"></button>
         <button class="rail-dot" data-rail-goto="5" title="第五关 · 图案+数字找朋友"></button>
-        <button class="rail-dot" data-rail-goto="6" title="收尾 · 放烟花大合影"></button>
+        <button class="rail-dot" data-rail-goto="6" title="收尾 · 迪士尼城堡烟花秀与大合影"></button>
         <span class="rail-step-txt" id="railStepTxt">1 / 7</span>
       </div>
       <button class="next-stage-link" id="flowStageNextBtn">下一关：人数抱 ➡</button>
@@ -1435,7 +1452,8 @@
         <button class="td-btn" data-goto="3">③ 图案配对</button>
         <button class="td-btn" data-goto="4">④ 同数字抱</button>
         <button class="td-btn" data-goto="5">⑤ 图案+数字</button>
-        <button class="td-btn" data-goto="6">🎆 大合影</button>
+        <button class="td-btn" id="tdFireworksBtn" data-goto="6">🎆 城堡烟花秀</button>
+        <button class="td-btn" id="tdPhotoBtn">📸 大合影</button>
       </div>
     </div>
 
@@ -1988,12 +2006,25 @@
         celebParticles = [];
         if (celebCtx) celebCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
       }
+      const fireworksShowBtn = document.getElementById("fireworksShowBtn");
+      const tdFireworksBtn = document.getElementById("tdFireworksBtn");
+      const tdPhotoBtn = document.getElementById("tdPhotoBtn");
+
+      function syncFireworksNavState() {
+        const isFwVideo = currentScene === 6 && sceneViewMode[6] === "theater";
+        const isFwPhoto = currentScene === 6 && sceneViewMode[6] === "play";
+        if (fireworksShowBtn) fireworksShowBtn.classList.toggle("active", isFwVideo);
+        if (tdFireworksBtn) tdFireworksBtn.classList.toggle("active", isFwVideo);
+        if (tdPhotoBtn) tdPhotoBtn.classList.toggle("active", isFwPhoto);
+      }
+
       function setSceneView(sceneIdx, viewMode) {
         sceneViewMode[sceneIdx] = viewMode;
         const frame = document.getElementById(`frame-${sceneIdx}`);
         if (frame) frame.dataset.view = viewMode;
         if (viewMode === "play") pauseAllVideos();
         else clearVideoOverlays();
+        syncFireworksNavState();
       }
       document.querySelectorAll("[data-enter-play]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2170,9 +2201,30 @@
         renderFlowBar();
         renderTeacherGameOpts();
       }
+      function openFireworksShow() {
+        goToScene(6);
+        setSceneView(6, "theater");
+        setFlowStep(6, 0);
+        setTeacherDrawer(false);
+        playPop();
+      }
+      if (fireworksShowBtn) fireworksShowBtn.addEventListener("click", openFireworksShow);
       tdScenesHost.querySelectorAll("[data-goto]").forEach((b) =>
-        b.addEventListener("click", () => { goToScene(Number(b.dataset.goto)); setTeacherDrawer(false); })
+        b.addEventListener("click", () => {
+          const target = Number(b.dataset.goto);
+          if (target === 6) { openFireworksShow(); return; }
+          goToScene(target);
+          setTeacherDrawer(false);
+        })
       );
+      if (tdPhotoBtn) {
+        tdPhotoBtn.addEventListener("click", () => {
+          goToScene(6);
+          triggerClosingCelebration();
+          setFlowStep(6, 2);
+          setTeacherDrawer(false);
+        });
+      }
 
       // Scene 0 stickers (Step 1: Intro & claim -> Step 2: Roll call & wave -> Step 3: Numbers 1-6) & music
       const rcBanner = document.getElementById("rollcallBanner");
@@ -2857,7 +2909,7 @@
           "下一关：图案找朋友 ➡",
           "下一关：同数字抱 ➡",
           "下一关：图案+数字找朋友 ➡",
-          "下一站：🎆 大合影 ➡",
+          "下一站：🎆 城堡烟花秀 ➡",
           "↺ 回开场",
         ];
         flowStageNextBtn.textContent = NEXT_LABELS[currentScene] || "下一关 ➡";
@@ -3167,6 +3219,7 @@
       }
       document.getElementById("s6AwardBtn").addEventListener("click", () => { burstFw(6); startFwAutoShow(); setFlowStep(6, 2); });
       document.getElementById("s6BgmBtn").addEventListener("click", () => toggleStageBgm(6));
+      document.getElementById("s6ShowVideoBtn").addEventListener("click", openFireworksShow);
       document.getElementById("awardView").addEventListener("click", (e) => {
         const rect = fwCanvas.getBoundingClientRect();
         const tx = Math.max(80, Math.min(fwCanvas.width - 80, ((e.clientX - rect.left) / Math.max(1, rect.width)) * fwCanvas.width));
@@ -3243,6 +3296,9 @@
       updateBgmUi();
       renderFlowBar();
       renderTeacherGameOpts();
+      if (location.hash === "#fireworks" || new URLSearchParams(location.search).get("stage") === "fireworks") {
+        openFireworksShow();
+      }
     })();
   </script>
 </body>
