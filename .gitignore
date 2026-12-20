@@ -3,4 +3,8 @@ videos/raw-*.mp4
 videos/raw-*.png
 videos/.ov-*.png
 assets/.tmp-*.jpg
+assets/fireworks-show/clips/
+assets/fireworks-show/.tmp-*
+docs/wayfinder/*/prototype/*.mp4
+docs/wayfinder/*/prototype/*.wav
 # music/ is tracked on purpose (trimmed BGM + .orig.mp3 backups ship with the repo)

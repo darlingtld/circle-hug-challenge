@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>Disney Castle Stone-Blended Architectural Projection Overlay</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const W = 1920, H = 1080;
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+const PATHS = {
+  castle: "./castle-base.png",
+  tree: "../stickers/red-tree-plain.png",
+  stock: "../stickers/yellow-stocking-plain.png",
+  bell: "../stickers/blue-bell-plain.png",
+  snow: "../stickers/green-snowflake-plain.png",
+};
+
+const IMGS = {};
+let loaded = 0;
+let castleLumaData = null;
+window.__overlayReady = false;
+
+// Offscreen scratch canvases for stone-texture modulated sticker projection
+const scratch = document.createElement("canvas");
+scratch.width = W;
+scratch.height = H;
+const sctx = scratch.getContext("2d", { willReadFrequently: true });
+
+function initCastleLuma() {
+  const lc = document.createElement("canvas");
+  lc.width = W;
+  lc.height = H;
+  const lctx = lc.getContext("2d", { willReadFrequently: true });
+  lctx.drawImage(IMGS.castle, 0, 0, W, H);
+  castleLumaData = lctx.getImageData(0, 0, W, H).data;
+  window.__overlayReady = true;
+}
+
+for (const [k, src] of Object.entries(PATHS)) {
+  const img = new Image();
+  img.onload = () => {
+    loaded++;
+    if (loaded === Object.keys(PATHS).length) initCastleLuma();
+  };
+  img.src = src;
+  IMGS[k] = img;
+}
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const smooth = (x) => { const c = clamp(x); return c * c * (3 - 2 * c); };
+const easeOutBack = (x) => { const c = clamp(x); const t = c - 1; return 1 + 2.70158 * t * t * t + 1.70158 * t * t; };
+
+// 4 stone-facade polygon masks strictly inside castle-base.png walls (normalized 0..1)
+// Prevents any projection spill into the dark sky or outside tower masonry.
+const SLOTS = [
+  {
+    key: "tree",
+    nx: 0.404, ny: 0.638, size: 124,
+    rgb: [255, 78, 108], hex: "#ff4e6c",
+    enterAt: 1.30, // global 13.1s (11.8 + 1.3)
+    poly: [[0.372, 0.578], [0.438, 0.578], [0.440, 0.708], [0.372, 0.708]],
+  },
+  {
+    key: "stock",
+    nx: 0.444, ny: 0.748, size: 108,
+    rgb: [253, 224, 71], hex: "#fde047",
+    enterAt: 3.10, // global 14.9s (11.8 + 3.1)
+    poly: [[0.382, 0.712], [0.484, 0.712], [0.484, 0.790], [0.382, 0.790]],
+  },
+  {
+    key: "bell",
+    nx: 0.556, ny: 0.748, size: 108,
+    rgb: [56, 189, 248], hex: "#38bdf8",
+    enterAt: 4.30, // global 16.1s (11.8 + 4.3)
+    poly: [[0.516, 0.712], [0.618, 0.712], [0.618, 0.790], [0.516, 0.790]],
+  },
+  {
+    key: "snow",
+    nx: 0.596, ny: 0.638, size: 124,
+    rgb: [74, 222, 128], hex: "#4ade80",
+    enterAt: 5.20, // global 17.0s (11.8 + 5.2)
+    poly: [[0.562, 0.578], [0.628, 0.578], [0.628, 0.708], [0.560, 0.708]],
+  },
+];
+
+const WATER_Y = 0.795 * H;
+
+function drawStoneBlendedSticker(slot, localT, outroFade) {
+  if (localT < slot.enterAt) return;
+  const dt = localT - slot.enterAt;
+  const enterScale = easeOutBack(clamp(dt / 0.50));
+  const alpha = smooth(dt / 0.35) * outroFade;
+  if (alpha <= 0.004) return;
+
+  const beatPulse = 1 + 0.042 * Math.sin(localT * Math.PI * 2 / 0.8); // 75 BPM felt beat
+  const cx = slot.nx * W;
+  const cy = slot.ny * H;
+  const sz = slot.size * enterScale * beatPulse;
+  const [r, g, b] = slot.rgb;
+
+  // Compute bounding box around the sticker polygon for fast pixel luminance modulation
+  const pad = Math.ceil(sz * 0.9);
+  const bx = Math.max(0, Math.floor(cx - pad));
+  const by = Math.max(0, Math.floor(cy - pad));
+  const bw = Math.min(W - bx, pad * 2);
+  const bh = Math.min(H - by, pad * 2);
+
+  sctx.clearRect(bx, by, bw, bh);
+  sctx.save();
+  // Clip strictly inside the castle stone facade polygon!
+  sctx.beginPath();
+  slot.poly.forEach(([px, py], i) => {
+    if (i === 0) sctx.moveTo(px * W, py * H);
+    else sctx.lineTo(px * W, py * H);
+  });
+  sctx.closePath();
+  sctx.clip();
+
+  // 1) Soft high-lumen projector color wash onto the limestone wall (NO hard circular outline!)
+  const wash = sctx.createRadialGradient(cx, cy, sz * 0.08, cx, cy, sz * 0.78);
+  wash.addColorStop(0, `rgba(${r},${g},${b},${(0.46 * alpha).toFixed(3)})`);
+  wash.addColorStop(0.55, `rgba(${r},${g},${b},${(0.18 * alpha).toFixed(3)})`);
+  wash.addColorStop(1, "rgba(0,0,0,0)");
+  sctx.fillStyle = wash;
+  sctx.fillRect(bx, by, bw, bh);
+
+  // 2) Upward colored projector light-beam sweep during the first 1.1s of illumination
+  if (dt < 1.15) {
+    const bp = smooth(dt / 0.95);
+    const bfade = (1 - smooth((dt - 0.6) / 0.55)) * alpha;
+    const beamY = cy + sz * 0.9 - bp * sz * 1.85;
+    const beamG = sctx.createLinearGradient(cx, beamY - 26, cx, beamY + 26);
+    beamG.addColorStop(0, "rgba(255,255,255,0)");
+    beamG.addColorStop(0.5, `rgba(${r},${g},${b},${(0.75 * bfade).toFixed(3)})`);
+    beamG.addColorStop(1, "rgba(255,255,255,0)");
+    sctx.fillStyle = beamG;
+    sctx.fillRect(bx, beamY - 26, bw, 52);
+  }
+
+  // 3) Stained-glass luminous sticker artwork
+  sctx.globalAlpha = 0.88 * alpha;
+  sctx.filter = "brightness(1.22) saturate(1.28) drop-shadow(0 0 12px rgba(255,255,255,0.45))";
+  sctx.drawImage(IMGS[slot.key], cx - sz / 2, cy - sz / 2, sz, sz);
+  sctx.filter = "none";
+  sctx.restore();
+
+  // 4) Modulate sticker alpha & brightness by real castle limestone luminance so masonry & dark window slits naturally show through!
+  const imgData = sctx.getImageData(bx, by, bw, bh);
+  const d = imgData.data;
+  for (let y = 0; y < bh; y++) {
+    const rowOff = (by + y) * W;
+    for (let x = 0; x < bw; x++) {
+      const idx = (y * bw + x) * 4;
+      const a = d[idx + 3];
+      if (a === 0) continue;
+      const cIdx = (rowOff + bx + x) * 4;
+      const luma = (0.299 * castleLumaData[cIdx] + 0.587 * castleLumaData[cIdx + 1] + 0.114 * castleLumaData[cIdx + 2]) / 255;
+      // Dark window slits / night sky (luma < 0.14) attenuate projection; bright limestone catches full projector light
+      const stoneCatch = clamp((luma - 0.08) / 0.34, 0.18, 1.0);
+      const texShade = 0.72 + 0.44 * luma;
+      d[idx]     = Math.min(255, Math.round(d[idx] * texShade));
+      d[idx + 1] = Math.min(255, Math.round(d[idx + 1] * texShade));
+      d[idx + 2] = Math.min(255, Math.round(d[idx + 2] * texShade));
+      d[idx + 3] = Math.round(a * stoneCatch);
+    }
+  }
+  sctx.putImageData(imgData, bx, by);
+  ctx.drawImage(scratch, bx, by, bw, bh, bx, by, bw, bh);
+
+  // 5) Rippled mirror lake reflection below WATER_Y
+  const reflY = WATER_Y + (WATER_Y - cy) * 0.42;
+  if (reflY < H - 8) {
+    ctx.save();
+    ctx.translate(cx + Math.sin(localT * 4.8 + slot.nx * 15) * 4.5, reflY);
+    ctx.scale(enterScale * beatPulse, -0.34 * enterScale * beatPulse);
+    ctx.globalAlpha = 0.25 * alpha;
+    ctx.filter = "blur(3.5px) brightness(1.15) saturate(1.2)";
+    ctx.drawImage(IMGS[slot.key], -slot.size / 2, -slot.size / 2, slot.size, slot.size);
+    ctx.filter = "none";
+    ctx.restore();
+  }
+}
+
+// Golden stardust connecting arc weaving across all 4 lit stickers
+function drawConnectingArc(localT, outroFade) {
+  if (localT < 5.3) return;
+  const arcAlpha = smooth((localT - 5.3) / 0.9) * outroFade;
+  if (arcAlpha <= 0.005) return;
+
+  ctx.save();
+  const pts = SLOTS.map((s) => [s.nx * W, s.ny * H]);
+  // Graceful luminous spline linking tree -> stock -> bell -> snow
+  ctx.strokeStyle = `rgba(253, 224, 71, ${(0.38 * arcAlpha).toFixed(3)})`;
+  ctx.lineWidth = 4;
+  ctx.shadowColor = "rgba(253, 224, 71, 0.85)";
+  ctx.shadowBlur = 18;
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  ctx.bezierCurveTo(pts[0][0] + 35, pts[0][1] + 90, pts[1][0] - 40, pts[1][1] + 15, pts[1][0], pts[1][1]);
+  ctx.bezierCurveTo(W * 0.48, H * 0.69, W * 0.52, H * 0.69, pts[2][0], pts[2][1]);
+  ctx.bezierCurveTo(pts[2][0] + 40, pts[2][1] + 15, pts[3][0] - 35, pts[3][1] + 90, pts[3][0], pts[3][1]);
+  ctx.stroke();
+
+  // Animated traveling golden sparkles along the castle facade arc
+  for (let i = 0; i < 28; i++) {
+    const u = ((localT * 0.24 + i / 28) % 1);
+    const seg = u * 3;
+    const idx = Math.min(2, Math.floor(seg));
+    const f = seg - idx;
+    const sx = pts[idx][0] * (1 - f) + pts[idx + 1][0] * f + Math.sin(localT * 5 + i) * 6;
+    const sy = pts[idx][1] * (1 - f) + pts[idx + 1][1] * f - Math.sin(f * Math.PI) * 18 + Math.cos(localT * 4 + i) * 5;
+    const a = (0.45 + 0.5 * Math.sin(localT * 9 + i * 1.7)) * arcAlpha;
+    ctx.fillStyle = i % 3 === 0 ? `rgba(224,242,254,${a.toFixed(3)})` : `rgba(254,240,138,${a.toFixed(3)})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 2.2 + (i % 3) * 1.1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+// Pass selector:
+//   "inhale"   -> Clip 1 tail (t in 0..1.0s representing global 10.8..11.8s; blackout 0.4..1.0s)
+//   "stickers" -> Clip 2 full (t in 0..13.7s representing global 11.8..25.5s)
+//   "finale"   -> Clip 6 full (t in 0..10.6s representing global 44.6..55.2s)
+window.renderPassFrame = function(pass, t) {
+  ctx.clearRect(0, 0, W, H);
+
+  if (pass === "inhale") {
+    // Global 10.8..11.8s -> inhale blackout happens at local t = 0.40..1.00s (global 11.2..11.8s)
+    if (t < 0.35) return;
+    const dark = smooth((t - 0.38) / 0.16);
+    // Deep enchanted midnight indigo blackout (92% dark so silhouette barely breathes)
+    ctx.fillStyle = `rgba(4, 8, 22, ${(0.90 * dark).toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
+
+    // Converging icy-cyan magic star tightening toward the central clock tower (0.50, 0.535)
+    const conv = smooth((t - 0.42) / 0.54);
+    const cx = W * 0.50, cy = H * 0.535;
+    const rad = 260 * (1 - conv * 0.82);
+    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, rad);
+    g.addColorStop(0, `rgba(224, 242, 254, ${(0.95 * dark).toFixed(3)})`);
+    g.addColorStop(0.28, `rgba(56, 189, 248, ${(0.65 * dark).toFixed(3)})`);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4-point ice star flare right before downbeat explosion
+    if (t > 0.72) {
+      const sp = smooth((t - 0.72) / 0.25);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = `rgba(255,255,255,${(0.95 * sp).toFixed(3)})`;
+      ctx.lineWidth = 4;
+      ctx.shadowColor = "#38bdf8";
+      ctx.shadowBlur = 24;
+      const len = 35 + sp * 115;
+      ctx.beginPath();
+      ctx.moveTo(-len, 0); ctx.lineTo(len, 0);
+      ctx.moveTo(0, -len); ctx.lineTo(0, len);
+      ctx.stroke();
+      ctx.restore();
+    }
+    return;
+  }
+
+  if (pass === "stickers") {
+    // 1) Explosive cyan-white downbeat flash right at local t = 0.0..0.45s (global 11.8s)
+    if (t < 0.48) {
+      const flash = Math.exp(-t * 8.5);
+      const fg = ctx.createRadialGradient(W * 0.5, H * 0.53, 20, W * 0.5, H * 0.53, W * 0.65);
+      fg.addColorStop(0, `rgba(255, 255, 255, ${(0.92 * flash).toFixed(3)})`);
+      fg.addColorStop(0.45, `rgba(125, 211, 252, ${(0.55 * flash).toFixed(3)})`);
+      fg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // 2) Four stone-blended Christmas stickers projected onto the castle walls (fade smoothly by local 13.7s / global 25.5s)
+    const outroFade = 1 - smooth((t - 12.2) / 1.35);
+    for (const slot of SLOTS) {
+      drawStoneBlendedSticker(slot, t, outroFade);
+    }
+    drawConnectingArc(t, outroFade);
+
+    // 3) Subtle closing flash at local 13.45..13.70s handing off to Act 3A fan barrage
+    if (t > 13.40) {
+      const f2 = smooth((t - 13.40) / 0.28) * 0.35;
+      ctx.fillStyle = `rgba(255, 248, 220, ${f2.toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+    return;
+  }
+
+  if (pass === "finale") {
+    // Local 0..10.6s = global 44.6..55.2s
+    // 1) Blazing golden impact flash on the 44.6s final orchestral hit
+    if (t < 0.55) {
+      const flash = Math.exp(-t * 7.2);
+      const fg = ctx.createRadialGradient(W * 0.5, H * 0.55, 30, W * 0.5, H * 0.55, W * 0.72);
+      fg.addColorStop(0, `rgba(255, 252, 232, ${(0.88 * flash).toFixed(3)})`);
+      fg.addColorStop(0.45, `rgba(253, 224, 71, ${(0.52 * flash).toFixed(3)})`);
+      fg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // 2) Elegant floating golden celebration title in upper night sky (global 49.5..55.2s = local 4.9..10.6s)
+    if (t >= 4.8) {
+      const titleIn = smooth((t - 4.9) / 1.1);
+      const titleOut = 1 - smooth((t - 9.8) / 0.8);
+      const ta = titleIn * titleOut;
+      if (ta > 0.005) {
+        ctx.save();
+        const ty = H * 0.135 - (1 - titleIn) * 16;
+        // Soft luminous dark-blue sky pillow behind text for effortless classroom legibility
+        const bg = ctx.createRadialGradient(W * 0.5, ty, 30, W * 0.5, ty, 520);
+        bg.addColorStop(0, `rgba(10, 18, 48, ${(0.55 * ta).toFixed(3)})`);
+        bg.addColorStop(1, "rgba(10, 18, 48, 0)");
+        ctx.fillStyle = bg;
+        ctx.fillRect(W * 0.5 - 560, ty - 85, 1120, 170);
+
+        ctx.globalAlpha = ta;
+        ctx.font = "900 58px 'PingFang SC', 'Hiragino Sans GB', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const tg = ctx.createLinearGradient(0, ty - 34, 0, ty + 34);
+        tg.addColorStop(0, "#fffbeb");
+        tg.addColorStop(0.5, "#fde047");
+        tg.addColorStop(1, "#f59e0b");
+        ctx.shadowColor = "rgba(251, 191, 36, 0.85)";
+        ctx.shadowBlur = 24;
+        ctx.fillStyle = tg;
+        ctx.fillText("✨ 圈圈抱抱大成功 · 一起大合影 ✨", W * 0.5, ty);
+        ctx.restore();
+      }
+    }
+
+    // 3) Gentle fade-to-deep-twilight veil during final 1.0s (54.2..55.2s)
+    if (t > 9.5) {
+      const fd = smooth((t - 9.5) / 1.05) * 0.65;
+      ctx.fillStyle = `rgba(6, 10, 24, ${fd.toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+};
+</script>
+</body>
+</html>
