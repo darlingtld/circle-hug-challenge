@@ -101,21 +101,6 @@
     }
 
     .hud-right { display: flex; align-items: center; gap: 10px; }
-    .hud-jump-btn {
-      height: 46px; padding: 0 18px; border-radius: 999px;
-      border: 3px solid rgba(255, 255, 255, 0.95);
-      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4f46e5 100%);
-      color: #fef08a; font-family: var(--font-kid); font-size: 16px; font-weight: 900;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 0 8px 18px rgba(30, 27, 75, 0.22), inset 0 -2px 0 rgba(250, 204, 21, 0.35);
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, filter 0.16s ease;
-    }
-    .hud-jump-btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.08); }
-    .hud-jump-btn:active { transform: scale(0.95); }
-    .hud-jump-btn.active {
-      background: linear-gradient(135deg, #fde047, #f59e0b); color: #451a03;
-      box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.55), 0 8px 18px rgba(245, 158, 11, 0.32);
-    }
     .teacher-fab {
       width: 46px; height: 46px; border-radius: 50%;
       border: 3px solid rgba(255, 255, 255, 0.95);
@@ -984,7 +969,6 @@
         <div class="stage-badge" id="stageLabel">❄️ 游戏介绍 · 认识小贴纸</div>
       </div>
       <div class="hud-right">
-        <button class="hud-jump-btn" id="fireworksShowBtn" title="一键切换到迪士尼城堡烟花秀视频步骤">🎆 城堡烟花秀</button>
         <button class="teacher-fab" id="teacherDrawerBtn" title="老师控场百宝箱" aria-label="老师控场百宝箱">
           <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
         </button>
@@ -2006,14 +1990,12 @@
         celebParticles = [];
         if (celebCtx) celebCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
       }
-      const fireworksShowBtn = document.getElementById("fireworksShowBtn");
       const tdFireworksBtn = document.getElementById("tdFireworksBtn");
       const tdPhotoBtn = document.getElementById("tdPhotoBtn");
 
       function syncFireworksNavState() {
         const isFwVideo = currentScene === 6 && sceneViewMode[6] === "theater";
         const isFwPhoto = currentScene === 6 && sceneViewMode[6] === "play";
-        if (fireworksShowBtn) fireworksShowBtn.classList.toggle("active", isFwVideo);
         if (tdFireworksBtn) tdFireworksBtn.classList.toggle("active", isFwVideo);
         if (tdPhotoBtn) tdPhotoBtn.classList.toggle("active", isFwPhoto);
       }
@@ -2208,7 +2190,6 @@
         setTeacherDrawer(false);
         playPop();
       }
-      if (fireworksShowBtn) fireworksShowBtn.addEventListener("click", openFireworksShow);
       tdScenesHost.querySelectorAll("[data-goto]").forEach((b) =>
         b.addEventListener("click", () => {
           const target = Number(b.dataset.goto);
