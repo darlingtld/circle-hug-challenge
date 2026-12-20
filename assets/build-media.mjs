@@ -159,6 +159,7 @@ function bundleConsole() {
     "cue-walk", "cue-freeze", "cue-count-2", "cue-count-3", "cue-count-4", "cue-count-5", "cue-count-6",
     "cue-intro-stickers", "cue-intro-tree", "cue-intro-stock", "cue-intro-bell", "cue-intro-snow",
     "cue-rc-tree", "cue-rc-stock", "cue-rc-bell", "cue-rc-snow",
+    "cue-rc-num-1", "cue-rc-num-2", "cue-rc-num-3", "cue-rc-num-4", "cue-rc-num-5", "cue-rc-num-6",
     "cue-color-same",
     "cue-pattern-pair-0", "cue-pattern-pair-1", "cue-pattern-pair-2",
     "cue-num-same",
